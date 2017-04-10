@@ -27,7 +27,8 @@ Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
 This way, you made sure that all four header files are properly used, and now you prepared your environment to use the toolbox in.
 
 # 5. Run `RUNME.m`
-This script detects your environment, checks for compilers, generates the Matlab compatible API files, compiles the additional C files, and adds itself to the path. You only need to use this script once.
+This script detects your environment, checks for compilers, generates the Matlab compatible API files, compiles the additional C files, and adds itself to the path. If there is something missing, it will give you a meaningful error message and gives you a hint on how to solve the problem it is facing.
+You only need to use this script once.
 
 # 6. Look at the examples and make your own code
 I added four examples, with accessing real-time and buffered data, with and without a rigid body.
