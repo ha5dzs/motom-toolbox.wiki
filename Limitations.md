@@ -1,1 +1,30 @@
-There are certain things that don't work at all, or don't work as expected. I'll go into details here about them.
+Here are some things that don't work properly with this toolbox:
+
+***
+
+### Non-blocking mode (`Request<datatype>() -> DataIsReady() -> Receive<data_type>`)
+
+For some reason, on 64-bit Windows, repeatedly calling `DataIsReady()` corrupts communication between the host computer and the SCU. Not sure why this happens, but I managed to replicate it in both C and Matlab, so I suspect it might be a bug in the API.
+For accessing real-time data, this is not really an issue, just read data out repeatedly in your main experimental loop, and you have data without problems.
+For buffered data, this means that the function will be busy for the entire data collection time. A workaround for this is to execute this function as a separate thread, for example as a [batch job](http://www.mathworks.com/help/distcomp/batch.html) if you have the parallel toolbox:
+```
+parpool local;
+batch_job_object = batch('optotrak_collector_script');
+```
+
+***
+
+### ODAU functions are not implemented properly
+Unfortunately I don't have an ODAU, and I couldn't do anything with it. I think you'll have to write wrapper functions in C as well, because the ODAU data is also organised in structure arrays.
+
+***
+
+### Rigid body transforms are only working with Euler-angles
+The use of Euler angles is the most logical approach: it has a translation (X-Y-Z) and rotation (Roll-Pitch-Yaw, in radians) return array. This is what is used in computer graphics and in games. I just didn't implement the rest.
+
+***
+
+### No raw (centroid) or full raw (centroid + status) data available
+The wrapper functions I wrote have access to the raw data, and they are set to do the conversion on the host computer. 99.9% of Matlab users won't need this feature. NDI's algorithm is very accurate and robust. If you want to develop your own, you can add a centroid conversion script.
+
+***
