@@ -4,7 +4,7 @@ This toolbox allows you to initialise, configure and capture data using Northern
 
 ## Where do I start?
 
-If you are a total newcomer to the Optotrak system start by reading their documentation. Then, you can read the API documentation, to see how different functions are implemented. Then, [setting up the toolbox](sdasd) will be much easier.
+If you are a total newcomer to the Optotrak system start by reading their documentation. Then, you can read the API documentation, to see how different functions are implemented. Then, [setting up the toolbox](Step-by-step-set-up-guide) will be much easier.
 I also included some [examples](Examples-and-recommended-practice) on how to use the system with this toolbox.
 
 
