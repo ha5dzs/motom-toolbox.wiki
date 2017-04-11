@@ -1,1 +1,9 @@
-This will be a list of the scripts I made.
+There are certain things in the Optotrak system that can be automated, or in typical cases requires no manual interaction. I call these 'convenience scripts', which allows you to use your system quickly and painlessly with the use of the API functions in the toolbox.
+
+# Convenience scripts
+## make_mrproper.m
+This script cleans build and temporary directories. As git [doesn't work conveniently with empty directories](https://www.google.co.uk/search?hl=en&q=git+empty+directory), this script adds placeholder files in the directories it just wiped. After the execution of this script, you have to re-compile everything. 
+## add_toolbox_to_path.m
+Sometimes I work on a shared computer, which means that I can't add the path permanently. You can run this script to add the relevant sub-directories to Matlab's path, allowing you to call these functions.
+## RUNME.m
+Ideally, this is the first script you run, [after setting up your environment]()
