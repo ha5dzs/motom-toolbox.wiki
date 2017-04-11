@@ -1002,3 +1002,310 @@ function [ fail, nDeviceHandleId, pnProperties ] = OptotrakDeviceHandleGetNumber
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
 ```
+# OptotrakDeviceHandleGetProperties
+```
+function [ fail, nDeviceHandleId, grdtProperties, nProperties ] = OptotrakDeviceHandleGetProperties( nDeviceHandleId, grdtProperties, nProperties )
+%OPTOTRAKDEVICEHANDLEGETPROPERTIES This function returns the property structure for a device that is specified with the handle.
+% This can include the number of switches, location, etc.
+%   -> nDeviceHandleId is the device handle that selects which device is being read.
+%   -> grdtProperties is the data structure the function will write things to
+%   -> nProperties is the number of properties expected to obtain.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakDeviceHandleGetProperty
+```
+function [ fail, nDeviceHandlerId, pdtProperty, uPropertyId ] = OptotrakDeviceHandleGetProperty( nDeviceHandlerId, pdtProperty, uPropertyId )
+%OPTOTRAKDEVICEHANDLEGETPROPERTY This function fetches a selected property for a selected device.
+% This is a bit cryptic this way, so let me elaborate here:
+%   -> nDeviceHandlerId is the device handle
+%   -> pdtProperty is where the property obtained by this function is being written into
+%   -> uPropertyId is a number, which is initialised in the API as a binary mask. In Matlab, this can be a decimal number, as follows:
+%       0: DH_PROPERTY_UNKNOWN doesn't seem to do much
+%       1: DH_PROPERTY_NAME gets the selected device's name
+%       2: DH_PROPERTY_MARKERS_TO_FIRE tells you how many markers will be used.
+%       3: DH_PROPERTY_MAX_MARKERS is the maximum mumbers of markers the device can have
+%       4: DH_PROPERTY_STARTMARKERPERIOD tells you which marker will be activated first within a period
+%       5: DH_PROPERTY_SWITCHES tells you how many switches are on the device
+%       6: DH_PROPERTY_VLEDS tells you how many visible LEDs are there on the device
+%       7: DH_PROPERTY_PORT tells you which SCU port is the device being plugged in
+%       8: DH_PROPERTY_ORDER '...index within the port'
+%       9: DH_PROPERTY_SUBPORT tells you which subport the device is connected to
+%      10: DH_PROPERTY_FIRINGSEQUENCE tells you which order the markers are being 'fired' at
+%      11: DH_PROPERTY_HAS_ROM tells you whether the selected device has a ROM
+%      12: DH_PROPERTY_TOOLPORTS tells you how many ports the selected strober has
+%      13: DH_PROPERTY_3020_CAPABILITY tells you if your device can use the Optotrak 3020 strober
+%      14: DH_PROPERTY_3020_MARKERSTOFIRE tells you how many markers are ont he 3020 strober
+%      15: DH_PROPERTY_3020_STARTMARKERPERIOD tells you which marker is going to fire first within a period
+%      16: DH_PROPERTY_STATUS tells you what's happening with the device (ENABLED, FREE, INITIALIZED, UNOCCUPIED, OCCUPIED)
+%      17: Undocumented, and it's not even in the header file!
+%      18: DH_PROPERTY_SROM_RIGIDMARKERS is undocumented, presumably Serial-number ROM?
+%      19: DH_PROPERTY_SROM_RIGIDPOSITIONS is undocumented, presumably Serial-number ROM?
+%      20: DH_PROPERTY_SROM_FIRINGSEQUENCE is undocumented, presumably Serial-number ROM?
+%      21: DH_PROPERTY_SROM_NORMALMARKERS is undocumented, presumably Serial-number ROM?
+%      22: DH_PROPERTY_SROM_NORMALS is undocumented, presumably Serial-number ROM?
+%      23: DH_PROPERTY_SROM_SERIALNUMBER is undocumented, presumably Serial-number ROM?
+%      24: DH_PROPERTY_SROM_PARTNUMBER is undocumented, presumably Serial-number ROM?
+%      25: DH_PROPERTY_SROM_MANUFACTURER is undocumented, presumably Serial-number ROM?
+%      26: Undocumented, and it's not even in the header file!
+%      27: Undocumented, and it's not even in the header file!
+%      28: DH_PROPERTY_STATE_FLAGS is undocumented
+%      29: DH_PROPERTY_TIP_ID is undocumented
+%      30: DH_PROPERTY_SCAN_MODE_SUPPORT is undocumented
+%      31: DH_PROPERTY_HAS_BUMP_SENSOR is undocumented
+%      32: DH_PROPERTY_WIRELESS_ENABLED tells you whether the device is operating wirelessly
+%      33: DH_PROPERTY_HAS_BEEPER is undocumented, but one can guess :)
+%      34: DH_PROPERTY_DEVICE_TYPE is undocumented
+%      35: DH_PROPERTY_SERIAL_NUMBER is undocumented, but one can guess :)
+%      36: DH_PROPERTY_FEATURE_KEY is undocumented
+%      37: DH_PROPERTY_MKR_PORT_ENCODING returns the encoded marker activation
+%      38: Undocumented, and it's not even in the header file!
+%      39: Undocumented, and it's not even in the header file!
+%      40: Undocumented, and it's not even in the header file!
+%      41: Undocumented, and it's not even in the header file!
+%      42: Undocumented, and it's not even in the header file!
+%      43: Undocumented, and it's not even in the header file!
+%      44: Undocumented, and it's not even in the header file!
+%      45: Undocumented, and it's not even in the header file!
+%      46: Undocumented, and it's not even in the header file!
+%      47: Undocumented, and it's not even in the header file!
+%      48: DH_PROPERTY_SELECT_PROBE_CLUSTER
+%      49: Undocumented, and it's not even in the header file!
+%      50: DH_PROPERTY_BEEP_PATTERN is undocumented, and probably isn't supported.
+%      51: DH_PROPERTY_SWITCH_INDEX is undocumented
+%      52: DH_PROPERTY_TIME_SINCE_LAST_RESPONSE is a time value in seconds
+%      53: DH_PROPERTY_MAX_MARKER_VOLTAGE is the maximum marker voltage supported by the strober
+%      54: DH_PROPERTY_SMART_MARKERS tells you if the strober supports/uses 'smart markers'
+%      55: DH_PROPERTY_SROM_IS_CACHED tells you if the device's SROM is cached in the SCU
+%      56: DH_PROPERTY_SROM_ID returns the serial numbers of all the devices attached to the SCU
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakDeviceHandleSetBeeper
+```
+function [ fail, nDeviceHandleId, uTime_ms ] = OptotrakDeviceHandleSetBeeper( nDeviceHandleId, uTime_ms )
+%OPTOTRAKDEVICEHANDLESETBEEPER This function makes the selected device go beep for a specified time.
+% Please exercise caution when using this function. The beeper can be very annoying.
+%   -> nDeviceHandleId is the device identifier
+%   -> uTime_ms is the time in milliseconds the beep is on
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakDeviceHandleSetProperties
+```
+function [ fail, nDeviceHandleId, grdtProperties, nProperties ] = OptotrakDeviceHandleSetProperties( nDeviceHandleId, grdtProperties, nProperties )
+%OPTOTRAKDEVICEHANDLESETPROPERTIES This function allows you to save properties into the device. This is done via the property structure.
+% It is advisable to read the properties out with OptotrakDeviceHandleGetProperties(...), and then update it accordingly before writing its contents with this function.
+%   -> nDeviceHandleId is the handle of the selected device
+%   -> grdtProperties is the property structure to be written
+%   -> nProperties is the size of the property structute. This is useful if you want to preallocate memory
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# 
+```
+function [ fail, nDeviceHandleId, nLED, uState ] = OptotrakDeviceHandleSetVisibleLED( nDeviceHandleId, nLED, uState )
+%OPTOTRAKDEVICEHANDLESETVISIBLELED This function allows you to touch the LED in the selected device.
+%   -> nDeviceHandleId is the device handle which tells which device we are adjusting
+%   -> nLED is the led's number to be used. The first LED (nLED=1) is 'reserved', and this will throw an error when you adjust it.
+%   -> uState is a binary mask, defined as follows:
+%       0: VLEDST_OFF which turns the LED off
+%       1: VLEDST_ON which turns the LED on
+%       2: VLEDST_BLINK starts blinking at an unspecified frequency and duty cycle.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakEnableWireless
+```
+function [ fail, nDevice, bEnable ] = OptotrakEnableWireless( nDevice, bEnable )
+%OPTOTRAKENABLEWIRELESS This function enables the wireless communications facilities. You need this to detect wireless devices.
+%   -> nDevices is not implemented. They ask you to set it to -1 all the time.
+%   -> bEnable is a boolean which enables (1) and disables (0) wireless
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakGetCameraParameterStatus
+```
+function [ fail, pnCurrentMarkerType, pnCurrentMarkerWaveLength, pnCurrentModelType, szStatus, nStatusLength ] = OptotrakGetCameraParameterStatus( pnCurrentMarkerType, pnCurrentMarkerWaveLength, pnCurrentModelType, szStatus, nStatusLength )
+%OPTOTRAKGETCAMERAPARAMETERSTATUS This function tells you how your cameras
+%are set up, including marker info. The API manual is not very helpful with
+%this.
+%   -> pnCurrentMarkerType is the marker type according to the manual.
+%   -> pnCurrentMarkerWaveLength is the 'wavelength type'.
+%   -> pnCurrentModelType can be 'model 1', 'model 2', for example.
+%   -> szStatus is the status string
+%   -> nStatusLength is the length of the previous status string.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakGetDeviceHandles
+```
+function [ fail, grdtDeviceHandles, nDeviceHandles, puFlags ] = OptotrakGetDeviceHandles( grdtDeviceHandles, nDeviceHandles, puFlags )
+%OPTOTRAKGETDEVICEHANDLES This function finds out what devices have been connected to the Optotrak SCU.
+% You need to know the EXACT number of devices connected before calling this function. You can find this out by calling OptotrakGetNumberDeviceHandles(...)
+%   -> grdtDeviceHandles is a structure array with all the different things discovered by the Optotrak SCU
+%   The statuses are as follows:
+%       0: DH_STATUS_UNOCCUPIED
+%       1: DH_STATUS_OCCUPIED
+%       2: DH_STATUS_INITALIZED
+%   -> nDeviceHandles tells the function how much memory is available for the structure array
+%   -> puFlags is where the flags are being put by the function. It's a binary mask, so if you only see numbers here, they correspond to:
+%       16: OPTO_TOOL_CONFIG_CHANGED_FLAG is set when nDeviceHandles do not match the number of devices connected to the system
+%
+%  If multiple flags are set, then these numbers add together.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakGetErrorString
+```
+function [ fail, szErrorString, nBufferSize ] = OptotrakGetErrorString( szErrorString, nBufferSize )
+%OPTOTRAKGETERRORSTRING If something failed, you have a chance of reading
+%the error message here.
+%   -> szErrorString is the variable the string will be written to
+%   -> nBufferSize is the length of the string, just in case.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakGetNodeInfo
+```
+function [ fail, nNodeId, pdtNodeInfo ] = OptotrakGetNodeInfo( nNodeId, pdtNodeInfo )
+%OPTOTRAKGETNODEINFO Returns information of any node determined by the
+%nNodeId in the system
+%   -> nNodeId can be six values, listed below
+%   -> pdtNodeInfo is the structure the data is being written into
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+% Node Ids:
+%   0 for Optotrak
+%   1 for 'Data proprietor'
+%   2 for ODAU1
+%   3 for ODAU2
+%   4 for ODAU3
+%   5 for ODAU4
+%   6 for SENSOR_PROP1
+```
+# OptotrakGetNumberDeviceHandles
+```
+function [ fail, pnDeviceHandles ] = OptotrakGetNumberDeviceHandles( pnDeviceHandles )
+%OPTOTRAKGETNUMBERDEVICEHANDLES This function tells you how many devices the Optotrak SCU has detected.
+%You'll need this to call OptotrakGetDeviceHandles(...).
+%   -> pnDeviceHandles is the variable the number of devices will be stored into.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakGetProcessingFlags
+```
+function [ fail, pFlags ] = OptotrakGetProcessingFlags( pFlags )
+%OPTOTRAKGETPROCESSINGFLAGS Fetches current processing flags from the system.
+% The flags are binary, and you'll have to decompose them to binary in order to interpret this. Here's how:
+%   -> pFlags
+%       0 (0x00000000): Clear all flags
+%       1 (0x00000001): OPTO_LIB_POLL_REAL_DATA: blocking mode in real-time data transfers
+%       2 (0x00000002): OPTO_CONVERT_ON_HOST: Makes the raw data to be converted in the host computer, as opposed to the system. Handy if you need more performance
+%       4 (0x00000004): OPTO_RIGID_ON_HOST: Makes the rigid body calculations to be done on the host computer. This also can take off computational load from the system.
+%       8 (0x00000008): OPTO_USE_INTERNAL_NIF: Use the network information in the device, as opposed to reading it from a file
+%      16 (0x00000010): OPTO_USE_PRIMITIVE_RIGID_BODY_ALGORITHM: Undocumented, but can guess what it does :)
+%      32 (0x00000020): OPTO_RIGID_NO_UPDATE3DDATA_MISSINGIFOFFANGLE: Undocumented
+%      64 (0x00000040): OPTO_RIGID_NO_UPDATE3DDATA_MISSINGIFMAXERROR: Undocumented
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakGetStatus
+```
+function [ fail, pnNumSensors, pnNumOdaus, pnNumRigidBodies, pnMarkers, pfFrameFrequency, pfMarkerFrequency, pnThreshold, pnMinimumGain, pnStreamData, pfDutyCycle, pfVoltage, pfCollectionTime, pfPreTriggerTime, pnFlags ] = OptotrakGetStatus( pnNumSensors, pnNumOdaus, pnNumRigidBodies, pnMarkers, pfFrameFrequency, pfMarkerFrequency, pnThreshold, pnMinimumGain, pnStreamData, pfDutyCycle, pfVoltage, pfCollectionTime, pfPreTriggerTime, pnFlags )
+%OPTOTRAKGETSTATUS Queries the system for status.
+%   -> pnNumSensors is the number of sensors in use.
+%   -> pnNumOdaus is the number of ODAUs in the system
+%   -> pnNumRigidBodies is the number of rigid bodies in the system
+%   -> pnMarkers is the number of markers currently used in the system
+%   -> pfFrameFrequency is the current data acquisition rate
+%   -> pfMarkerFrequency is the frequency the IR LEDs are being strobed at
+%   -> pnThreshold is the threshold value in pixels used for processing
+%   -> pnMinimumGain is the minimum sensor gain used.
+%   -> pnStreamData: 0 for buffered data when requested, or 1, for automatically blasting data
+%   -> pfDutyCycle is the duty cycle used on the IR LEDs
+%   -> pfVoltage is the voltage the IR LEDs are driven at
+%   -> pfCollectionTime is the length in seconds for buffered data
+%   -> pfPreTriggerTime: not implemented, and is always 0.
+%   -> pnFlags is a binary mask. In Matlab, this is a single number, so if you want to read this, you'll need to de-compose it as follows:
+%              0 (0x00000000): Clear all flags (also, OPTOTRAK_BACKGROUND_SUBTRACT_OFF), but it's undocumented
+%              1 (0x00000001): OPTOTRAK_NO_INTERPOLATION_FLAG: When set, the position is not being interpolated within a frame.
+%              2 (0x00000002): OPTOTRAK_FULL_DATA_FLAG: When set along with OPTOTRAK_BUFFER_RAW_FLAG, the device captures everything
+%              4 (0x00000004): OPTOTRAK_PIXEL_DATA_FLAG: Undocumented
+%              8 (0x00000008): OPTOTRAK_MARKER_BY_MARKER_FLAG: Undocumented
+%             16 (0x00000010): OPTOTRAK_ECHO_CALIBRATE_FLAG: Undocumented
+%             32 (0x00000020): OPTOTRAK_BUFFER_RAW_FLAG: Acquire the raw data instead of the 3D data.
+%             64 (0x00000040): OPTOTRAK_NO_FIRE_MARKERS_FLAG: If this is set, the markers don't become active when this function is called. Call OptotrakActivateMarkers() to switch them on.
+%            128 (0x00000080): OPTOTRAK_STATIC_THRESHOLD_FLAG: Use the static thresholds, set in nThreshold.
+%            256 (0x00000100): OPTOTRAK_WAVEFORM_DATA_FLAG: Undocumented
+%            512 (0x00000200): OPTOTRAK_AUTO_DUTY_CYCLE_FLAG: Undocumented. Presumably NDI wanted to control the brightness of the IR LEDs from within the system.
+%           1024 (0x00000400): OPTOTRAK_EXTERNAL_CLOCK_FLAG: The capture frame rate can be from Pin 3 on the DB9 connector, using a TTL signal. Handy.
+%           2048 (0x00000800): OPTOTRAK_EXTERNAL_TRIGGER_FLAG: Once this function executed, data acquisition only starts when pin 7 on the DB9 connector is pulled to ground.
+%           4096 (0x00001000): OPTOTRAK_REALTIME_PRESENT_FLAG: Don't use it. Always 1.
+%           8192 (0x00002000): OPTOTRAK_GET_NEXT_FRAME_FLAG: If this is set, the device will send the next frame instead of the current one. Prevents duplicates.
+%          16384 (0x00004000): OPTOTRAK_SWITCH_AND_CONFIG_FLAG: If set, switch data is being set back to the computer. Only works with the Certus system.
+%          32768 (0x00008000): OPTOTRAK_COLPARMS_ONLY_FLAG: Undocumented
+%          65536 (0x00010000): Undocumented (reserved)
+%         131072 (0x00020000): Undocumented (reserved)
+%         262144 (0x00040000): Undocumented (reserved)
+%         524288 (0x00080000): Undocumented (reserved)
+%        1048576 (0x00100000): Undocumented (reserved)
+%        2097152 (0x00200000): OPTOTRAK_BACKGROUND_SUBTRACT_ON: Undocumented
+%        4194301 (0x00800000): Undocumented (reserved)
+%        8388608 (0x01000000): Undocumented (reserved)
+%       16777216 (0x02000000): ??? (it's not even in the header file)
+%       33554432 (0x04000000): OPTOTRAK_CERTUS_FLAG (set by the Optotrak system itself)
+%       67108864 (0x08000000): OPTOTRAK_RIGID_CAPABLE_FLAG (set by the Optotrak system itself)
+%      134217728 (0x10000000): Undocumented (reserved)
+%      268435456 (0x20000000): Undocumented (reserved)
+%      536870912 (0x40000000): OPTOTRAK_CERTUS_FLAG and OPTOTRAK_REVISION_X22_FLAG (set by the Optotrak system itself)
+%     1076741824 (0x80000000): OPTOTRAK_3020_FLAG (set by the Optotrak system itself)%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakGetSubNodeInfo
+```
+function [ fail, nNodeId, nSubNodeId, pdtNodeInfo ] = OptotrakGetSubNodeInfo( nNodeId, nSubNodeId, pdtNodeInfo )
+%OPTOTRAKGETSUBNODEINFO This function gets information from sub-nodes into the system.
+% Since NDI is obsessed with this weird transputer architecture, here is some explanation on what happens:
+% Back in the day, the idea was that the 'control box' was a node, and the connected sensors and strobers to it was a 'sub-node'.
+% However, just like any other company, they just bolted-on extra features to the old stuff to sell it as more expensive new stuff,
+% so now the the SCU also has some sub-nodes that were integrated.
+% -> nNodeId is the main node ID.
+%       0: OPTOTRAK node
+%       1: Undocumented (ODAU1?)
+%       2: Undocumented (ODAU2?)
+%       3: Undocumented (ODAU3?)
+%       4: Undocumented (ODAU4?)
+%       5: Undocumented (ODAU5?)
+%       6: SENSOR_PROP1 node
+%   -> nSubNodeId is the sub-node ID for a given node:
+%       For the OPTOTRAK node:
+%        299: CPLD (Complex Programmable Logic Device)
+%        399: FPGA (Field-Programmable Gate Array)
+%        499: 'Default FPGA'
+%        599: Cypress (which is I presume is the wireless controller) 
+%       For the SENSOR_PROP1 node (i.e. camera):
+%        0: Sensor 0
+%        1: Sensor 1
+%        2: Sensor 2
+%        3: Sensor 3
+%       Note that the Certus system has only 3 sensors. The PRO CMM has 4.
+%   -> pdtNodeInfo is the structure being written into
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakLoadCameraParameters
+```
+function [ fail, pszCamFile ] = OptotrakLoadCameraParameters( pszCamFile )
+%OPTOTRAKLOADCAMERAPARAMETERS Loads camera settings from the given file
+%This is the function that handles .cam files generated by TransputerDetermineCfg()
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakSaveAutoScale
+```
+unction [ fail ] = OptotrakSaveAutoScale( )
+%OPTOTRAKSAVEAUTOSCALE This function saves the autoscale data into the device's non-volatile memory.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
