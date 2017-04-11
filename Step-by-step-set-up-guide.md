@@ -24,7 +24,7 @@ Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
 #include "ndtypes.h"
 #include "ndpack.h"
 ```
-This way, you made sure that all four header files are properly used, and now you prepared your environment to use the toolbox in.
+This way, you made sure that all four header files are properly used, and now you prepared your environment for using the toolbox!
 
 # 5. Run `RUNME.m`
 This script detects your environment, checks for compilers, generates the Matlab compatible API files, compiles the additional C files, and adds itself to the path. If there is something missing, it will give you a meaningful error message and gives you a hint on how to solve the problem it is facing.
