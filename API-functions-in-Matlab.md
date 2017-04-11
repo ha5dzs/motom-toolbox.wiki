@@ -1309,3 +1309,372 @@ unction [ fail ] = OptotrakSaveAutoScale( )
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
 ```
+# OptotrakSaveCollectionToFile
+```
+function [ fail, pszCollectFile ] = OptotrakSaveCollectionToFile( pszCollectFile )
+%OPTOTRAKSAVECOLLECTIONTOFILE Saves your settings to a config file specified
+% This allows you to edit the file manually, and read it with OptotrakReadCollectionFromFile().
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakSetCameraParameters
+```
+function [ fail, nMarkerType, nWaveLength, nModelType ] = OptotrakSetCameraParameters( nMarkerType, nWaveLength, nModelType )
+%OPTOTRAKSETCAMERAPARAMETERS This function allows you to change the marker type, its wavelength, and the camera lens model.
+%   -> nMarkerType:
+%       1: Metal markers (default)
+%       2: Ceramic markers
+%       3: Unknown :)
+%   -> nWaveLength:
+%       0: 950 nm (default)
+%       1: 880 nm
+%   -> nModelType:
+%       0: Original lens (default)
+%       1: 'new' lens
+%       2: 'new new' lens (wider angles)
+%       3: PRO CMM
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakSetProcessingFlags
+```
+function [ fail, uFlags ] = OptotrakSetProcessingFlags( uFlags )
+%OPTOTRAKSETPROCESSINGFLAGS Set or clear some processing flags from the API.
+% You also can change these at optotrak.ini. But, should you need this, here it is:
+% These are initalised in binary, so you'll need to add these numbers if you want to set muliple flags.
+% You'll need to call TransputerInitializeSystem('') after this, carefully avoiding using a config file.
+%   -> uFlags
+%       0 (0x00000000): Clear all flags
+%       1 (0x00000001): OPTO_LIB_POLL_REAL_DATA: blocking mode in real-time data transfers
+%       2 (0x00000002): OPTO_CONVERT_ON_HOST: Makes the raw data to be converted in the host computer, as opposed to the system. Handy if you need more performance
+%       4 (0x00000004): OPTO_RIGID_ON_HOST: Makes the rigid body calculations to be done on the host computer. This also can take off computational load from the system.
+%       8 (0x00000008): OPTO_USE_INTERNAL_NIF: Use the network information in the device, as opposed to reading it from a file
+%      16 (0x00000010): OPTO_USE_PRIMITIVE_RIGID_BODY_ALGORITHM: Undocumented, but can guess what it does :)
+%      32 (0x00000020): OPTO_RIGID_NO_UPDATE3DDATA_MISSINGIFOFFANGLE: Undocumented
+%      64 (0x00000040): OPTO_RIGID_NO_UPDATE3DDATA_MISSINGIFMAXERROR: Undocumented
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakSetStroberPortTable
+```
+function [ fail, nPort1, nPort2, nPort3, nPort4 ] = OptotrakSetStroberPortTable( nPort1, nPort2, nPort3, nPort4 )
+%OPTOTRAKSETSTROBERTABLE This function configures how many markers have you got on each port.
+%   -> nPort1: The number of markers on Port 1.
+%   -> nPort2: The number of markers on Port 2.
+%   -> nPort3: The number of markers on Port 3.
+%   -> nPort4: The number of markers on port 4.
+% If you are using the Certus system, you're out of luck, because it doesn't have a fourth port. However, the API doesn't know that,
+% and nPort4 must be set to 0.
+% Particulars of strobing are set in the optotrak.ini file.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakSetupCollection
+```
+function [ fail, nMarkers, fFrameFrequency, fMarkerFrequency, nThreshold, nMinimumGain, nStreamData, fDutyCycle, fVoltage, fCollectionTime, fPreTriggerTime, nFlags ] = OptotrakSetupCollection( nMarkers, fFrameFrequency, fMarkerFrequency, nThreshold, nMinimumGain, nStreamData, fDutyCycle, fVoltage, fCollectionTime, fPreTriggerTime, nFlags )
+%OPTOTRAKSETUPCOLLECTION This function configures the Optotrak system using the parameters you specify here.
+%   Sets up the Optotrak system for data collection.
+%   -> nMarkers is the number of markers to be used
+%   -> fFrameFrequency is the data acquisition frame rate (lowest is 1, max is 4600 / [<number of markers> + 2] )
+%   -> fMarkerFrequency is the frequency the markers are driven at
+%   -> nThreshold is the noise threshold for the marker positions in sensor pixels. Can be adjusted statically (0...3000) or dynamically (0...3000)
+%   -> nMinimumGain is the gain to be applied on the sensor. (0...255)
+%   -> nStreamData decides whether the buffer is to be read out periodically or manually
+%       0: You are reading out the buffer manually
+%       1: The device sends the contents of the buffer automatically.
+%   -> fDutyCycle is the duty cycle the IR LEDs are turned on (0.1...0.85)
+%   -> fVoltage is the voltage the IR LEDs are being driven at (6.0....12.0)
+%
+%   WARNING: DO NOT OVERDRIVE THE IR LEDS! YOU WILL DAMAGE THEM!!!!
+%   (rule of thumb: the duty cycle and the driving voltages are inversely proportional)
+%
+%   -> fCollectionTime is the time the Optotrak records movement, in seconds (0, 99999), up to about 1600 hours.
+%   -> fPreTriggerTime is not implemented and has to be 0.
+%   -> nFlags is a binary mask. In Matlab, they are represented as binary numbers, so if you want to trigger multiple flags, just add their numbers:
+%              0 (0x00000000): Clear all flags (also, OPTOTRAK_BACKGROUND_SUBTRACT_OFF), but it's undocumented
+%              1 (0x00000001): OPTOTRAK_NO_INTERPOLATION_FLAG: When set, the position is not being interpolated within a frame.
+%              2 (0x00000002): OPTOTRAK_FULL_DATA_FLAG: When set along with OPTOTRAK_BUFFER_RAW_FLAG, the device returns raw data
+%              4 (0x00000004): OPTOTRAK_PIXEL_DATA_FLAG: Undocumented
+%              8 (0x00000008): OPTOTRAK_MARKER_BY_MARKER_FLAG: Undocumented
+%             16 (0x00000010): OPTOTRAK_ECHO_CALIBRATE_FLAG: Undocumented
+%             32 (0x00000020): OPTOTRAK_BUFFER_RAW_FLAG: Acquire the raw data instead of the 3D data.
+%             64 (0x00000040): OPTOTRAK_NO_FIRE_MARKERS_FLAG: If this is set, the markers don't become active when this function is called. Call OptotrakActivateMarkers() to switch them on.
+%            128 (0x00000080): OPTOTRAK_STATIC_THRESHOLD_FLAG: Use the static thresholds, set in nThreshold.
+%            256 (0x00000100): OPTOTRAK_WAVEFORM_DATA_FLAG: Undocumented
+%            512 (0x00000200): OPTOTRAK_AUTO_DUTY_CYCLE_FLAG: Undocumented. Presumably NDI wanted to control the brightness of the IR LEDs from within the system.
+%           1024 (0x00000400): OPTOTRAK_EXTERNAL_CLOCK_FLAG: The capture frame rate can be from Pin 3 on the DB9 connector, using a TTL signal. Handy.
+%           2048 (0x00000800): OPTOTRAK_EXTERNAL_TRIGGER_FLAG: Once this function executed, data acquisition only starts when pin 7 on the DB9 connector is pulled to ground.
+%           4096 (0x00001000): OPTOTRAK_REALTIME_PRESENT_FLAG: Don't use it. Always 1.
+%           8192 (0x00002000): OPTOTRAK_GET_NEXT_FRAME_FLAG: If this is set, the device will send the next frame instead of the current one. Prevents duplicates.
+%          16384 (0x00004000): OPTOTRAK_SWITCH_AND_CONFIG_FLAG: If set, switch data is being set back to the computer. Only works with the Certus system.
+%          32768 (0x00008000): OPTOTRAK_COLPARMS_ONLY_FLAG: Undocumented
+%          65536 (0x00010000): Undocumented (reserved)
+%         131072 (0x00020000): Undocumented (reserved)
+%         262144 (0x00040000): Undocumented (reserved)
+%         524288 (0x00080000): Undocumented (reserved)
+%        1048576 (0x00100000): Undocumented (reserved)
+%        2097152 (0x00200000): OPTOTRAK_BACKGROUND_SUBTRACT_ON: Undocumented
+%        4194301 (0x00800000): Undocumented (reserved)
+%        8388608 (0x01000000): Undocumented (reserved)
+%       16777216 (0x02000000): ??? (it's not even in the header file)
+%       33554432 (0x04000000): OPTOTRAK_CERTUS_FLAG (set by the Optotrak system itself)
+%       67108864 (0x08000000): OPTOTRAK_RIGID_CAPABLE_FLAG (set by the Optotrak system itself)
+%      134217728 (0x10000000): Undocumented (reserved)
+%      268435456 (0x20000000): Undocumented (reserved)
+%      536870912 (0x40000000): OPTOTRAK_CERTUS_FLAG and OPTOTRAK_REVISION_X22_FLAG (set by the Optotrak system itself)
+%     1076741824 (0x80000000): OPTOTRAK_3020_FLAG (set by the Optotrak system itself)
+%           
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakSetupCollectionFromFile
+```
+function [ fail, pszCollectFile ] = OptotrakSetupCollectionFromFile( pszCollectFile )
+%OPTOTRAKSETUPCOLLECTIONFROMFILE Configures and initialises the Optotrak system from a specified config file. I added a sample config file in the examples directory
+%   -> pszCollectFile is a file name.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakSplitFullRaw
+```
+function [ fail, nMarkers, nSensors, pDataSourceFullRaw, pCentroids, pSensorsStatus ] = OptotrakSplitFullRaw( nMarkers, nSensors, pDataSourceFullRaw, pCentroids, pSensorsStatus )
+%OPTOTRAKSPLITFULLRAW This function splits the full raw data to centroids and statuses.
+%   -> nMarkers is the number of markers found in the raw data
+%   -> nSensors is the number of sensors used to capture the raw data
+%   -> pDataSourceFullRaw is one frame of full raw data to be processed
+%   -> pCentroids is where the centroid data will be saved to
+%   -> pSensorsStatus is where the sensor status information will go
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# OptotrakStopCollection
+```
+function [ fail ] = OptotrakStopCollection(  )
+%OPTOTRAKSTOPCOLLECTION This function makes the system stop collecting data
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestLatest3D
+```
+function [ fail ] = RequestLatest3D(  )
+%REQUESTLATEST3D This function tells the Optotrak system to prepare to send the freshest 3D data avilable.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveLatest3D().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestLatestCentroid
+```
+function [ fail ] = RequestLatestCentroid(  )
+%REQUESTLATESTCENTROID This function tells the Optotrak system to prepare to send the freshest centroid data avilable.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveLatestCentroid().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestLatestOdauRaw
+```
+function [ fail ] = RequestLatestOdauRaw( nOdauId )
+%REQUESTLATESTODAURAW This function tells the Optotrak system to prepare to send the freshest data available from a selected ODAU.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveLatestOdauRaw().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   -> nOdauId is the ODAU selected, as follows:
+%       2: ODAU1
+%       3: ODAU2
+%       4: ODAU3
+%       5: ODAU4
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestLatestRaw
+```
+function [ fail ] = RequestLatestRaw(  )
+%REQUESTLATESTRAW This function tells the Optotrak system to prepare to send the freshest full raw data available.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveLatestRaw().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestLatestTransforms
+```
+function [ fail ] = RequestLatestTransforms(  )
+%REQUESTLATESTTRANSFORMS This function tells the Optotrak system to prepare to send the freshest 6D rigid body data avilable.
+% You must define the rigid bodies using RigidBodyAdd() or RigidBodyAddFromFile(), so the system could actually do the conversion.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveLatestRaw().
+% Also make sure that you have only one request running at the time, otherwise you will corrput data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestNext3D
+```
+function [ fail ] = RequestNext3D(  )
+%REQUESTNEXT3D This function tells the Optotrak system wait until a new frame is captured and send the 3D data available.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveNext3D().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestNextCentroid
+```
+function [ fail ] = RequestNextCentroid(  )
+%REQUESTNEXTCCENTROID This function tells the Optotrak system wait until a new frame is captured and send the centroid data available.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveNextCentroid().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestNextOdauRaw
+```
+unction [ fail ] = RequestNextOdauRaw( nOdauId )
+%REQUESTNEXTODAURAW This function tells the Optotrak system to wait until a new frame is captured and send the data from a selected ODAU.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveNextOdauRaw().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   -> nOdauId is the ODAU selected, as follows:
+%       2: ODAU1
+%       3: ODAU2
+%       4: ODAU3
+%       5: ODAU4
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestNextRaw
+```
+function [ fail ] = RequestNextRaw(  )
+%REQUESTNEXTRAW This function tells the Optotrak system to wait until a new frame is captured and send the full raw data available.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveNextRaw().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RequestNextTransforms
+```
+function [ fail ] = RequestNextTransforms(  )
+%REQUESTNEXTTRANSFORMS This function tells the Optotrak system to wait until a new frame is captured and send the freshest 6D rigid body data available.
+% You must define the rigid bodies using RigidBodyAdd() or RigidBodyAddFromFile(), so the system could actually do the conversion.
+% Make sure you wait until DataIsReady() says so, and then you can call DataReceiveNextRaw().
+% Also make sure that you have only one request running at the time, otherwise you will corrupt data.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RetrieveSwitchData
+```
+function [ fail, nNumSwitches, pbSwtichData ] = RetrieveSwitchData( nNumSwitches, pbSwtichData )
+%RETRIEVESWITCHDATA This is the function that allows you to get the states of the switches.
+% Note that the switches are being monitored even after the data acquisition stopped. If you want to reset the switches,
+% you will have to re-initialise the system.
+%   -> nNumSwitches is the number of switches 
+%   -> pbSwtichData is where the switch states will be loaded to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RigidBodyAdd
+```
+function [ fail, nRigidBodyId, nStartMarkers, nNumMarkers, pRigidCoordinates, pNormalCoordinates, nFlags ] = RigidBodyAdd( nRigidBodyId, nStartMarkers, nNumMarkers, pRigidCoordinates, pNormalCoordinates, nFlags )
+%RIGIDBODYADD This function adds a rigid body definition for the Optotrak system to track.
+%   -> nRigidBodyId is specified by you, depending on what number you want to give it
+%   -> nStartMarkers tells the Optotrak system which marker is the rigid body's first marker
+%   -> nNumMarkers specifies the number of markers in the rigid body
+%   -> pRigidCoordinates is an x-y-z array where the marker positions go in 'home'.
+%   -> pNormalCoordinates will contain vectors that are normal (as in, perpendicular) to the markers' surface
+%   -> nFlags is a binary mask, for the rigid body settings. If you want to set multiple flags, you'll need to add these numbers:
+%       1 (0x0001): OPTOTRAK_UNDETERMINED_FLAG is undocumented.
+%       2 (0x0002): OPTOTRAK_STATIC_XFRM_FLAG is undocumented.
+%       4 (0x0004): OPTOTRAK_STATIC_RIGID_FLAG tells the system to use the rigid body's current position and orientation as the origin of its local cooridnate system
+%       8 (0x0008): OPTOTRAK_CONSTANT_RIGID_FLAG tells the Optotrak system to measure a rigid body's movement with respect to an other rigid body's movement
+%      16 (0x0010): OPTOTRAK_NO_RIGID_CALCS_FLAG makes the Optotrak system not to calculate positions for this rigid body
+%      32 (0x0020): OPTOTRAK_DO_RIGID_CALCS_FLAG restarts the rigid body calculations for this specified rigid body
+%      64 (0x0040): OPTOTRAK_QUATERN_RIGID_FLAG uses Berthold Horn's algorithm to track the rigid body. More info here: Horn, Berthold KP. "Relative orientation." International Journal of Computer Vision 4.1 (1990): 59-78.
+%     128 (0x0080): OPTOTRAK_ITERATIVE_RIGID_FLAG uses the Iterative Euler Algorithm to track your rigid body. In general, it's slower, but can be more accurate.
+%     256 (0x0100): OPTOTRAK_SET_QUATERN_ERROR_FLAG is undocumented
+%     512 (0x0200): OPTOTRAK_SET_MIN_MARKERS_FLAG is undocumented
+%    1024 (0x0400): OPTOTRAK_RIGID_ERR_MKR_SPREAD is undocumented
+%    2048 (0x0800): OPTOTRAK_USE_SCALED_MAX3DERROR is undocumented
+%    4096 (0x1000): OPTOTRAK_RETURN_QUATERN_FLAG makes the function return the rigid body transform in quaternion format
+%    8192 (0x2000): OPTOTRAK_RETURN_MATRIX_FLAG gets your data back in the rotation matrix format
+%   16384 (0x4000): OPTOTRAK_RETURN_EULER_FLAG gives you the rigid body transform in the Euler Angle format, IN RADIANS!!!
+% This a computationally intensive function. Add a few seconds' worth of sleep after calling this. Also, be aware that some flags can't be set at the same time.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RigidBodyAddFromDeviceHandle
+```
+function [ fail, nDeviceHandle, nFlags ] = RigidBodyAddFromDeviceHandle( nDeviceHandle, nFlags )
+%RIGIDBODYADDFROMDEVICEHANDLE This function adds a rigid body from a device to be tracked by the Optotrak system.
+%   -> nDeviceHandle is the device you want to get the rigid body from
+%   -> nFlags is a binary mask, for the rigid body settings. If you want to set multiple flags, you'll need to add these numbers:
+%       1 (0x0001): OPTOTRAK_UNDETERMINED_FLAG is undocumented.
+%       2 (0x0002): OPTOTRAK_STATIC_XFRM_FLAG is undocumented.
+%       4 (0x0004): OPTOTRAK_STATIC_RIGID_FLAG tells the system to use the rigid body's current position and orientation as the origin of its local cooridnate system
+%       8 (0x0008): OPTOTRAK_CONSTANT_RIGID_FLAG tells the Optotrak system to measure a rigid body's movement with respect to an other rigid body's movement
+%      16 (0x0010): OPTOTRAK_NO_RIGID_CALCS_FLAG makes the Optotrak system not to calculate positions for this rigid body
+%      32 (0x0020): OPTOTRAK_DO_RIGID_CALCS_FLAG restarts the rigid body calculations for this specified rigid body
+%      64 (0x0040): OPTOTRAK_QUATERN_RIGID_FLAG uses Berthold Horn's algorithm to track the rigid body. More info here: Horn, Berthold KP. "Relative orientation." International Journal of Computer Vision 4.1 (1990): 59-78.
+%     128 (0x0080): OPTOTRAK_ITERATIVE_RIGID_FLAG uses the Iterative Euler Algorithm to track your rigid body. In general, it's slower, but can be more accurate.
+%     256 (0x0100): OPTOTRAK_SET_QUATERN_ERROR_FLAG is undocumented
+%     512 (0x0200): OPTOTRAK_SET_MIN_MARKERS_FLAG is undocumented
+%    1024 (0x0400): OPTOTRAK_RIGID_ERR_MKR_SPREAD is undocumented
+%    2048 (0x0800): OPTOTRAK_USE_SCALED_MAX3DERROR is undocumented
+%    4096 (0x1000): OPTOTRAK_RETURN_QUATERN_FLAG makes the function return the rigid body transform in quaternion format
+%    8192 (0x2000): OPTOTRAK_RETURN_MATRIX_FLAG gets your data back in the rotation matrix format
+%   16384 (0x4000): OPTOTRAK_RETURN_EULER_FLAG gives you the rigid body transform in the Euler Angle format, IN RADIANS!!!
+% This a computationally intensive function. Add a few seconds' worth of sleep after calling this. Also, be aware that some flags can't be set at the same time.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RigidBodyAddFromFile
+```
+function [ fail, nRigidBodyId, nStartMarker, pszRigFile, nFlags ] = RigidBodyAddFromFile( nRigidBodyId, nStartMarker, pszRigFile, nFlags )
+%RIGIDBODYADDFROMFILE This function adds a rigid body to be tracked by the Optotrak system from a specified file.
+%   -> nRigidBodyId is a number you can choose to identify the rigid body you are loading
+%   -> nStartMarker tells the Optotrak system which is the first infrared marker that belongs to the rigid body
+%   -> pszRigFile is the name of .rig file you want to load. Don't use the extension in this argument (i.e. call 'blabla', instead of 'blabla.rig')
+%   -> nFlags is a binary mask, for the rigid body settings. If you want to set multiple flags, you'll need to add these numbers:
+%       1 (0x0001): OPTOTRAK_UNDETERMINED_FLAG is undocumented.
+%       2 (0x0002): OPTOTRAK_STATIC_XFRM_FLAG is undocumented.
+%       4 (0x0004): OPTOTRAK_STATIC_RIGID_FLAG tells the system to use the rigid body's current position and orientation as the origin of its local cooridnate system
+%       8 (0x0008): OPTOTRAK_CONSTANT_RIGID_FLAG tells the Optotrak system to measure a rigid body's movement with respect to an other rigid body's movement
+%      16 (0x0010): OPTOTRAK_NO_RIGID_CALCS_FLAG makes the Optotrak system not to calculate positions for this rigid body
+%      32 (0x0020): OPTOTRAK_DO_RIGID_CALCS_FLAG restarts the rigid body calculations for this specified rigid body
+%      64 (0x0040): OPTOTRAK_QUATERN_RIGID_FLAG uses Berthold Horn's algorithm to track the rigid body. More info here: Horn, Berthold KP. "Relative orientation." International Journal of Computer Vision 4.1 (1990): 59-78.
+%     128 (0x0080): OPTOTRAK_ITERATIVE_RIGID_FLAG uses the Iterative Euler Algorithm to track your rigid body. In general, it's slower, but can be more accurate.
+%     256 (0x0100): OPTOTRAK_SET_QUATERN_ERROR_FLAG is undocumented
+%     512 (0x0200): OPTOTRAK_SET_MIN_MARKERS_FLAG is undocumented
+%    1024 (0x0400): OPTOTRAK_RIGID_ERR_MKR_SPREAD is undocumented
+%    2048 (0x0800): OPTOTRAK_USE_SCALED_MAX3DERROR is undocumented
+%    4096 (0x1000): OPTOTRAK_RETURN_QUATERN_FLAG makes the function return the rigid body transform in quaternion format
+%    8192 (0x2000): OPTOTRAK_RETURN_MATRIX_FLAG gets your data back in the rotation matrix format
+%   16384 (0x4000): OPTOTRAK_RETURN_EULER_FLAG gives you the rigid body transform in the Euler Angle format, IN RADIANS!!!
+% This a computationally intensive function. Add a few seconds' worth of sleep after calling this. Also, be aware that some flags can't be set at the same time.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RigidBodyChangeSettings
+```
+function [ fail, nRigidBodyId, nMinMarkers, nMaxMarkerAngle, fMax3dError, fMaxSensorError, fMax3dRmsError, fMaxSensorRmsError, nFlags ] = RigidBodyChangeSettings( nRigidBodyId, nMinMarkers, nMaxMarkerAngle, fMax3dError, fMaxSensorError, fMax3dRmsError, fMaxSensorRmsError, nFlags )
+%rigidbodychangesettings This function enables you to change the rigid body definition in the Optotrak system.
+%   -> nRigidBodyId is the identifier of the previously added rigid body which you want to change
+%   -> nMinMarkers is the minimum number of visible markers to be able to do a rigid body transformation
+%   -> nMaxMarkerAngle is the maximum angle which a marker can rotate with. This also requires the normal vectors of the markers to be loaded as well.
+%   -> fMax3dError is the maximum calculated 3D position error, in millimetres.
+%   -> fMaxSensorError is the maximum raw data error (in pixels) above which the system will ignore the bad marker's data
+%   -> fMax3dRmsError is tha maximum 3D Root Mean Square (RMS) error in millimetres. If the transformation error is larger than this value, it will fail.
+%   -> fMaxSensorRmsError is the maximum raw pixel data RMS error. If the error is larger than this vale, the transform will fail.
+%   -> nFlags is a binary mask, for the rigid body settings. If you want to set multiple flags, you'll need to add these numbers:
+%       1 (0x0001): OPTOTRAK_UNDETERMINED_FLAG is undocumented.
+%       2 (0x0002): OPTOTRAK_STATIC_XFRM_FLAG is undocumented.
+%       4 (0x0004): OPTOTRAK_STATIC_RIGID_FLAG tells the system to use the rigid body's current position and orientation as the origin of its local cooridnate system
+%       8 (0x0008): OPTOTRAK_CONSTANT_RIGID_FLAG tells the Optotrak system to measure a rigid body's movement with respect to an other rigid body's movement
+%      16 (0x0010): OPTOTRAK_NO_RIGID_CALCS_FLAG makes the Optotrak system not to calculate positions for this rigid body
+%      32 (0x0020): OPTOTRAK_DO_RIGID_CALCS_FLAG restarts the rigid body calculations for this specified rigid body
+%      64 (0x0040): OPTOTRAK_QUATERN_RIGID_FLAG uses Berthold Horn's algorithm to track the rigid body. More info here: Horn, Berthold KP. "Relative orientation." International Journal of Computer Vision 4.1 (1990): 59-78.
+%     128 (0x0080): OPTOTRAK_ITERATIVE_RIGID_FLAG uses the Iterative Euler Algorithm to track your rigid body. In general, it's slower, but can be more accurate.
+%     256 (0x0100): OPTOTRAK_SET_QUATERN_ERROR_FLAG is undocumented
+%     512 (0x0200): OPTOTRAK_SET_MIN_MARKERS_FLAG is undocumented
+%    1024 (0x0400): OPTOTRAK_RIGID_ERR_MKR_SPREAD is undocumented
+%    2048 (0x0800): OPTOTRAK_USE_SCALED_MAX3DERROR is undocumented
+%    4096 (0x1000): OPTOTRAK_RETURN_QUATERN_FLAG makes the function return the rigid body transform in quaternion format
+%    8192 (0x2000): OPTOTRAK_RETURN_MATRIX_FLAG gets your data back in the rotation matrix format
+%   16384 (0x4000): OPTOTRAK_RETURN_EULER_FLAG gives you the rigid body transform in the Euler Angle format, IN RADIANS!!!
+% This a computationally intensive function. Add a few seconds' worth of sleep after calling this. Also, be aware that some flags can't be set at the same time.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
