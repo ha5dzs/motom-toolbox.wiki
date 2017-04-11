@@ -1678,3 +1678,23 @@ function [ fail, nRigidBodyId, nMinMarkers, nMaxMarkerAngle, fMax3dError, fMaxSe
 % This a computationally intensive function. Add a few seconds' worth of sleep after calling this. Also, be aware that some flags can't be set at the same time.
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
+```
+# RigidBodyDelete
+```
+function [ fail, nRigidBodyId ] = RigidBodyDelete( nRigidBodyId )
+%RIGIDBODYDELETE This function deletes the definition of a specified rigid body in the Optotrak system.
+%   -> nRigidBodyId is the identifier of the rigid body you want to get rid of
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# RigidBodyFOR
+```
+function [ fail, nRigidBodyId, nRotationMethod ] = RigidBodyFOR( nRigidBodyId, nRotationMethod )
+%RIGIDBODYFOR This function changes the coordinate systm in which the rigid body positions are calculated.
+%   -> nRigidBodyId is the identifier of the rigid body you specified when added/loaded it
+%   -> nRotationMethod can be two values:
+%       4 (0x0004): OPTOTRAK_STATIC_RIGID_FLAG tells the system to use the rigid body's current position and orientation as the origin of its local cooridnate system
+%       8 (0x0008): OPTOTRAK_CONSTANT_RIGID_FLAG tells the Optotrak system to measure a rigid body's movement with respect to an other rigid body's movement
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
