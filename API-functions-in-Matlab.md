@@ -1,5 +1,5 @@
 If you type `help <function_name>`, you'll get these helper hints in Matlab. While this is no substitute to the API manual, I found these useful as quick reminders on what these functions do. I also added everything here as a single page, so you can search on it easier. If you can't find a function, it's worth checking the [convenience scripts and wrapper functions](Convenience-scripts-and-wrapper-functions) page too.
-A bit of help with the terminology: 'Centroid' is raw data, which includes the centroids only. Conversely 'raw' data is full raw data, which includes the centroids and their statuses.
+A bit of help with the terminology: 'Centroid' is raw data, which includes the centroids only. Conversely 'raw' data is full raw data, which includes the centroids and their statuses. The ODAU raw data means sample values.
 
 # CombineXfrms
 ```
@@ -369,3 +369,167 @@ function [ fail ] = DataIsReady(  )
 %DATAISREADY Is the data ready? Yes: anything else, No: 0
 %   fail: if it's non-zero, you can receive data. if it's zero, then you'll have to wait until there will be data available.
 ```
+# DataReceiveLatest3D
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest ] = DataReceiveLatest3D( puFrameNumber, puElements, puFlags, pDataDest )
+%DATARECEIVELATEST3D This function fetches the previously requested (using RequestLatest3D()) 3D position of the markers.
+% Make sure you poll this with DataIsReady(), otherwise you will corrupt data.
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of markers found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the X-Y-Z data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataReceiveLatestCentroid
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest ] = DataReceiveLatestCentroid( puFrameNumber, puElements, puFlags, pDataDest )
+%DATARECEIVELATESTCENTROID This function receives the previously requested (using RequestLatestCentroid()) latest centroid data
+% Make sure you poll this with DataIsReady(), otherwise you will corrupt data.
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of markers found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puflags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the centroid data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataReceiveLatestOdauRaw
+```
+function [ fail, nOdauId, puFrameNumber, puElements, puFlags, pDataDest ] = DataReceiveLatestOdauRaw( nOdauId, puFrameNumber, puElements, puFlags, pDataDest )
+%DATARECEIVELATESTODAURAW Gets the previously requested (using RequestLatestOdauRaw()) latest collected data from a specified ODAU.
+% Make sure you poll this with DataIsReady(), otherwise you will corrupt data.
+%   -> nOdauId is the ODAU selected, as follows:
+%       2: ODAU1
+%       3: ODAU2
+%       4: ODAU3
+%       5: ODAU4
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the amount of data collected
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the X-Y-Z data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataReceiveLatestRaw
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest ] = DataReceiveLatestRaw( puFrameNumber, puElements, puFlags, pDataDest )
+%DATARECEIVELATESTRAW This function gets you the previously requested (using RequestLatestRaw()) latest raw data
+% Make sure you poll this with DataIsReady(), otherwise you will corrupt data.
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of markers found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the pixel data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataReceiveLatestTransforms
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest ] = DataReceiveLatestTransforms( puFrameNumber, puElements, puFlags, pDataDest )
+%DATARECEIVELATESTTRANSFORMS This function gets you the previously requested (using RequestLatestTransforms) latest acquired rigid body data
+% This function probably doesn't work with Matlab, because it is uses nested structures. Try calling DataReceiveLatestTransforms2().
+% Make sure you poll this with DataIsReady(), otherwise you will corrupt data.
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of ridid body transforms found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the 6D data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# 
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest6d, pDataDest3d ] = DataReceiveLatestTransforms2( puFrameNumber, puElements, puFlags, pDataDest6d, pDataDest3d )
+%DATARECEIVELATESTTRANSFORMS2 This function obtains both the 3D and 6D rigid body transforms that has been requested with RequestLatestTransforms()
+%(hint: no '2' at the end, becaus this function really just receives the same stuff in two separate buffers).
+% Make sure you poll this with DataIsReady(), otherwise you will corrupt data.
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of ridid body transforms found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest6d is where the calculated ridid bodies will be stored to
+%   -> pDataDest3D is where the calculated X-Y-Z coordinates will be saved to
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DetermineEuler
+```
+function [ fail, pdtRotMatrix, pdtEulerRot ] = DetermineEuler( pdtRotMatrix, pdtEulerRot )
+%DETERMINEEULER This function calculates the Euler angles from the provided rotation matrix.
+%   -> pdtRotMatrix is the input, a 3-by-3 element matrix
+%   -> pftEulerRot is the output
+%   fail is the return value of the function. Since Since the function is initialised as void type, I gave it a constant 0.
+% You have to manually inspect whether the function failed, by checking the output values for example.
+```
+# DetermineR
+```
+function [ fail, pdtEulerRot, pdtRotMatrix ] = DetermineR( pdtEulerRot, pdtRotMatrix )
+%DETERMINER This function calulates the rotations from Euler angles.
+%   -> pdtEulerRot is the input Euler angles
+%   -> pdtRotMatrix is the output 3-by-3 rotation matrix
+%   fail is the return value of the function. Since the function is initialised as void type, I gave it a constant 0.
+% You have to manually inspect whether the function failed, by checking the output values for example.
+```
+# FileClose
+```
+function [ fail, uFileId ] = FileClose( uFileId )
+%FILECLOSE This function closes the data file that has been previously opened by the API.
+%   -> uFileId is the id FileOpen() gave the file you opened programmatically.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# FileCloseAll
+```
+function [ fail, uFileId ] = FileCloseAll( uFileId )
+%FILECLOSEALL This function closes the data files that has been previously opened by the API.
+% Note that this function is only for things you opened with FileOpenAll().
+%   -> uFileId is the id FileOpenAll() gave the file you opened programmatically.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# 
