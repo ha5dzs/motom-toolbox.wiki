@@ -1648,6 +1648,17 @@ function [ fail, nRigidBodyId, nStartMarker, pszRigFile, nFlags ] = RigidBodyAdd
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
 ```
+# RigidBodyChangeFOR
+```
+function [ fail, nRigidBodyId, nRotationMethod ] = RigidBodyChangeFOR( nRigidBodyId, nRotationMethod )
+%RIGIDBODYCHANGEFOR This function changes the coordinate system in which the rigid body positions are calculated.
+%   -> nRigidBodyId is the identifier of the rigid body you specified when added/loaded it
+%   -> nRotationMethod can be two values:
+%       4 (0x0004): OPTOTRAK_STATIC_RIGID_FLAG tells the system to use the rigid body's current position and orientation as the origin of its local cooridnate system
+%       8 (0x0008): OPTOTRAK_CONSTANT_RIGID_FLAG tells the Optotrak system to measure a rigid body's movement with respect to an other rigid body's movement
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
 # RigidBodyChangeSettings
 ```
 function [ fail, nRigidBodyId, nMinMarkers, nMaxMarkerAngle, fMax3dError, fMaxSensorError, fMax3dRmsError, fMaxSensorRmsError, nFlags ] = RigidBodyChangeSettings( nRigidBodyId, nMinMarkers, nMaxMarkerAngle, fMax3dError, fMaxSensorError, fMax3dRmsError, fMaxSensorRmsError, nFlags )
@@ -1687,14 +1698,58 @@ function [ fail, nRigidBodyId ] = RigidBodyDelete( nRigidBodyId )
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
 ```
-# RigidBodyFOR
+# TransformPoint
 ```
-function [ fail, nRigidBodyId, nRotationMethod ] = RigidBodyFOR( nRigidBodyId, nRotationMethod )
-%RIGIDBODYFOR This function changes the coordinate systm in which the rigid body positions are calculated.
-%   -> nRigidBodyId is the identifier of the rigid body you specified when added/loaded it
-%   -> nRotationMethod can be two values:
-%       4 (0x0004): OPTOTRAK_STATIC_RIGID_FLAG tells the system to use the rigid body's current position and orientation as the origin of its local cooridnate system
-%       8 (0x0008): OPTOTRAK_CONSTANT_RIGID_FLAG tells the Optotrak system to measure a rigid body's movement with respect to an other rigid body's movement
+function [ fail, pdtRotationMatrix, pdtTranslation, pdtOriginalPositionPtr, pdtTransformedPositionPtr ] = TransformPoint( pdtRotationMatrix, pdtTranslation, pdtOriginalPositionPtr, pdtTransformedPositionPtr )
+%TRANSFORMPOINT This function calculates the 3D x-y-z point of a point, after it has been manipulated by translation and rotation.
+%   -> pdtRotationMatrix is the 3-by-3 matrix that contains the rotation data
+%   -> pdtTranslation has the translation structure
+%   -> pdtOriginalPositionPtr is your point's X-Y-Z data
+%   -> pdtTransformedPositionPtr is where the new coordinates go
+%   fail is the return value of the function. Since the function is initialised as void type, I gave it a constant 0.
+% You have to manually inspect whether the function failed, by checking the output values for example.
+```
+# TransputerDetermineSystemCfg
+```
+function [fail, pszInputLogFile] = TransputerDetermineSystemCfg(pszInputLogFile)
+%TRANSPUTERDETERMINESYSTEMCFG Whatever you did to the device, this needs to
+%be called first.
+%   pszInputLogFile is the path for the log
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# TransputerInitializeSystem
+```
+function [ fail ] = TransputerInitializeSystem( uFlags )
+%TRANSPUTERINITIALIZESYSTEM Checks if the hardware is compatible with this
+%API, and then initialises the system.
+%   uFlags is a binary mask, you would normally have defines for this in the C API, but here:
+%   -> 0 for no logging
+%   -> 1 for error logs to 'opto.err'
+%   -> 2 errors and messages to 'opto.err'
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# TransputerLoadSystem
+```
+function [ fail, pszNifFile ] = TransputerLoadSystem( pszNifFile )
+%TRANSPUTERLOADSYSTEM Loads system configuration. When loading the .nif
+%files, make sure that the extension is missed off. i.e.
+%TransputerLoadSystem('blabla') is loading blabla.nif.
+%Make sure you add about 2 seconds delay after the function so the
+%Optotrak system can work properly.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# TransputerShutdownSystem
+```
+function [ fail ] = TransputerShutdownSystem()
+%TRANSPUTERSHUTDOWNSYSTEM If you couldn't guess what this function does
+%from its name, let me explain.
+% If this was a nuclear reactor, this would be the equivalent of the SCRAM
+% (Safety Rope-Cutting Axe-man) process, which gradually slows down and
+% kills off the sustained chain reaction in the reactor core, which in turn
+% minimises its heat output.
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
 ```
