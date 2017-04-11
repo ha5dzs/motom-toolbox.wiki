@@ -1,4 +1,5 @@
 If you type `help <function_name>`, you'll get these helper hints in Matlab. While this is no substitute to the API manual, I found these useful as quick reminders on what these functions do. I also added everything here as a single page, so you can search on it easier. If you can't find a function, it's worth checking the [convenience scripts and wrapper functions](Convenience-scripts-and-wrapper-functions) page too.
+A bit of help with the terminology: 'Centroid' is raw data, which includes the centroids only. Conversely 'raw' data is full raw data, which includes the centroids and their statuses.
 
 # CombineXfrms
 ```
@@ -322,4 +323,49 @@ function [ fail, nOdauId, puFrameNumber, puElements, puFlags, pDataDest ] = Data
 %   -> pDataDest is where the X-Y-Z data will be written to.
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataGetNextRaw
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest ] = DataGetNextRaw( puFrameNumber, puElements, puFlags, pDataDest )
+%DATAGETNEXTERAW This function gets you the next frame of acquired raw data
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of markers found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough, or it didn't fit to its 8 MB buffer.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the pixel data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataGetNextTransforms2
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest6d, pDataDest3d ] = DataGetNextTransforms2( puFrameNumber, puElements, puFlags, pDataDest6d, pDataDest3d )
+%DATAGETNEXTTRANSFORMS2 This function obtains both the 3D and 6D rigid body transforms that will be captured in the next frame.
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of ridid body transforms found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough, or it didn't fit to its buffer.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest6d is where the calculated ridid bodies will be stored to
+%   -> pDataDest3D is where the calculated X-Y-Z coordinates will be saved to
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataIsReady
+```
+function [ fail ] = DataIsReady(  )
+%DATAISREADY Is the data ready? Yes: anything else, No: 0
+%   fail: if it's non-zero, you can receive data. if it's zero, then you'll have to wait until there will be data available.
 ```
