@@ -25,3 +25,58 @@ Use this script to get rid of any running Optotrak software, and to unload the l
 * `TransputerShutDownSystem()`
 * After all these are completed, it unloads the Optotrak library.
 Note: If you type `clear all` in Matlab after calling this script and it crashes, you may well have a memory leak.
+# Wrapper functions in C
+Due to some [limitations](Theory-of-operation), some functions are implemented in C, and been made available as a .mex* file. these are listed below:
+## `optotrak_tell_me_what_went_wrong()`
+This is a wrapper for OptotrakGetErrorString(), and it prints the output to Matlab's command window. This function is used quite frequently when generating error messages. I found that even though this function is working correctly, it doesn't fetch all the information. I regularly check `opto.err`, which is, in Windows, is located at `C:\ndigital\logs\opto.err`
+## RigidBodyAddFromFile_euler
+```
+ * [fail] = RigidBodyAddFromFile_euler(rigid_body_id, start_marker, rigid_body_file);
+ *
+ * This is a wrapper for RigidBodyAddFromFile(), and it locks the user to use Euler (pitch, roll, yaw) angles with translation
+ * Input arguments are:
+ * -> rigid_body_id is the ID you want to assign
+ * -> start_marker is the first marker of the rigid body. It may be different from 1.
+ * -> no_of_markers is the number of markers on the rigid body. At least 3 are needed. The max is 512.
+ * -> rigid_body_file is the file, which is by default in C:\ndigital/rigid/*.rig. Do not use the extension.
+```
+## DataGetNext3D_as_array
+```
+ * [frame_counter, position3d_array, flags] = DataGetNext3D_as_array();
+ *
+ * This is a wrapper for DataGetNext3D(), but it returns the Position3D data as an array, as opposed to structure array.
+```
+This function returns real-time data as a 1-by-N array, where the position coordinates are stored in X-Y-Z triplets. Also, invisible markers are returned as NaNs. Otherwise, the function is identical to DataGetNext3D().
+## DataGetLatest3d_as_array
+```
+ * [frame_counter, position3d_array, flags] = DataGetLatest3D_as_array();
+ *
+ * This is a wrapper for DataGetLatest3D(), but it returns the Position3D data as an array, as opposed to structure array.
+```
+This function returns real-time data as a 1-by-n array, where the position coordinates are stored in X-Y-Z triplets. Also, invisible markers are returned as NaNs. Otherwise, the function is identical to DataGetLatest3D().
+## DataGetLatestTransforms2_as_array
+```
+ * [fail, frame_counter, translation, rotation, positions, flags] = DataGetLatestTransforms2_as_array(number_of_markers);
+ *
+ * This is a wrapper for DataGetLatestTransforms2()
+ * hint: if there are no rigid bodies defined, this function will fail.
+ * note: The position 3D only gets returned to the number of markers you specify as the input argument.
+ * -frame_counter is the number of frames since initialisation
+ * -translation is a 1-by-n matrix in X-Y-Z triplets holding the rigid body translation data
+ * -rotation is a 1-by-n matrix in roll-pitch-yaw radians.
+ * -positions is the 1-by-n matrix of X-Y-Z marker positions
+```
+This function returns real-time data as two or three arrays: The translation and rotation of the defined rigid body, and the positions of a specified number of markers. If you don't want any marker positions, just set the input argument to be 0.
+## DataGetNextTransforms2_as_array
+```
+ * [fail, frame_counter, translation, rotation, positions, flags] = DataGetNextTransforms2_as_array(number_of_markers);
+ *
+ * This is a wrapper for DataGetNextTransforms2()
+ * hint: if there are no rigid bodies defined, this function will fail.
+ * note: The position 3D only gets returned to the number of markers you specify as the input argument.
+ * -frame_counter is the number of frames since initialisation
+ * -translation is a 1-by-n matrix in X-Y-Z triplets holding the rigid body translation data
+ * -rotation is a 1-by-n matrix in roll-pitch-yaw radians.
+ * -positions is the 1-by-n matrix of X-Y-Z marker positions
+```
+This function returns real-time data as two or three arrays: The translation and rotation of the defined rigid body, and the positions of a specified number of markers. If you don't want any marker positions, just set the input argument to be 0.
