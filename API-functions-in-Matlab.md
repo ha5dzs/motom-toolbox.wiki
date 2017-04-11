@@ -1,4 +1,4 @@
-If you type `help <function_name>`, you'll get these helper hints. While this is no substitute to the manual, it helped me as a quick reminder on what the functions do. I also added everything here as a single page, so you can search on it easier. If you can't find a function, it's worth checking the [convenience scripts and wrapper functions](Convenience-script-and-wrapper-functions) page too.
+If you type `help <function_name>`, you'll get these helper hints. While this is no substitute to the manual, it helped me as a quick reminder on what the functions do. I also added everything here as a single page, so you can search on it easier. If you can't find a function, it's worth checking the [convenience scripts and wrapper functions](Convenience-scripts-and-wrapper-functions) page too.
 
 # CombineXfrms
 ```
