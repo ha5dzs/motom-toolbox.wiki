@@ -1,6 +1,6 @@
 # This is the online documentation for Zoltan's Optotrak toolbox
 
-This toolbox allows you to initialise, configure and capture data using Northern Digital's Optotrak system, directly from Matlab. It has all the [documented API functions](API-functions-in-Matlab) accessible in Matlab. Note that [not all functions work properly](Theory-of-operation), so I wrote [convenience scripts and extra C functions](Convenience-scripts) to help with hardware and data handling. 
+This toolbox allows you to initialise, configure and capture data using Northern Digital's Optotrak system, directly from Matlab. It has all the [documented API functions](API-functions-in-Matlab) accessible in Matlab. Note that [not all functions work properly](Theory-of-operation), so I wrote [convenience scripts and extra C functions](Convenience-scripts-and-wrapper-functions) to help with hardware and data handling. 
 
 ## Where do I start?
 
