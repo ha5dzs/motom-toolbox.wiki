@@ -6,6 +6,7 @@ This toolbox allows you to initialise, configure and capture data using Northern
 
 If you are a total newcomer to the Optotrak system start by reading their documentation. Then, you can read the API documentation, to see how different functions are implemented. Then, [setting up the toolbox](Step-by-step-set-up-guide) will be much easier.
 I also included some [examples](Examples-and-recommended-practice) on how to use the system with this toolbox.
+You probably also want to [calibrate](Calibration) your system, if for any reason the factory calibration is not good enough, or you use many sensors in your set-up.
 
 
 
