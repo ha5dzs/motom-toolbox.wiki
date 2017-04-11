@@ -17,3 +17,14 @@ If you don't have the parallel computing toolbox, then you might be able to run 
 system('matlab -nodisplay -nodesktop -r "run data_collection_script");
 ```
 # Examples
+## get_real_time_position3d.m
+This script initialises the Optotrak system using the `standard` camera file. The data acquisition is configured using `stream_real_time_data_with_blocking.ini`. Then it executes OptotrakGetNodeInfo(), which reads the system settings, which correspond to the config file loaded earlier. Afterwards, the marker are being turned on by calling `OptotrakActivateMarkers()`, and the script collects 10 frames:
+```
+for(i=1:10)
+    % Invisible markers will be NaN.
+    [~, frames(i), positions(i, :), flags(i)] = DataGetNext3D_as_array; %You can use this in the render loop.
+end
+```
+When this is completed, the markers are turned off by calling `OptotrakDeActivateMarkers()`, and the system is shut down gracefully with `optotrak_kill`.
+## get_CU_01209_real_time_rigid_body_transform
+The CU-01209 is the infamous cube from NDI, and it has the legacy 3020-series connector. If you buy it with the Optotrak system, you will get a 3020 converter with it, and you can use with the Certus system. This cube is also used in the multi-sensor calibration scripts.
