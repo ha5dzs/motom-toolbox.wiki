@@ -1,5 +1,9 @@
 # 1. Obtain Matlab, and install Microsoft Visual Studio Community with C++ support
-Matlab needs a [supported C++ compiler](https://www.mathworks.com/support/compilers.html).
+Matlab needs a [supported C++ compiler](https://www.mathworks.com/support/compilers.html). Check if you have it installed properly by typing:
+```
+>> mex -setup
+```
+in Matlab.
 # 2. Install NDI's Optotrak drivers, and obtain the Optotrak API from Northern Digital
 You'll need to purchase the API separately. This includes a manual, and about 40 example source code files, and their compiled binaries.
 # 3. Copy the copy the library files to their respective locations
