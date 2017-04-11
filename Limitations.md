@@ -2,7 +2,7 @@ Here are some things that don't work properly with this toolbox:
 
 ***
 
-# Non-blocking mode
+# Non-blocking mode doesn't work
 Non-blocking mode is when you use (`Request<datatype>() -> DataIsReady() -> Receive<data_type>`) to get your data.
 For some reason, on 64-bit Windows, repeatedly calling `DataIsReady()` corrupts communication between the host computer and the SCU. Not sure why this happens, but I managed to replicate it in both C and Matlab, so I suspect it might be a bug in the API.
 For accessing real-time data, this is not really an issue, just read data out repeatedly in your main experimental loop, and you have data without problems.
@@ -14,7 +14,7 @@ batch_job_object = batch('optotrak_collector_script');
 
 ***
 
-# ODAU functions are not implemented properly
+# ODAU functions are not implemented
 Unfortunately I don't have an ODAU, and I couldn't do anything with it. I think you'll have to write wrapper functions in C as well, because the ODAU data is also organised in structure arrays.
 
 ***
