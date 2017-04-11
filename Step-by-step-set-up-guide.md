@@ -35,4 +35,4 @@ This script detects your environment, checks for compilers, generates the Matlab
 You only need to use this script once.
 
 # 6. Look at the examples and make your own code
-I added four examples, with accessing real-time and buffered data, with and without a rigid body.
+I added four [examples](Examples-and-recommended-practice), with accessing real-time and buffered data, with and without a rigid body.
