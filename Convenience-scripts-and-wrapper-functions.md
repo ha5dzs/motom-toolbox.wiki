@@ -9,4 +9,12 @@ Sometimes I work on a shared computer, which means that I can't add the path per
 Ideally, this is the first script you run, [after setting up your environment](Step-by-step-set-up-guide) in a few steps.
 ## `load_optotrak_lib.m`
 Once you compiled your files with `RUNME.m`, you won't have to do it again on the computer you are using. Execute this script to load the Optotrak library to Matlab, so you have access to all the API functions ([with these limitations](Theory-of-operation)).
-## 
+## `optotrak_<foobar>_decoder.m`
+These scripts decode the flags you recovered with the functions. Normally, in C, you have the `#define <foobar>` directives, but they get lost in the transition to Matlab. So, I made these functions, and they return a cell array with the names and meanings of the flags.
+## `optotrak_startup.m`
+This scripts does the optotrak reset dance, the following way:
+* Checking whether the compiled binaries exist
+* `TransputerDetermineSystemCfg()`
+* `TransputerLoadSystem('system')`
+* `TransputerInitializeSystem(2)`
+It is working as a function, so it returns a zero if completed successfully. It also has the necessary delays and error management, so if it fails for some reason, you'll hopefully have an idea why.
