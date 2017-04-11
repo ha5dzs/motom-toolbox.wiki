@@ -95,3 +95,68 @@ function [ fail ] = DataBufferStop(  )
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
 ```
+# DataBufferWriteData
+```
+function [ fail, puRealTimeData, puSpoolComplete, puSpoolStatus, pulFramesBuffered ] = DataBufferWriteData( puRealTimeData, puSpoolComplete, puSpoolStatus, pulFramesBuffered )
+%DATABUFFERWRITEDATA This is the function that 'catches' data from the Optotrak,
+% and it puts it to the correct destinations, which you have previously initialised using DataBufferInitializeFile() or DataBufferInitializeMem()
+% WARNING: This function will toss data away if you don't initialise destinations!
+%   -> puRealTimeData tells you if there is some real-time data to be received
+%       0: There is no data available
+% nonzero: There is data available
+%   -> puSpoolComplete tells you whether the operation is completed
+%       0: The operation is still in progress
+% nonzero: The operation is complete
+%   -> puSpoolStatus is an error indicator. It's 16 bits long, and the least significant byte contains the error type, and the upper byte contains the device ID.
+%       Device IDs are:
+%           0: OPTOTRAK
+%           1: DATA_PROPRIETOR
+%           2: ODAU1
+%           3: ODAU2
+%           4: ODAU3
+%           5: ODAU4
+%       Error codes:
+%           Not sure which ones these are in the header file. Maybe a better option is OptotrakGetErrorString()?
+%   -> pulFramesBuffered is the number of frames completed in the operation. This is ideal for making progress bars.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataGetNextTransforms
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest ] = DataGetNextTransforms( puFrameNumber, puElements, puFlags, pDataDest )
+%DATAGETNEXTTRANSFORMS This function gets you the next frame of acquired rigid body data
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of ridid body transforms found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough, or it didn't fit to its buffer.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the 6D data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# DataGetLatest3D
+```
+function [ fail, puFrameNumber, puElements, puFlags, pDataDest ] = DataGetLatest3D( puFrameNumber, puElements, puFlags, pDataDest )
+%DATAGETLATEST3D This function fetches the latest 3D position of the markers.
+%   -> puFrameNumber is a counter of frames since data acquisition began
+%   -> puElements is the number of markers found in the frame
+%   -> puFlags is a status indiator of the Optotrak system. It's a binary mask, so if multiple flags are set, you have to de-compose the number:
+%       1 (0x0001): OPTO_BUFFER_OVERRUN is undocumented, but it means that you lost data because you didn't read the buffer often enough, or it didn't fit to its buffer.
+%       2 (0x0002): OPTO_FRAME_OVERRUN is undocumented
+%       4 (0x0004): OPTO_NO_PRE_FRAMES_FLAG is undocumented
+%       8 (0x0008): OPTO_SWITCH_DATA_CHANGED_FLAG means you'll have to read out the switch data with RetrieveSwitchData()
+%      16 (0x0010): OPTO_TOOL_CONFIG_CHANGED_FLAG means that the device configuration changed.
+%      32 (0x0020): OPTO_FRAME_DATA_MISSED_FLAG is undocumented, but one can guess what it means :)
+% If you don't use switches in your CERTUS system, don't set the OPTOTRAK_SWITCH_AND_CONFIG_FLAG during OptotrakSetupCollection(). This way, if
+% puFlags is non-zero, it can be used as a handy error indicator.
+%   -> pDataDest is where the X-Y-Z data will be written to.
+%   fail is the return value of the function. The API docs don't go into details on what this does.
+%   So, 0 for all good, and pretty much anything else for fail.
+```
+# 
