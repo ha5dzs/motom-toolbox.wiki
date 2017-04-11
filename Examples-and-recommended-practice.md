@@ -28,3 +28,12 @@ end
 When this is completed, the markers are turned off by calling `OptotrakDeActivateMarkers()`, and the system is shut down gracefully with `optotrak_kill`.
 ## get_CU_01209_real_time_rigid_body_transform
 The CU-01209 is the infamous cube from NDI, and it has the legacy 3020-series connector. If you buy it with the Optotrak system, you will get a 3020 converter with it, and you can use with the Certus system. This cube is also used in the multi-sensor calibration scripts.
+Plug in the cube to the SCU's port 1, and execute the script.
+This script initialises the Optotrak system using the `standard` camera file. The data acquisition is configured using `stream_real_time_data_with_blocking.ini`. Then it executes OptotrakGetNodeInfo(), which reads the system settings, which correspond to the config file loaded earlier. Afterwards, the marker are being turned on by calling `OptotrakActivateMarkers()`, and the script collects 10 frames:
+```
+for(i=1:10)
+    % Invisible markers will be NaN.
+    [~, frames(i), translation(i, :), rotation(i,:), positions(i, :), flags(i)] = DataGetNextTransforms2_as_array(markers); %You can use this script in the render loop.
+end
+```
+When this is completed, the markers are turned off by calling `OptotrakDeActivateMarkers()`, and the system is shut down gracefully with `optotrak_kill`.
