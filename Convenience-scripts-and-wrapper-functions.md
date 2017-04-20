@@ -80,3 +80,28 @@ This function returns real-time data as two or three arrays: The translation and
  * -positions is the 1-by-n matrix of X-Y-Z marker positions
 ```
 This function returns real-time data as two or three arrays: The translation and rotation of the defined rigid body, and the positions of a specified number of markers. If you don't want any marker positions, just set the input argument to be 0.
+
+## convert_raw_file_to_position3d_array
+```
+[fail, position3d_array] = convert_raw_file_to_position3d_array(input_file_name)
+%This function reads a raw data file, and it converts the raw (or centroid) data to X-Y-Z triplets for each marker.
+% Note that the system must be properly initialised first, as the number of markers and the camera file has to be loaded to the system
+% Input arguments are:
+%   -> input_file_name is the file name with path, to the raw data file you want to process.
+% return values are:
+% -fail is 0 when everything went well. You will get error messages if something failed during the conversion process
+% -position3d_array is an array where each row is one frame, and each three columns are X-Y-Z triplets for a marker. i.e marker 1's Z coordinate is column 3, etc.
+```
+## convert_raw_file_to_rigid_euler_array
+```
+[fail, position3d_array, translation_array, rotation_array] = convert_raw_file_to_rigid_euler_array(input_file_name)
+% This function reads the raw data, and executes rigid body transforms.
+% Note that you must have the system properly initialised and your rigid bodies loaded/defined if you want this function to work.
+% Input arguments are:
+%   -> input_file_name is the name and path to the raw data you want to process.
+% Returns:
+% -fail is 0 when everything went well. You will get error messages if something failed during the conversion process
+% -position3d_array is an array where each row is one frame, and each three columns are X-Y-Z triplets for a marker. i.e marker 1's Z coordinate is column 3, etc.
+% -translation_array is the X-Y-Z coordinates of the rigid body. Each row is a frame, and each triplet belongs to a rigid body.
+% -rotation array is the roll-pitch-yaw rotation angles IN RADIANS. Each row is a frame, and each triplet belongs to a rigid body.
+```
