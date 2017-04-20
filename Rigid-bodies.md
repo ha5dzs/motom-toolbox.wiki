@@ -1,0 +1,1 @@
+This page will explain what rigid bodies are, and how to make and use them with the toolbox.
