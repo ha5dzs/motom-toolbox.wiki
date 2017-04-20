@@ -84,7 +84,7 @@ This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if
 Due to some [limitations](Theory-of-operation), some functions are implemented in C, and been made available as a .mex* file. these are listed below:
 ## `optotrak_tell_me_what_went_wrong()`
 This is a wrapper for `OptotrakGetErrorString()`, and it prints the output to Matlab's command window. This function is used quite frequently when generating error messages. I found that even though this function is working correctly, it doesn't fetch all the information. I regularly check `opto.err`, which is, in Windows, is located at `C:\ndigital\logs\opto.err`
-## RigidBodyAddFromFile_euler
+## `RigidBodyAddFromFile_euler()`
 ```
  * [fail] = RigidBodyAddFromFile_euler(rigid_body_id, start_marker, rigid_body_file);
  *
@@ -95,21 +95,21 @@ This is a wrapper for `OptotrakGetErrorString()`, and it prints the output to Ma
  * -> no_of_markers is the number of markers on the rigid body. At least 3 are needed. The max is 512.
  * -> rigid_body_file is the file, which is by default in C:\ndigital/rigid/*.rig. Do not use the extension.
 ```
-## DataGetNext3D_as_array
+## `DataGetNext3D_as_array()`
 ```
  * [frame_counter, position3d_array, flags] = DataGetNext3D_as_array();
  *
  * This is a wrapper for DataGetNext3D(), but it returns the Position3D data as an array, as opposed to structure array.
 ```
 This function returns real-time data as a 1-by-N array, where the position coordinates are stored in X-Y-Z triplets. Also, invisible markers are returned as NaNs. Otherwise, the function is identical to DataGetNext3D().
-## DataGetLatest3d_as_array
+## `DataGetLatest3d_as_array`
 ```
  * [frame_counter, position3d_array, flags] = DataGetLatest3D_as_array();
  *
  * This is a wrapper for DataGetLatest3D(), but it returns the Position3D data as an array, as opposed to structure array.
 ```
 This function returns real-time data as a 1-by-n array, where the position coordinates are stored in X-Y-Z triplets. Also, invisible markers are returned as NaNs. Otherwise, the function is identical to DataGetLatest3D().
-## DataGetLatestTransforms2_as_array
+## `DataGetLatestTransforms2_as_array()`
 ```
  * [fail, frame_counter, translation, rotation, positions, flags] = DataGetLatestTransforms2_as_array(number_of_markers);
  *
@@ -122,7 +122,7 @@ This function returns real-time data as a 1-by-n array, where the position coord
  * -positions is the 1-by-n matrix of X-Y-Z marker positions
 ```
 This function returns real-time data as two or three arrays: The translation and rotation of the defined rigid body, and the positions of a specified number of markers. If you don't want any marker positions, just set the input argument to be 0.
-## DataGetNextTransforms2_as_array
+## `DataGetNextTransforms2_as_array()`
 ```
  * [fail, frame_counter, translation, rotation, positions, flags] = DataGetNextTransforms2_as_array(number_of_markers);
  *
@@ -136,7 +136,7 @@ This function returns real-time data as two or three arrays: The translation and
 ```
 This function returns real-time data as two or three arrays: The translation and rotation of the defined rigid body, and the positions of a specified number of markers. If you don't want any marker positions, just set the input argument to be 0.
 
-## optotrak_convert_raw_file_to_position3d_array
+## `optotrak_convert_raw_file_to_position3d_array`
 ```
 [fail, position3d_array] = convert_raw_file_to_position3d_array(input_file_name)
 %This function reads a raw data file, and it converts the raw (or centroid) data to X-Y-Z triplets for each marker.
@@ -147,7 +147,7 @@ This function returns real-time data as two or three arrays: The translation and
 % -fail is 0 when everything went well. You will get error messages if something failed during the conversion process
 % -position3d_array is an array where each row is one frame, and each three columns are X-Y-Z triplets for a marker. i.e marker 1's Z coordinate is column 3, etc.
 ```
-## optotrak_convert_raw_file_to_rigid_euler_array
+## `optotrak_convert_raw_file_to_rigid_euler_array`
 ```
 [fail, position3d_array, translation_array, rotation_array] = convert_raw_file_to_rigid_euler_array(input_file_name)
 % This function reads the raw data, and executes rigid body transforms.
