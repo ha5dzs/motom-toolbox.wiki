@@ -31,7 +31,7 @@ Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
 This way, you made sure that all four header files are properly used, and now you prepared your environment for using the toolbox!
 
 # 5. Run `RUNME.m`
-This script detects your environment, checks for compilers, generates the Matlab compatible API files, compiles the additional C files, and adds itself to the path. If there is something missing, it will give you a meaningful error message and gives you a hint on how to solve the problem it is facing.
+This script detects your environment, checks for compilers, generates all the required binary files from the API library, compiles the additional C files, and adds itself to the path. If there is something missing, it will give you meaningful error messages and gives you a hint on how to solve the problem it is facing.
 You only need to use this script once.
 
 # 6. Look at the examples and make your own code
