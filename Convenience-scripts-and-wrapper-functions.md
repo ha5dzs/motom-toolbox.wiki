@@ -7,7 +7,7 @@ This script cleans build and temporary directories. As git [doesn't work conveni
 Sometimes I work on a shared computer, which means that I can't add the path permanently. You can run this script to add the relevant sub-directories to Matlab's path, allowing you to call these functions.
 ## `RUNME.m`
 Ideally, this is the first script you run, [after setting up your environment](Step-by-step-set-up-guide) in a few steps.
-## `load_optotrak_lib.m`
+## `optotrak_load_lib.m`
 Once you compiled your files with `RUNME.m`, you won't have to do it again on the computer you are using. Execute this script to load the Optotrak library to Matlab, so you have access to all the API functions ([with these limitations](Theory-of-operation)).
 ## `optotrak_<foobar>_decoder.m`
 These scripts decode the flags you recovered with the functions. Normally, in C, you have the `#define <foobar>` directives, but they get lost in the transition to Matlab. So, I made these functions, and they return a cell array with the names and meanings of the flags.
@@ -26,7 +26,7 @@ Use this script to get rid of any running Optotrak software, and to unload the l
 * After all these are completed, it unloads the Optotrak library.
 Note: If you type `clear all` in Matlab after calling this script and it crashes, you may well have a memory leak.
 
-## `are_two_markers_close.m`
+## `optotrak_are_two_markers_close.m`
 ```
 %This function tells you whether two markers are close to
 %each other.
@@ -43,7 +43,7 @@ Note: If you type `clear all` in Matlab after calling this script and it crashes
 %   1: if the coordinates are close to each other
 %   0: if the coordinates are further away from each other
 ```
-## `are_two_points_close.m`
+## `optotrak_are_two_points_close.m`
 ```
 %This function tells you whether two points are close in a form of a boolean.
 %   By default, the tolerance is 25mm. You can change this by tossing a third
@@ -56,7 +56,7 @@ Note: If you type `clear all` in Matlab after calling this script and it crashes
 %   1: if the coordinates are close to each other
 %   0: if the coordinates are further away from each other
 ```
-## `get_distance.m`
+## `optotrak_get_distance.m`
 ```
 %This function calculates the distance between two x-y-z
 %coordinates.
@@ -66,7 +66,7 @@ Note: If you type `clear all` in Matlab after calling this script and it crashes
 % Output arguments are:
 % -distance is the distance between the two points.
 ```
-## `get_marker_coords.m`
+## `optotrak_get_marker_coords.m`
 ```
 %This function returns the coordinates of a single marker.
 % Note that this script calls DataGetLatest3D_as_array, to minimise execution time.
@@ -136,7 +136,7 @@ This function returns real-time data as two or three arrays: The translation and
 ```
 This function returns real-time data as two or three arrays: The translation and rotation of the defined rigid body, and the positions of a specified number of markers. If you don't want any marker positions, just set the input argument to be 0.
 
-## convert_raw_file_to_position3d_array
+## optotrak_convert_raw_file_to_position3d_array
 ```
 [fail, position3d_array] = convert_raw_file_to_position3d_array(input_file_name)
 %This function reads a raw data file, and it converts the raw (or centroid) data to X-Y-Z triplets for each marker.
@@ -147,7 +147,7 @@ This function returns real-time data as two or three arrays: The translation and
 % -fail is 0 when everything went well. You will get error messages if something failed during the conversion process
 % -position3d_array is an array where each row is one frame, and each three columns are X-Y-Z triplets for a marker. i.e marker 1's Z coordinate is column 3, etc.
 ```
-## convert_raw_file_to_rigid_euler_array
+## optotrak_convert_raw_file_to_rigid_euler_array
 ```
 [fail, position3d_array, translation_array, rotation_array] = convert_raw_file_to_rigid_euler_array(input_file_name)
 % This function reads the raw data, and executes rigid body transforms.
