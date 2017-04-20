@@ -25,10 +25,65 @@ Use this script to get rid of any running Optotrak software, and to unload the l
 * `TransputerShutDownSystem()`
 * After all these are completed, it unloads the Optotrak library.
 Note: If you type `clear all` in Matlab after calling this script and it crashes, you may well have a memory leak.
+
+## `are_two_markers_close.m`
+```
+%This function tells you whether two markers are close to
+%each other.
+%   By default, the tolerance is 25mm. You can change this by tossing a third
+%   argument, in millimetres.
+% Input arguments are:
+%   -> marker_number_1 is the NUMBER of the marker in the Optotrak system.
+%   -> marker_number_2 is the NUMBER of the marker in the Optotrak system.
+%   -> optionally, tolerance, which is a number is millimetres.
+% You can specify any marker, and the function will fail if you are out of
+% bounds.
+% Output argument is:
+% Output argument is:
+%   1: if the coordinates are close to each other
+%   0: if the coordinates are further away from each other
+```
+## `are_two_points_close.m`
+```
+%This function tells you whether two points are close in a form of a boolean.
+%   By default, the tolerance is 25mm. You can change this by tossing a third
+%   argument, in millimetres.
+% Input arguments are:
+%   -> coord_triplet_1 is the X-Y-Z coordinate triplet of the first point
+%   -> coord_triplet_2 is the X-Y-Z coordinate triplet of the second point
+%   -> optionally, tolerance which is in millimetres
+% Output argument is:
+%   1: if the coordinates are close to each other
+%   0: if the coordinates are further away from each other
+```
+## `get_distance.m`
+```
+%This function calculates the distance between two x-y-z
+%coordinates.
+% Input arguments are:
+%   -> coord_triplet_1 is the X-Y-Z coordinate triplet of the fist point
+%   -> coord_triplet_2 is the X-Y-Z coordunate triplet of the second
+% Output arguments are:
+% -distance is the distance between the two points.
+```
+## `get_marker_coords.m`
+```
+%This function returns the coordinates of a single marker.
+% Note that this script calls DataGetLatest3D_as_array, to minimise execution time.
+%Input arguments are:
+%   -> marker_number is the marker that you are querying
+%Output arguments are:
+% -fail is 0 when the operation was successful.
+%  If the marker is not visible, fail will be -1.
+%  If the marker is outside the detected number of markers, fail will be 1000
+% marker_coords is a 1-by-3 array, which contains the selected marker coordinates.
+```
+## `optotrak_stop_buffering_and_write_out.m`
+This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if you initialised the buffer `DataBufferInitializeFile()`, then the raw data file you generated still stays open, even after you finished data collection. This can potentially corrupt your data, and this function calls `FileClose(0)` to prevent it from happening.
 # Wrapper functions in C
 Due to some [limitations](Theory-of-operation), some functions are implemented in C, and been made available as a .mex* file. these are listed below:
 ## `optotrak_tell_me_what_went_wrong()`
-This is a wrapper for OptotrakGetErrorString(), and it prints the output to Matlab's command window. This function is used quite frequently when generating error messages. I found that even though this function is working correctly, it doesn't fetch all the information. I regularly check `opto.err`, which is, in Windows, is located at `C:\ndigital\logs\opto.err`
+This is a wrapper for `OptotrakGetErrorString()`, and it prints the output to Matlab's command window. This function is used quite frequently when generating error messages. I found that even though this function is working correctly, it doesn't fetch all the information. I regularly check `opto.err`, which is, in Windows, is located at `C:\ndigital\logs\opto.err`
 ## RigidBodyAddFromFile_euler
 ```
  * [fail] = RigidBodyAddFromFile_euler(rigid_body_id, start_marker, rigid_body_file);
