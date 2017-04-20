@@ -5,17 +5,7 @@ The config files are written in the standard .ini syntax, and allows to manually
 Of course, you can initialise with `OptotrakSetProcessingFlags()` and `OptotrakSetupCollection()`, but it's your choice. I have included a few config files in the code.
 ## When accessing real-time data, watch for the sampling frequencies
 If you want to immediately visualise the position data (for example, body tracking in virtual reality), you should include `DataGetLatest3D_as_array()` or `DataGetNext3D()_as_array` in your render loop. If possible, match the frame rate of the Optotrak system to the frame rate of your rendering. The Optotrak system usually can work faster than the video rendering. So, if this is the case, use `DataGetNext3D()_as_array`, if not, use `DataGetLatest3D_as_array()`.
-## When buffering data, start the data collection in a different thread.
-If the Optotrak system is configured to collect buffered data, you will find that `<FUNCTION NAME HERE>` or `<FUNCTION NAME HERE>` will hold for the entire data acquisition (or, in NDI's terminology, 'collection') time. If you have the Parallel computing toolbox purchased with Matlab, you can start the data collection as a separate thread, like so:
-```
-parpool local; % Start the parallel pool, if not done already
-batch_object = batch('data_collection_script');
-```
-...where `data_collection_script` is the one which has `<FUNCTION NAME HERE>` or `<FUNCTION NAME HERE>` included, and it also saves the data into a file. This way, while the Optotrak system is recording data, you can do other things in your code.
-If you don't have the parallel computing toolbox, then you might be able to run run a second instance of Matlab, but it has a longer start-up delay:
-```
-system('matlab -nodisplay -nodesktop -r "run data_collection_script");
-```
+
 # Examples
 ## get_real_time_position3d.m
 This script initialises the Optotrak system using the `standard` camera file. The data acquisition is configured using `stream_real_time_data_with_blocking.ini`. Then it executes OptotrakGetNodeInfo(), which reads the system settings, which correspond to the config file loaded earlier. Afterwards, the marker are being turned on by calling `OptotrakActivateMarkers()`, and the script collects 10 frames:
