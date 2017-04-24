@@ -84,7 +84,7 @@ Note: If you type `clear all` in Matlab after calling this script and it crashes
 This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if you initialised the buffer `DataBufferInitializeFile()`, then the raw data file you generated still stays open, even after you finished data collection. This can potentially corrupt your data, and this function calls `FileClose(0)` to prevent it from happening.
 
 ## `optotrak_generate_rigid_body_file()`
-This function generates a rigid body file with the specified marker positions. You can use this script to make the rigid body file to calibrate your system, or to create a rigid body programmatically.
+This function generates a rigid body file with the specified marker positions. You can use this script to make the rigid body file to calibrate your system, or to create a rigid body programmatically. The topic of rigid bodies is huge, so I made a separate page: [read more about rigid bodies here](Rigid-bodies).
 ```
 %OPTOTRAK_GENERATE_RIGID_BODY_FILE This function creates a rigid body file, so you can use it with RigidBodyAddFromFile().
 % NOTE: IF you use this for calibration, please Please PLEASE make sure you use millimetres! The toolbox relies on the metric system.
