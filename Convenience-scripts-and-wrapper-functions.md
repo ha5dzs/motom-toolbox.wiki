@@ -82,6 +82,38 @@ Note: If you type `clear all` in Matlab after calling this script and it crashes
 ```
 ## `optotrak_stop_buffering_and_write_out.m`
 This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if you initialised the buffer `DataBufferInitializeFile()`, then the raw data file you generated still stays open, even after you finished data collection. This can potentially corrupt your data, and this function calls `FileClose(0)` to prevent it from happening.
+
+## `optotrak_generate_rigid_body_file()`
+This function generates a rigid body file with the specified marker positions. You can use this script to make the rigid body file to calibrate your system, or to create a rigid body programmatically.
+```
+%OPTOTRAK_GENERATE_RIGID_BODY_FILE This function creates a rigid body file, so you can use it with RigidBodyAddFromFile().
+% NOTE: IF you use this for calibration, please Please PLEASE make sure you use millimetres! The toolbox relies on the metric system.
+% The function has two uses:
+%   -For calibrating a system, you can specify a marker which will be the origin.
+%    This means that the selected marker's coordinates will be [0, 0, 0]. All other coordinates will be translated.
+%   -You can also use the coordinates as they come from the system, for instance for creating virtual markers.
+% Input arguments are:
+%   -> coordinates is a 1-by-N*3 array, containing the X-Y-Z position triplets for each marker.
+%   -> origin_marker is the marker to be used as the origin. This is good for calibration
+%       Set this to the appropriate number of marker to use that marker as origin. The manual calls this a 'local' coordinate system
+%       If you don't want this feature, set it to 0, and the rigid body will be in the 'default' coordinate system.
+%   -> filename is the path to where the rigid body file will be created.
+%       If you want, you can set this to C:\ndigital\rigid\<your_rigid_body>.RIG
+%       Make sure you have permission though.
+%   -> coordinate_tolerance is the marker position tolerance in millimetres
+%       It specifies how much the rigid body conversion error can be before the system decides that it wouldn't return a transformation.
+%       Valid range is 0.05...10mm
+%   -> normal_vector_coordinates is a 1-by-N array. The normal vectors are perpendicular to the marker's plane.
+%       Note that you have to specify a normal vector for EVERY rigid body marker you use.
+%       For simple rigid bodies, all normal vectors can point to the same direction
+% Optional input argument is:
+%   -> minimum_visible_markers is a number that tells the Optotrak system to give up transforming rigid bodies 
+% Output argument is:
+%   -fail, which is zero when everything worked out. There are built-in sanity checks and error messages in this script.
+```
+
+***
+
 # Wrapper functions in C
 Due to some [limitations](Theory-of-operation), some functions are implemented in C, and been made available as a .mex* file. these are listed below:
 ## `optotrak_tell_me_what_went_wrong()`
