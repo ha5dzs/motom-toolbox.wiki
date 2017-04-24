@@ -24,7 +24,10 @@ The use of Euler angles is the most logical approach: it has a translation (X-Y-
 
 ***
 
-# No raw (centroid) or full raw (centroid + status) data available
+# No raw (centroid) or full raw (centroid + status) data available in Matlab
 The wrapper functions I wrote have access to the raw data, and they are set to do the conversion on the host computer. 99.9% of Matlab users won't need this feature. NDI's algorithm is very accurate and robust. If you want to develop your own, you can add a centroid conversion script.
 
 ***
+
+# Only raw data is stored in the NDI floating-point files when buffering data to the hard drive
+Storing raw data is very convenient, as it allows the extraction of coordinates as well as rigid body transforms. Also, should you decide to re-calibrate your system, you can do the conversion with the updated camera files or rigid body definitions.
