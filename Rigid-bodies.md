@@ -6,6 +6,23 @@ However, the problem gets more and more complicated with adding more markers. Al
 
 Then, the system can be set to track the position and orientation of the rigid body, which can be used for further processing. 
 
-# How to create your own rigid bodies with the toolbox
-If you don't want to / can't use NDI's software, you can define a rigid body programmatically. Here is what you need:
-* 
+# What do I need to create rigid bodies?
+If you don't want to or can't use NDI's software, you can define a rigid body programmatically with the toolbox. A rigid body will need:
+* Marker positions, which tell the system where are the markers
+* Normal vectors, which tell the system which way the markers point to
+* Tolerance, which specifies how precise the rigid body transform should be
+
+If you have the required information, you can go and create a rigid body with `optotrak_generate_rigid_body_file()`
+
+However, before diving into the subject, here are a few things to consider first:
+* Do you want to use your rigid body for calibration and tracking?
+
+If you want to calibrate your system you can define a rigid body, and you can set a coordinate to be the origin. This can be useful for example when the experimental table has some pre-installed markers. You can manually enter the coordinates of these markers, **however, make 100% sure you are using the metric system, in millimetres to specify marker positions**. Creating the normal vector array is are easy, because the markers usually are perpendicular to a plane.
+
+* Do you just want to define a rigid body only for tracking?
+
+You can keep the coordinates as they are but you still have to calculate the normal vectors. Also, you need to make sure that the length of the normal vectors are 1. This might not be a trivial task, depending on your design.
+
+As a rule of thumb, I would recommend creating simple rigid bodies with `optotrak_generate_rigid_body_file()`, and use NDI's software if you want something complex.
+
+# Using the matlab toolbox to create rigid bodies.
