@@ -25,4 +25,4 @@ You can keep the coordinates as they are but you still have to calculate the nor
 
 As a rule of thumb, I would recommend creating simple rigid bodies with `optotrak_generate_rigid_body_file()`, and use NDI's software if you want something complex.
 
-# Using the matlab toolbox to create rigid bodies.
+# Using the Matlab toolbox to create rigid bodies.
