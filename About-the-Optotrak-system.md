@@ -8,3 +8,12 @@ The Optotrak system is a camera-based motion capture system released by [Norther
 Normally users wouldn't just want to use a single marker, but many markers in the same time. The Optotrak Certus system supports a maximum of 512 markers. If these markers were on all the time, it will be nearly impossible to separate which marker belongs to which centroid in the raw data, so they decided to use time division with the markers. With the use of a device they call a strober, it is possible to sequentially activate the markers for a short period of time, and hence quickly capture the position of a large number of markers. The position sensor and the strober are connected via the System Control Unit (SCU), and the SCU is connected to the computer where the system is configured and the data is saved to.
 
 
+Sometimes a marker is not visible to the position sensor. In this case, the position data is invalid, and this toolbox is returning a not-a-number (NaN) in Matlab. If you want to reduce the chance of a marker becoming invisible, you may want to relocate the marker to somewhere more convenient, or you could add an other position sensor to the system.
+
+# Scalability and flexibility
+
+One of the key features of the Optotrak system that it allows you to tailor it to your needs. You can connect up to eight position sensors, and you can simultaneously process images from 14 cameras. There are pre-defined tools and [rigid bodies](Rigid-bodies) available, which you can use for tracking.
+
+In addition to the 
+
+
