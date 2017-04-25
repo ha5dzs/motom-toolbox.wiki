@@ -16,6 +16,14 @@ One of the key features of the Optotrak system that it allows you to tailor it t
 
 In addition to the position sensors and the markers, it is also possible to connect an Optotrak Data Acquisition Unit (ODAU) to the system, which allows you to record analogue and digital signals along with the position data. If you have an ODAU connected, you can only connect up to six position sensors at the same time.
 
-# How to connect the Optotrak system 
+# How to connect the Optotrak system to the host computer
+You can connect to the system in three ways:
+* PCI card
+You can get the PCI card, with a maximum theoretical bandwidth of 1064 Mbit/s, but the driver only works on 32-bit systems
+* Ethernet link
+You can use the Ethernet port on the SCU to get up to 100 Mbit/s bandwidth, but you'll need to configure the SCU's Ethernet interface manually via the RS-232 port.
+* USB link
+You can get an adaptor that connects to the link port. It uses an FTDI chip, but it doesn't work on Windows 10. do not use the FTDI driver through, use the driver supplied.
+
 
 
