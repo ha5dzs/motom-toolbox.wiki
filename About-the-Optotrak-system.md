@@ -1,1 +1,8 @@
-This page will have a small summary of what the Optotrak system does.
+> Disclaimer: This page is by far no substitute for any of the documentation released by Northern Digital. It is intended as a mere introduction to the Optotrak system, in a similar manner how it would happen at a convention or a conference. Do not exclusively rely on this documentation.
+
+***
+
+# What is the Optotrak system, and how does it work?
+The Optotrak system is a camera-based motion capture system released by [Northern Digital](https://www.ndigital.com/), and the [Optotrak](https://www.ndigital.com/msci/products/optotrak-certus/) is a particular product line of motion capture systems they sell. It uses infrared light emitting diodes (IR LEDs) as the position markers. When an IR LED is on, it will be seen by a position sensor. Since a position sensor has 3 cameras in it which are placed slightly apart, the three images of the marker with the IR LED in it will be slightly different. The marker will be seen as a 'blob' in the cameras' image. It is possible to work with this extracted, 'raw' or 'centroid' data, but also the Optotrak system can use [a few](https://archive.org/details/institutionescal020326mbp) [different](http://people.csail.mit.edu/bkph/papers/Relative_Orientation.pdf) algorithms to determine where that marker is, and return 3D coordinates.
+
+Normally users wouldn't just want to use a single marker, but many markers in the same time. The Optotrak Certus system supports a maximum of 512 markers. If these markers were on all the time, it will be nearly impossible to separate which marker belongs to which centroid in the raw data, so they decided to use time division with the markers.
