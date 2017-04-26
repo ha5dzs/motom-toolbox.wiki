@@ -56,4 +56,4 @@ fail = optotrak_generate_rigid_body_file(marker_coordinates, origin_marker, 'my_
 ```
 And now, you have `my_first_rigid_body.rig` created, and if you copy this file to the rigid body directory (Windows: C:\ndigital\rigid\), you can call it via: `RigidBodyAddFromFile()`.
 
-Then, you can execute the calibration script. 
+Then, you can execute the [calibration script](Calibration). 
