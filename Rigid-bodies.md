@@ -36,12 +36,12 @@ The coordinates of the marker will be, in X-Y-Z triplets:
 Now, you need to define which direction the markers point to. The three markers on the table are pointing upwards (Z-axis, positive), and the fourth marker above the table point towards the camera (Y axis, negative).
 
 The normal vectors the are also defined in X-Y-Z triplets:
-`Normal 1: [0, 0, 1]`, `Normal 2: [0, 0, 1]`, and `Normal 3: [0, -1, 0]`
+`Normal 1: [0, 0, 1]`, `Normal 2: [0, 0, 1]`, `Normal 3: [0, 0, 1]` and `Normal 4: [0, -1, 0]`
 
 Note that `optotrak_generate_rigid_body_file()` is expecting these coordinates as an 1-by-N*3 array, where N is the the number of markers. So, in Matlab, define these as:
 ```
 marker_coordinates = [0, 0, 0, 1000, 0, 0, 0, 1000, 0, 500, 500, 500]; %Note that we always work in millimetres!
-normal_vectors = [0, 0, 1, 0, 0, 1, 0, -1, 0]; %The length of the vectors must be 1.
+normal_vectors = [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0]; %The length of the vectors must be 1.
 ```
 Since we entered the coordinates manually, we won't have to change the origin.
 ```
