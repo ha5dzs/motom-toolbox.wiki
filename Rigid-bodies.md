@@ -58,4 +58,4 @@ fail = optotrak_generate_rigid_body_file(marker_coordinates, origin_marker, 'my_
 ```
 Assuming nothing went wrong and you didn't see any error messages, fail should be 0, and you now have `my_first_rigid_body.rig` created. Once you copied this file to the rigid body directory (Windows: C:\ndigital\rigid\), you can call it via: `RigidBodyAddFromFile()` in a properly initialised system.
 
-Then, you can execute the [calibration script](Calibration), which aligns the position sensor's global coordinate system with the local coordinate system of the rigid body you just created.
+Then, you can execute the [calibration script](Calibration), which aligns the position sensor's global coordinate system with the local coordinate system of the rigid body you just created. It's also worthwhile keeping the rigid body definition loaded during an experiment, so you can restore the alignment in the data, should the table have been accidentally moved. For instance, you can check if the table have been moved outside tolerance with `optotrak_are_two_points_close()`.
