@@ -45,15 +45,15 @@ Since we entered the coordinates manually, we won't have to change the origin.
 ```
 origin_marker = 0; %If you want to change the origin to a particular marker, select the it here.
 ```
-You can also specify the minimum number of markers visible. While this can be useful in some cases, for calibration, you should require all the markers to be visible. This makes the calibration more accurate, and you can easily check whether the rigid body transform was successful, for example by calling `DataGetLatestTransforms2_as_array()`. Also, you can specify how much conversion error you are allowing. So:
+You can also specify the minimum number of markers visible. While this can be useful in some cases, it's unacceptable for the purpose of calibration: you should require all the markers to be visible at all times. This makes the calibration more accurate, and you can easily check whether the rigid body transform was successful, for example by calling `DataGetLatestTransforms2_as_array()` later-on. Also, you can specify how much conversion error you are allowing. So:
 ```
 minimum_markers_visible = 4; %Can do it with 3, but you really shouldn't...
-conversion_tolerance = 1; %Only 1 mm error is allowed.
+conversion_tolerance = 1; %Only 1 mm error is allowed. You can go down to 0.005mm!
 ```
 And now, you are ready to call the function:
 ```
 fail = optotrak_generate_rigid_body_file(marker_coordinates, origin_marker, 'my_first_rigid_body.rig', conversion_tolerance, normal_vectors, minimum_markers_visible);
 ```
-And now, you have `my_first_rigid_body.rig` created, and if you copy this file to the rigid body directory (Windows: C:\ndigital\rigid\), you can call it via: `RigidBodyAddFromFile()`.
+Assuming nothing went wrong and you didn't see any error messages, fail should be 0, and you now have `my_first_rigid_body.rig` created. Once you copied this file to the rigid body directory (Windows: C:\ndigital\rigid\), you can call it via: `RigidBodyAddFromFile()` in a properly initialised system.
 
 Then, you can execute the [calibration script](Calibration). 
