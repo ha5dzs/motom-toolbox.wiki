@@ -43,7 +43,7 @@ Note that `optotrak_generate_rigid_body_file()` is expecting these coordinates a
 marker_coordinates = [0, 0, 0, 1000, 0, 0, 0, 1000, 0, 500, 500, 500]; %Note that we always work in millimetres!
 normal_vectors = [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0]; %The length of the vectors must be 1.
 ```
-Since we entered the coordinates manually, we won't have to change the origin.
+Since we entered the coordinates manually, we won't have to change the origin. But, for any reason, if you decide that Marker 3 should be the origin from now on, the function will modify the coordinates accordingly, so marker 3 will be exported as `[0, 0, 0]` in the rigid body file.
 ```
 origin_marker = 0; %If you want to change the origin to a particular marker, select the it here.
 ```
