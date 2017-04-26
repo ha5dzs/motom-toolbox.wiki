@@ -4,7 +4,9 @@ Sometimes, tracing marker positions themselves is not enough.  For instance, if 
 
 However, the problem gets more and more complicated with adding more markers. Also, in most cases the user is interested in the whereabouts of a solid object, as opposed to a handful of coordinates. Provided that the distances between the markers are constant, it is possible to assign a set of markers to a rigid body definition.
 
-Then, the system can be set to track the position and orientation of the rigid body, which can be used for further processing. 
+## Why rigid bodies can be useful?
+
+The system can be set to convert a specified set of markers to a single rigid body, so it can track the position and orientation of the rigid body itself, which can be used for further processing. This can make processing data easier, as you won't have to do this manually. Of course, the position data is always available, so you can do the conversion yourself, if you want to.
 
 # What do I need to create rigid bodies?
 If you don't want to or can't use NDI's software, you can define a rigid body programmatically with the toolbox. A rigid body will need:
