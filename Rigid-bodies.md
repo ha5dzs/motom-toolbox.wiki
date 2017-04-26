@@ -29,6 +29,31 @@ As a rule of thumb, I would recommend creating simple rigid bodies with `optotra
 Let's assume you are working in a lab and you want to calibrate your system. You have a set of markers on the experimental rig, and you know their locations: For example, it's a square table with 4 markers on it: 3 markers are on the table's plane, and the fourth marker is in the very centre of the table, but elevated. Let's say that the markers are 1 m apart in the corners, and the fourth marker is 50 cm above in the middle.
 
 The coordinates of the marker will be, in X-Y-Z triplets:
-`Marker 1: [0, 0, 0]`, `Marker 2: [1000, 0, 0]`, `Marker 3: [0, 1000, 0]`, and finally, `Marker 4: [500, 500, 500]`.
+`Marker 1: [0, 0, 0]`, `Marker 2: [1000, 0, 0]`, `Marker 3: [0, 1000, 0]`, and finally, `Marker 4: [500, 500, 500]`
 
 Now, you need to define which direction the markers point to. The three markers on the table are pointing upwards (Z-axis, positive), and the fourth marker above the table point towards the camera (Y axis, negative).
+
+The normal vectors the are also defined in X-Y-Z triplets:
+`Normal 1: [0, 0, 1]`, `Normal 2: [0, 0, 1]`, and `Normal 3: [0, -1, 0]`
+
+Note that `optotrak_generate_rigid_body_file()` is expecting these coordinates as an 1-by-N*3 array, where N is the the number of markers. So, in Matlab, define these as:
+```
+marker_coordinates = [0, 0, 0, 1000, 0, 0, 0, 1000, 0, 500, 500, 500]; %Note that we always work in millimetres!
+normal_vectors = [0, 0, 1, 0, 0, 1, 0, -1, 0]; %The length of the vectors must be 1.
+```
+Since we entered the coordinates manually, we won't have to change the origin.
+```
+origin_marker = 0; %If you want to change the origin to a particular marker, select the it here.
+```
+You can also specify the minimum number of markers visible. While this can be useful in some cases, for calibration, you should require all the markers to be visible. This makes the calibration more accurate, and you can easily check whether the rigid body transform was successful, for example by calling `DataGetLatestTransforms2_as_array()`. Also, you can specify how much conversion error you are allowing. So:
+```
+minimum_markers_visible = 4; %Can do it with 3, but you really shouldn't...
+conversion_tolerance = 1; %Only 1 mm error is allowed.
+```
+And now, you are ready to call the function:
+```
+fail = optotrak_generate_rigid_body_file(marker_coordinates, origin_marker, 'my_first_rigid_body.rig', conversion_tolerance, normal_vectors, minimum_markers_visible);
+```
+And now, you have `my_first_rigid_body.rig` created, and if you copy this file to the rigid body directory (Windows: C:\ndigital\rigid\), you can call it via: `RigidBodyAddFromFile()`.
+
+Then, you can execute the calibration script. 
