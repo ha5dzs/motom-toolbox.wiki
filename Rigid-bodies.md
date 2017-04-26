@@ -25,4 +25,10 @@ You can keep the coordinates as they are but you still have to calculate the nor
 
 As a rule of thumb, I would recommend creating simple rigid bodies with `optotrak_generate_rigid_body_file()`, and use NDI's software if you want something complex.
 
-# Using the Matlab toolbox to create rigid bodies.
+# Using the Matlab toolbox to create rigid bodies
+Let's assume you are working in a lab and you want to calibrate your system. You have a set of markers on the experimental rig, and you know their locations: For example, it's a square table with 4 markers on it: 3 markers are on the table's plane, and the fourth marker is in the very centre of the table, but elevated. Let's say that the markers are 1 m apart in the corners, and the fourth marker is 50 cm above in the middle.
+
+The coordinates of the marker will be, in X-Y-Z triplets:
+`Marker 1: [0, 0, 0]`, `Marker 2: [1000, 0, 0]`, `Marker 3: [0, 1000, 0]`, and finally, `Marker 4: [500, 500, 500]`.
+
+Now, you need to define which direction the markers point to. The three markers on the table are pointing upwards (Z-axis, positive), and the fourth marker above the table point towards the camera (Y axis, negative).
