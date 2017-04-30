@@ -19,6 +19,17 @@ This function does the optotrak reset dance, the following way:
 * `TransputerInitializeSystem(2)`
 
 It is working as a function, so it returns a zero if completed successfully. It also has the necessary delays and error management, so if it fails for some reason, you'll hopefully have an idea why.
+
+## `optotrak_set_up_system.m`
+```
+This function loads the specified camera calibration file, loads the camera parameters, and then it sets up data acquisition from a specified ini file.
+% Input argumens are:
+%   -> camera_calibration_file is a file in your ndigital directory by default. Don't use the extension, just the name
+%   -> data_acquisition_config_file is the ini file you edited/generated.
+% fail is 0 upon success, and the function terminates with an error message if something went wrong.
+```
+This function calls `OptotrakLoadCameraParameters()` and `OptotrakSetupCollectionFromFile()`.
+
 ## `optotrak_kill.m`
 Use this script to get rid of any running Optotrak software, and to unload the libraries from the memory. These are the steps it does:
 * `OptotrakDeActivateMarkers()`
