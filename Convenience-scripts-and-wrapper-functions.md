@@ -123,6 +123,32 @@ This function generates a rigid body file with the specified marker positions. Y
 %   -fail, which is zero when everything worked out. There are built-in sanity checks and error messages in this script.
 ```
 
+## `optotrak_is_a_coord_close_to_a_plane()`
+Sometimes you need to check if a coordinate is in the close vicinity of a virtual wall along a specific X, Y, or Z coordinate. This function allows you to check this with a single line of code.
+```
+%OPTOTRAK_IS_A_COORD_CLOSE_TO_A_PLANE This function returns 1 if a
+%coordinate is close to a selected plane, and 0 if it isn't.
+% Input arguments are:
+%   -> coord_triplet is a 1-by-3 array, with the X-Y-Z coordinates 
+%   -> plane is the X, Y, or Z plane you want to test for.
+%      Give this arguments as a string, i.e. 'X', or 'z'
+%   -> threshold is the distance in millimetres. If not specified, it
+%      defaults to 5 mm.
+```
+
+## `optotrak_is_a_marker_close_to_a_plane()`
+Sometimes you need to check if a properly initialised and visible Optotrak marker is in the close vicinity of a virtual wall along a specific X, Y, or Z coordinate. This function allows you to check this with a single line of code.
+```
+%OPTOTRAK_IS_A_COORD_CLOSE_TO_A_PLANE This function returns 1 if a
+%coordinate is close to a selected plane, and 0 if it isn't.
+% Input arguments are:
+%   -> coord_triplet is a 1-by-3 array, with the X-Y-Z coordinates 
+%   -> plane is the X, Y, or Z plane you want to test for.
+%      Give this arguments as a string, i.e. 'X', or 'z'
+%   -> threshold is the distance in millimetres. If not specified, it
+%      defaults to 5 mm.
+```
+
 ***
 
 # Wrapper functions in C
