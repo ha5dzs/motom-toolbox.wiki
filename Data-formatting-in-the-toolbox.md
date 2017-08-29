@@ -1,0 +1,31 @@
+The toolbox saves data in a format that is more convenient for Matlab users.  
+Generally 2D arrays are used, where each row is a frame of captured data, and three columns are used for each entry. All data arrays must have a multiple of 3 columns. The data is in double-precision floating-point.
+# Marker position array
+In each row, a marker's coordinates are stored in X-Y-Z triplets. For example, where there are M frames and N markers:
+```matlab
+coorindate_array = [
+frame1_marker1_X, frame1_marker1_Y, frame1_marker1_Z, frame1_marker2_X, frame1_marker2_Y, frame1_marker2_Z, ..., frame1_markerN_X, frame1_markerN_Y, frame1_markerN_Z;
+frame2_marker1_X, frame2_marker1_Y, frame2_marker1_Z, frame2_marker2_X, frame2_marker2_Y, frame2_marker2_Z, ..., frame2_markerN_X, frame2_markerN_Y, frame2_markerN_Z;
+.
+.
+.
+frameM_marker1_X, frameM_marker1_Y, frameM_marker1_Z, frameM_marker2_X, frameM_marker2_Y, frameM_marker2_Z,..., frameM_markerN_X, frameM_markerN_Y, frameM_markerN_Z;
+```
+
+
+# Rigid body arrays
+When there is a rigid body defined, there are two arrays generated. The translation array tells where the calculated centroid object is with respect to the coordinate system, and the rotation array tells the orientation of the object with respect to the rigid body definition by default. Each row corresponds to a frame.
+If there is more than one rigid body defined, the C code generates more columns in the return array. 
+## Translation
+Translation is returned for each frame, with X-Y-Z triplets for each rigid body. For M frames and N rigid bodies, the array looks like this:
+```matlab
+translation_array = [
+frame1_rigidBody1_X, frame1_rigidBody1_Y, frame1_rigidBody1_Z, frame1_rigidBody2_X, frame1_rigidBody2_Y, frame1_rigidBody2_Z, ..., frame1_rigidBodyN_X, frame1_rigidBodyN_Y, frame1_rigidBodyN_Z;
+frame2_rigidBody1_X, frame2_rigidBody1_Y, frame2_rigidBody1_Z, frame2_rigidBody2_X, frame2_rigidBody2_Y, frame2_rigidBody2_Z, ..., frame2_rigidBodyN_X, frame2_rigidBodyN_Y, frame2_rigidBodyN_Z;
+.
+.
+.
+frameM_rigidBody1_X, frameM_rigidBody1_Y, frameM_rigidBody1_Z, frameM_rigidBody2_X, frameM_rigidBody2_Y, frameM_rigidBody2_Z,..., frameM_rigidBodyN_X, frameM_rigidBodyN_Y, frameM_rigidBodyN_Z;
+```
+## Rotation
+The orientation is stored in **RADIANS**, in roll-pitch-yaw triplets.
