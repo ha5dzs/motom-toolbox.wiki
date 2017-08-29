@@ -28,4 +28,13 @@ frame2_rigidBody1_X, frame2_rigidBody1_Y, frame2_rigidBody1_Z, frame2_rigidBody2
 frameM_rigidBody1_X, frameM_rigidBody1_Y, frameM_rigidBody1_Z, frameM_rigidBody2_X, frameM_rigidBody2_Y, frameM_rigidBody2_Z,..., frameM_rigidBodyN_X, frameM_rigidBodyN_Y, frameM_rigidBodyN_Z;
 ```
 ## Rotation
-The orientation is stored in **RADIANS**, in roll-pitch-yaw triplets.
+The orientation is stored in **RADIANS**, in roll-pitch-yaw triplets. For N rigid bodies and M frames:
+```matlab
+rotation_array = [
+frame1_rigidBody1_roll, frame1_rigidBody1_pitch, frame1_rigidBody1_yaw, frame1_rigidBody2_roll, frame1_rigidBody2_pitch, frame1_rigidBody2_yaw, ..., frame1_rigidBodyN_roll, frame1_rigidBodyN_pitch, frame1_rigidBodyN_yaw;
+frame2_rigidBody1_roll, frame2_rigidBody1_pitch, frame2_rigidBody1_yaw, frame2_rigidBody2_roll, frame2_rigidBody2_pitch, frame2_rigidBody2_yaw, ..., frame2_rigidBodyN_roll, frame2_rigidBodyN_pitch, frame2_rigidBodyN_yaw;
+.
+.
+.
+frameM_rigidBody1_roll, frameM_rigidBody1_pitch, frameM_rigidBody1_yaw, frameM_rigidBody2_roll, frameM_rigidBody2_pitch, frameM_rigidBody2_yaw,..., frameM_rigidBodyN_roll, frameM_rigidBodyN_pitch, frameM_rigidBodyN_yaw;
+```
