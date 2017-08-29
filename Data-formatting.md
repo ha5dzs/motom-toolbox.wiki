@@ -28,6 +28,12 @@ frame2_rigidBody1_X, frame2_rigidBody1_Y, frame2_rigidBody1_Z, frame2_rigidBody2
 frameM_rigidBody1_X, frameM_rigidBody1_Y, frameM_rigidBody1_Z, frameM_rigidBody2_X, frameM_rigidBody2_Y, frameM_rigidBody2_Z,..., frameM_rigidBodyN_X, frameM_rigidBodyN_Y, frameM_rigidBodyN_Z;
 ```
 ## Rotation
+### Definititions:
+'**ROLL**' is when I spin the X axis, so the angle is calculated from the Z and Y coordinates.  
+'**PITCH**' is when I spin the Y axis, so the angle is calculated from the X and Z coordinates.  
+'**YAW**' is when I spin the Z axis, so the angle is calculated from the X and Y coordinates.  
+
+
 The orientation is stored in **RADIANS**, in roll-pitch-yaw triplets. For N rigid bodies and M frames:
 ```matlab
 rotation_array = [
