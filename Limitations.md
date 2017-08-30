@@ -36,6 +36,6 @@ The wrapper functions I wrote have access to the raw data, and they are set to d
 Storing raw data is very convenient, as it allows the extraction of coordinates as well as rigid body transforms. Also, should you decide to re-calibrate your system, you can do the conversion with the updated camera files or rigid body definitions.
 ***
 # Raw data file conversion only works when the system is connected and properly initialised
-As far as I can tell, `FileConvert()` only works when the camera file is loaded and the number of markers are previously defined. You can do this with `OpotrakSetupCollection()` or `OptotrakSetupCollectionFromFile()`, but that only works when you previously executed `TransputerInitializeSystem()` which requires `TransputerLoadSystem()`, which requires `TransputerDetermineSystemCfg()` to be called and be successful. However, `TransputerDetermineSystemCfg()` will fail if it doesn't detect an SCU and a camera. I haven't found a workaround to this.
+As far as I can tell, `FileConvert()` only works when the camera file is loaded and the number of markers are previously defined. You can do this with `OptotrakSetupCollection()` or `OptotrakSetupCollectionFromFile()`, but that only works when you previously executed `TransputerInitializeSystem()` which requires `TransputerLoadSystem()`, which requires `TransputerDetermineSystemCfg()` to be called and be successful. However, `TransputerDetermineSystemCfg()` will fail if it doesn't detect an SCU and a camera. I haven't found a workaround to this.
 
 ***
