@@ -4,7 +4,7 @@ The way you will use the Optotrak system is going to be different from how I use
 The config files are written in the standard .ini syntax, and allows to manually adjust practically every key aspect on how the Otpotrak system gathers data. If you make a mistake, the `OptotrakSetupCollectionFromFile()` function will fail, and if you use `optotrak_tell_me_what_went_wrong()` function, you most probably won't have to check `opto,err` at all.
 Of course, you can initialise with `OptotrakSetProcessingFlags()` and `OptotrakSetupCollection()`, but it's your choice. I have included a few config files in the code.
 ## When accessing real-time data, watch for the sampling frequencies
-If you want to immediately visualise the position data (for example, body tracking in virtual reality), you should include `DataGetLatest3D_as_array()` or `DataGetNext3D()_as_array` in your render loop. If possible, match the frame rate of the Optotrak system to the frame rate of your rendering. The Optotrak system usually can work faster than the video rendering. So, if this is the case, use `DataGetNext3D()_as_array`, if not, use `DataGetLatest3D_as_array()`.
+If you want to immediately visualise the position data (for example, body tracking in virtual reality), you should include `DataGetLatest3D_as_array()` or `DataGetNext3D_as_array()` in your render loop. If possible, match the frame rate of the Optotrak system to the frame rate of your rendering. The Optotrak system usually can work faster than the video rendering. So, if this is the case, use `DataGetNext3D()_as_array`, if not, use `DataGetLatest3D_as_array()`.
 
 # Examples
 ## get_real_time_position3d.m
