@@ -19,19 +19,21 @@ If you have the required information, you can go and create a rigid body with `o
 However, before diving into the subject, here are a few things to consider first:
 * Do you want to use your rigid body for calibration and tracking?
 
-If you want to calibrate your system you can define a rigid body, and you can set a coordinate to be the origin. This can be useful for example when the experimental table has some pre-installed markers. You can manually enter the coordinates of these markers, **however, make 100% sure you are using the metric system, in millimetres to specify marker positions**. Creating the normal vector array is are easy, because the markers usually are perpendicular to a plane.
+If you want to calibrate your System you can define a rigid body, and you can set the rigid body's coordinate system as the global coordinate system. This can be useful for example when the experimental table has some pre-installed markers. You can manually enter the coordinates of these markers, **however, make 100% sure you are using the metric system, in millimetres to specify marker positions**. Creating the normal vector array is are easy, because the markers usually are perpendicular to a plane.
 
 * Do you just want to define a rigid body only for tracking?
 
-You can keep the coordinates as they are but you still have to calculate the normal vectors. Also, you need to make sure that the length of the normal vectors are 1. This might not be a trivial task, depending on your design.
+You can keep the coordinates as they are but you still have to calculate the normal vectors. Also, ideally you should keep that the length of the normal vectors are 1. This might not be a trivial task, depending on your design.
 
 As a rule of thumb, I would recommend creating simple rigid bodies with `optotrak_generate_rigid_body_file()`, and use NDI's software if you want something complex.
 
 # How to create a rigid body: example
 Let's assume you are working in a lab and you want to calibrate your system. You have a set of markers on the experimental rig, and you know their locations: For example, it's a square table with 4 markers on it: 3 markers are on the table's plane, and the fourth marker is in the very centre of the table, but elevated. Let's say that the markers are 1 m apart in the corners, and the fourth marker is 50 cm above in the middle.
 
-The coordinates of the marker will be, in X-Y-Z triplets:
+Ideally, the coordinates of the marker will be, in X-Y-Z triplets:
 `Marker 1: [0, 0, 0]`, `Marker 2: [1000, 0, 0]`, `Marker 3: [0, 1000, 0]`, and finally, `Marker 4: [500, 500, 500]`
+Realistically, these numbers will never be as round as described here.
+
 
 Now, you need to define which direction the markers point to. The three markers on the table are pointing upwards (Z-axis, positive), and the fourth marker above the table point towards the camera (Y axis, negative).
 
@@ -47,7 +49,7 @@ Since we entered the coordinates manually, we won't have to change the origin. B
 ```
 origin_marker = 0; %If you want to change the origin to a particular marker, select the it here.
 ```
-You can also specify the minimum number of markers visible. While this can be useful in some cases, it's unacceptable for the purpose of calibration: you should require all the markers to be visible at all times. This makes the calibration more accurate, and you can easily check whether the rigid body transform was successful, for example by calling `DataGetLatestTransforms2_as_array()` later-on. Also, you can specify how much conversion error you are allowing. So:
+You can also specify the minimum number of markers visible. You should keep all the markers visible all the time. This makes the calibration more accurate, and you can easily check whether the rigid body transform was successful, for example by calling `DataGetLatestTransforms2_as_array()` later-on. Also, you can specify how much conversion error you are allowing. So:
 ```
 minimum_markers_visible = 4; %Can do it with 3, but you really shouldn't...
 conversion_tolerance = 1; %Only 1 mm error is allowed. You can go down to 0.005mm!
