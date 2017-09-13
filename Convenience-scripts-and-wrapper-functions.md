@@ -162,7 +162,7 @@ This is a wrapper for `OptotrakGetErrorString()`, and it prints the output to Ma
  * This is a wrapper for RigidBodyAddFromFile(), and it locks the user to use Euler (pitch, roll, yaw) angles with translation
  * Input arguments are:
  * -> rigid_body_id is the ID you want to assign
- * -> start_marker is the first marker of the rigid body. It may be different from 1.
+ * -> start_marker is the first marker of the rigid body. Start from 0.
  * -> no_of_markers is the number of markers on the rigid body. At least 3 are needed. The max is 512.
  * -> rigid_body_file is the file, which is by default in C:\ndigital/rigid/*.rig. Do not use the extension.
 ```
