@@ -18,7 +18,7 @@ batch_job_object = batch('optotrak_collector_script');
 ***
 
 # ODAU functions are not implemented
-Unfortunately I don't have an ODAU, and I couldn't do anything with it. I think you'll have to write wrapper functions in C as well, because the ODAU data is also organised in structure arrays.
+The ODAU functions are not an immediate priority. I think you'll have to write wrapper functions in C as well, because the ODAU data is also organised in structure arrays.
 
 ***
 
