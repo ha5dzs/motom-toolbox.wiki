@@ -2,16 +2,16 @@
 
 Sometimes, tracing marker positions themselves is not enough.  For instance, if a single marker is attached to a rod, the system will only determine the location of a singe point, and the rod can be any position going through the marker's coordinate. One solution to that is to use two markers attached to both ends of the rod, and the position of the rod can be calculated from the two coordinates. A plane would need at least three markers, and a simple object like a tetrahedron would need four markers.
 
-However, the problem gets more and more complicated with adding more markers, as some of them might not be visible at all times. Also, in most cases the user is interested in the whereabouts of a solid object the user attached the markers to, as opposed to the marker coordinates themselves. Provided that the distances between the markers are constant, it is possible to assign a set of markers to a rigid body definition.
+However, the problem gets more and more complicated with adding more markers, as some of them might not be visible at all times. Also, in most cases the user is interested in the whereabouts of a solid object the user attached the markers too, as opposed to the marker coordinates themselves. Provided that the distances between the markers are constant, it is possible to assign a set of markers to a rigid body definition.
 
 ## Why rigid bodies can be useful?
 
-The system can be set to convert a specified set of markers to a single rigid body, so it can track the position and orientation of the rigid body itself, which can be used for further processing. This can make processing data easier, as you won't have to do this manually. Of course, the position data is always available, so you can do the conversion yourself, if you want to.
+The system can be set to convert a specified set of markers to a single rigid body, so it can track the position and orientation of the rigid body itself, which can be used for further processing. This can make processing data easier, as you won't have to do this manually. Of course, the position data is always available, so you can do the conversion yourself using `optotrak_calculate_centroid_and_orientation()`, if you want to.
 
 # What do I need to create rigid bodies?
 If you don't want to or can't use NDI's software, you can define a rigid body programmatically with the toolbox. A rigid body will need:
 * Marker positions, which tell the system where are the markers
-* Normal vectors, which tell the system which way the markers point to
+* Optionally, the normal vectors, which tell the system which way the markers point to
 * Tolerance, which specifies how precise the rigid body transform should be
 
 If you have the required information, you can go and create a rigid body with `optotrak_generate_rigid_body_file()`
@@ -25,7 +25,7 @@ If you want to calibrate your System you can define a rigid body, and you can se
 
 You can keep the coordinates as they are but you still have to calculate the normal vectors. Also, ideally you should keep that the length of the normal vectors are 1. This might not be a trivial task, depending on your design.
 
-As a rule of thumb, I would recommend creating simple rigid bodies with `optotrak_generate_rigid_body_file()`, and use NDI's software if you want something complex.
+As a rule of thumb, stay with NDI's software for the vast majority of cases. Use `optotrak_generate_rigid_body_file()` to create simple things.
 
 # How to create a rigid body: example
 Let's assume you are working in a lab and you want to calibrate your system. You have a set of markers on the experimental rig, and you know their locations: For example, it's a square table with 4 markers on it: 3 markers are on the table's plane, and the fourth marker is in the very centre of the table, but elevated. Let's say that the markers are 1 m apart in the corners, and the fourth marker is 50 cm above in the middle.
