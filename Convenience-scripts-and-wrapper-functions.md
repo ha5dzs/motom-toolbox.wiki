@@ -277,6 +277,7 @@ This function returns real-time data as two or three arrays: The translation and
 % -rotation array is the roll-pitch-yaw rotation angles IN RADIANS. Each row is a frame, and each triplet belongs to a rigid body.
 ```
 ## `optotrak_align_system()`
+Please read about [Calibration](calibration) first.
 ```
 This is a wrapper function for nOptotrakAlignSystem(), The problem is that the AlignParametersStruct typedef is incorrectly read into Matlab.
 % So, I made this file, which accepts the structure fields as command-line arguments. Also I hard-coded verbosity.
