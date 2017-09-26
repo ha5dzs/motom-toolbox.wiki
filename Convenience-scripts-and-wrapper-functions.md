@@ -119,6 +119,23 @@ Note: If you type `clear all` in Matlab after calling this script, you might nee
 %  If the marker is outside the detected number of markers, fail will be 1000
 % marker_coords is a 1-by-3 array, which contains the selected marker coordinates.
 ```
+## `optotrak_get_virtual_marker_coords.m`
+```
+%This is function that calculates the X-Y-Z coordinates of a virtual marker, using the given virtual marker definition and the translation and rotation matrices.
+% WARNING: Nothing checks whether the rigid body the virtual marker definition was created with is actually the same as the input of this function.
+% This function is designed to get a single virtual marker's coordinates on a rigid body transform that can be many frames. So if you want many virtual markers for the same rigid body, simply execute this funciton with different virtual marker definitions.
+% Input arguments are:
+%   -> virtual marker definition is a 1-by-6 vector, containing the following:
+%       -X-offset, which is the difference between the virtual marker and centroid X coordinates
+%       -Y-offset, which is the difference between the virtual marker and centroid Y coordinates
+%       -Z-offset, which is the difference between the virtual marker and centroid Z coordinates
+%       -roll, wich is the rotation along the X axis in radians of the rigid body at the time of declaration
+%       -pitch, wich is the rotation along the X axis in radians of the rigid body at the time of declaration
+%       -yaw, wich is the rotation along the X axis in radians of the rigid body at the time of declaration
+%   -> translation is the X-Y-Z triplet of the current location of the rigid body
+%   -> rotation is the current roll-pitch-yaw orientation of the rigid body, in radians
+% virtual_marker_coords contains the calculated virtual marker coordinates, as an X-Y-Z triplet. Each row is a separate frame.
+```
 ## `optotrak_stop_buffering_and_write_out.m`
 This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if you initialised the buffer `DataBufferInitializeFile()`, then the raw data file you generated still stays open, even after you finished data collection. This can potentially corrupt your data, and this function calls `FileClose(0)` to prevent it from happening.
 
