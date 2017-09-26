@@ -7,7 +7,17 @@ Registration and aligmnent, irrespective of how many cameras you use, will need 
 * You being able to move and strategically place the rigid body accordingly.
 
 ## How does it work? 
-You need to initialise your system, and be able to record a couple of hundred frames of raw data to your disk. You will also need to load a rigid body to the system as well, as **the alignment is the process of assigning the rigid body's local coordinate system to the camera's global coordinate system**.
+You need to initialise your system with the standard camera parameters, and be able to record a couple of hundred frames of raw data to your disk. You will also need to load a rigid body to the system as well, as **the alignment is the process of assigning the rigid body's local coordinate system to the camera's global coordinate system**.
 In the toolbox, this happens by calling optotrak_align_system(), which is a [wrapper function](Convenience-scripts-and-wrapper-functions) of nOptotrakAlignSystem(). The freshly generated camera file contains the new camera parameters, and you will need to load it in your own experiment.  
 
-If you use many cameras, 
+If you use many cameras, you will have additional steps to do.
+1. Initialise the system with the standard camera parameter file
+2. Load the rigid body, and record raw data while you are moving the rigid body. Be sure that it stays visible to all cameras all the time
+3. Generate the registered camera file with `optotrak_register_system_dynamic()`, which is a [wrapper function](Convenience-scripts-and-wrapper-functions) of `nOptotrakRegisterSystem()`.
+4. Re-initialise the system, but this time, load the newly generated registered camera file, instead of the standard one.
+5. Position your rigid body very carefully, where you want your coordinate system to align to
+6. Record raw data with the rigid body that just sits there and visible to all cameras
+7. Generate the new camera file using `optotrak_align_system()`
+8. Save the newly generated camera file, which now holds the perfect registration and alignment to your desire.
+
+# Implementation
