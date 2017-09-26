@@ -1,5 +1,5 @@
 **You cannot calibrate the Optotrak system.**  
-The calibration process is done in NDI's factory/workshop, and they make sure that the sensor units are as accurate as possible. Provided that you don't physically abuse your cameras or you won't subject them to extreme temperatures, they won't get mis-aligned. If you are way too curious for your own good and decided to look inside a camera and you meddled with an optical assembly, you will have to send it back to NDI. **The returned measurement units are in millimetres**.  
+The calibration process is done in NDI's factory/workshop, and they make sure that the sensor units are as accurate as possible. Provided that you don't physically abuse your cameras or you won't subject them to extreme temperatures, they won't get mis-aligned. If you are way too curious for your own good and decided to look inside a camera and you meddled with an optical assembly, you will have to send it back to NDI. **The returned coordinates are always in millimetres**.  
 What you can do is to **align** a coordinate system of a camera to your liking, and if you have many cameras looking at your experimental rig from many angles, you can **register** them together into a common coordinate system.  
 Registration and aligmnent, irrespective of how many cameras you use, will need the following:
 * A working Optotrak system
@@ -22,4 +22,8 @@ If you use many cameras, you will have additional steps to do.
 
 # Implementation
 The stand-alone scripts that are not included in the path by default are located in the `Alignment` directory.
-From the toolbox, an implementation that detects your environment is available by calling `optotrak_align_my_system()`
+From the toolbox, an implementation that detects your environment is available by calling `optotrak_align_my_system(config_file, rigid_body_file)`
+Please follow the instructions on the command window. If you have to perform the registration process, which requires you stepping away from the monitor, the system will send you messages via the appearance of buttonless dialogue boxes. For example:
+```
+
+```
