@@ -21,3 +21,5 @@ If you use many cameras, you will have additional steps to do.
 8. Save the newly generated camera file, which now holds the perfect registration and alignment to your desire.
 
 # Implementation
+The stand-alone scripts that are not included in the path by default are located in the `Alignment` directory.
+From the toolbox, an implementation that detects your environment is available by calling `optotrak_align_my_system()`
