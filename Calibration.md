@@ -23,7 +23,10 @@ If you use many cameras, you will have additional steps to do.
 # Implementation
 The stand-alone scripts that are not included in the path by default are located in the `Alignment` directory.
 From the toolbox, an implementation that detects your environment is available by calling `optotrak_align_my_system(config_file, rigid_body_file)`
-Please follow the instructions on the command window. If you have to perform the registration process, which requires you stepping away from the monitor, the system will send you messages via the appearance of buttonless dialogue boxes. For example:
+Please follow the instructions on the command window. If you have to perform the registration process, which requires you stepping away from the monitor, the system will send you messages via the appearance of buttonless dialogue boxes. For example, like so:
 ```
-
+As you have more than one camera, you will need to register them together. This requires the rigid body to be moved about in a volume.
+There will be a countdown in a dialogue box. When this dialogue box disapppears, the recording begins. When the dialog box re-appears, the recording has finished.
+Press Enter in the command window to continue.
+>> 
 ```
