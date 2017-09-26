@@ -39,3 +39,5 @@ Storing raw data is very convenient, as it allows the extraction of coordinates 
 As far as I can tell, `FileConvert()` only works when the camera file is loaded and the number of markers are previously defined. You can do this with `OptotrakSetupCollection()` or `OptotrakSetupCollectionFromFile()`, but that only works when you previously executed `TransputerInitializeSystem()` which requires `TransputerLoadSystem()`, which requires `TransputerDetermineSystemCfg()` to be called and be successful. However, `TransputerDetermineSystemCfg()` will fail if it doesn't detect an SCU and a camera. I haven't found a workaround to this.
 
 ***
+# Registration only works with a moving rigid body
+That function that is responsible to handle the camera registration using raw data recording of a static rigid body, `nOptotrakCalibrigSystem()` always fails. I don't know why.
