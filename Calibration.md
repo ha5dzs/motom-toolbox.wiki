@@ -5,3 +5,5 @@ Registration and aligmnent, irrespective of how many cameras you use, will need 
 * A working Optotrak system
 * A working [rigid body](Rigid-bodies)
 * You being able to move and strategically place the rigid body accordingly.
+
+# Alignment
