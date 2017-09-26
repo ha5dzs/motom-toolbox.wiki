@@ -39,7 +39,7 @@ This is the output camera file after the execution of `optotrak_register_system_
 The registration process also generates a logfile. This is useful to check for errors when the registration error is larger than what you would expect.
 * `recording_used_for_alignment_yyyy-mm-dd_HH-MM.dat`
 This file contains the raw data recording of the stationary rigid body, for the purpose of aligning the global coordinate system to the rigid body's local coordinate system. This is the recording that is used in `optotrak_align_coordinate_system()`
-* `Aligned_yyyy-mm-dd_HH-MM.cam`
+* **`Aligned_yyyy-mm-dd_HH-MM.cam`**
 This is the output camera file after the execution of `optotrak_align_coordinate_system()`. **Save this file, and use it in your application or experiment**.
 * `Aligned_yyyy-mm-dd_HH-MM.log`
 Just like the registration, the alignment algorithm generates a logfile too. Again, this is useful to check for errors when the registration error is larger than what you would expect.
