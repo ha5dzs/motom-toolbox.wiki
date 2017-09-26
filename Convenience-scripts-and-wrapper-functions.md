@@ -7,6 +7,17 @@ This script cleans the build and temporary directories. As git [doesn't work con
 Sometimes I work on a shared computer, which means that I can't add the path permanently. You can run this script to add the relevant sub-directories to Matlab's path, allowing you to call these functions.
 ## `RUNME.m`
 Ideally, this is the first script you run, [after setting up your environment](Step-by-step-set-up-guide) in a few steps.
+## `optotrak_align_my_system.m`
+Before using this function, please read about [the calibration (alignment and registration) process](Calibration) first. Otherwise,
+```
+This function detects what hardware do you have,
+%and it performs the necessary registration and alignment.
+% Input arguments are:
+%   -> config_file is the data acquisition settings .ini file.
+%   -> rigid_body_file is the rigid body definition you are using to register and/or align with.
+% total_rms_error is the error introduced by the coordinate system
+% operations.
+```
 ## `optotrak_load_lib.m`
 Once you compiled your files with `RUNME.m`, you won't have to do it again on the computer you are using. Execute this script to load the Optotrak library to Matlab, so you have access to all the API functions ([with these limitations](Theory-of-operation)).
 ## `optotrak_<foobar>_decoder.m`
