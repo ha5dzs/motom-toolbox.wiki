@@ -28,7 +28,7 @@ The use of Euler angles is the most logical approach: it has a translation (X-Y-
 ***
 
 # No raw (centroid) or full raw (centroid + status) data available in Matlab
-The wrapper functions I wrote have access to the raw data, and they are set to do the conversion on the host computer. 99.9% of Matlab users won't need this feature. NDI's algorithm is very accurate and robust. If you want to develop your own, you can add a centroid conversion script.
+The wrapper functions I wrote have access to the raw data, and they are set to do the conversion on the host computer. Most Matlab users won't need this feature. NDI's conversion algorithms are very accurate and robust. If you want to develop your own algorithm to calculate positions from the raw data, you can expand this toolbox with your centroid conversion script.
 
 ***
 
