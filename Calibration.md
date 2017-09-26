@@ -30,3 +30,6 @@ There will be a countdown in a dialogue box. When this dialogue box disapppears,
 Press Enter in the command window to continue.
 >> 
 ```
+It is also worth noting that the execution of this function will create the following files in the directory it is executed from:  
+* `recording_used_for_alignment_yyyy-mm--dd_HH-MM.dat`
+This file contains the raw data recording of the stationary rigid body, for the purpose of aligning the global coordinate system to the rigid body's local coordinate system. This is the recording that is used in `optotrak_align_coordinate_system()`
