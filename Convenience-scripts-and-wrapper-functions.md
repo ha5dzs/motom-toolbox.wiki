@@ -69,6 +69,34 @@ Note: If you type `clear all` in Matlab after calling this script, you might nee
 %   1: if the coordinates are close to each other
 %   0: if the coordinates are further away from each other
 ```
+## `optotrak_assign_virtual_marker.m`
+```
+%This function generates the association parameters of a given virtual marker and a known rigid body.
+% Ideally, only a single set of coordinates are required. You can use the output of this function to determine where the virtual marker is once the rigid body has moved away.
+% WARNING: If you calculate the centroid and orientation without defining a rigid body in the system, it's your responsibility to make sure that the markers you used in the calculation are at a fixed distance from each other.
+% Input parameters are:
+%   -> virtual_marker_coords is an X-Y-Z triplet, and is the known location of the virtual marker you want to assign to
+%   -> centroid_coordinates is an X-Y-Z triplet which contains the location of the rigid body
+%   -> rotation is the roll-pitch-yaw triplet that determines the orientation of the rigid body.
+% virtual marker definition is a vector, which contains the following:
+%   x_offset, which is the coordinate difference between the centroid and the virtual marker coordinates
+%   y_offset, which is the coordinate difference between the centroid and the virtual marker coordinates
+%   z_offset, which is the coordinate difference between the centroid and the virtual marker coordinates
+%   roll, which is the rotation along the X axis in radians of the rigid body at the time of declaration
+%   pitch, which is the rotation along the X axis in radians of the rigid body at the time of declaration
+%   yaw, which is the rotation along the X axis in radians of the rigid body at the time of declaration
+```
+## `optotrak_calculate_centroid_and_orientation.m`
+```
+%This function calculates the centroid of a bunch of markers. The orientation is calculated using a single marker.
+% PLEASE NOTE: There is no sanity check on the marker locations. This script works for basic stuff, but if you want to have something fancier, I suggest the use of rigid bodies.
+% To avoid confusion and disappointment, use as many markers as possible
+% Input arugments are:
+%   -> marker_coordinates is an N*3 array, where the X-Y-Z coordinates are stored as triplets
+%   -> reference marker is an optional argument. If specified, the orientation will be calculated using a specified marker. Otherwise, the orientation is calculated using the first marker.
+% translation_array is an X-Y-Z array of the centroid location. Every row is a different frame.
+% rotation_array is the roll-pitch-yaw rotation angle triplet IN RADIANS for each frame.
+```
 ## `optotrak_get_distance.m`
 ```
 %This function calculates the distance between two x-y-z
