@@ -277,7 +277,7 @@ This function returns real-time data as two or three arrays: The translation and
 % -rotation array is the roll-pitch-yaw rotation angles IN RADIANS. Each row is a frame, and each triplet belongs to a rigid body.
 ```
 ## `optotrak_align_system()`
-Please read about [Calibration](calibration) first.
+Please read about [Calibration](calibration) first to avoid confusion, frustration and disappointment.
 ```
 This is a wrapper function for nOptotrakAlignSystem(), The problem is that the AlignParametersStruct typedef is incorrectly read into Matlab.
 % So, I made this file, which accepts the structure fields as command-line arguments. Also I hard-coded verbosity.
@@ -293,6 +293,7 @@ This is a wrapper function for nOptotrakAlignSystem(), The problem is that the A
 % tolerance is the introduced error is millimetres. Re-aligning the coordinate system usually results in some interpolation errors. Typically it's a fraction of a millimetre.
 ```
 ## `optotrak_register_system_static()`
+Please read about [Calibration](calibration) first to avoid confusion, frustration and disappointment.
 ```
 This is a C wrapper function for nOptotrakCalibrigSystem(). It alllows the registration of many cameras together into a common coordinate system.
 % This function supposed to handle static rigid bodies in the recordings.
@@ -310,6 +311,7 @@ This is a C wrapper function for nOptotrakCalibrigSystem(). It alllows the regis
 % tolerance is the introduced error is millimetres. Re-aligning the coordinate system usually results in some interpolation errors. Typically it's a fraction of a millimetre.
 ```
 ## `optotrak_register_system_dynamic()`
+Please read about [Calibration](calibration) first to avoid confusion, frustration and disappointment.
 ```
 This is a C wrapper function for nOptotrakRegistergSystem(). It alllows the registration of many cameras together into a common coordinate system.
 % This function supposed to handle rigid bodies that move about in the recordings.
