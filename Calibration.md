@@ -6,4 +6,6 @@ Registration and aligmnent, irrespective of how many cameras you use, will need 
 * A working [rigid body](Rigid-bodies)
 * You being able to move and strategically place the rigid body accordingly.
 
-# Alignment
+## How does it work? 
+You need to initialise your system, and be able to record a couple of hundred frames of raw data to your disk. You will also need to load a rigid body to the system as well, as **the alignment is the process of assigning the rigid body's local coordinate system to the camera's global coordinate system**.
+
