@@ -6,7 +6,7 @@ This toolbox allows you to initialise, configure and capture data using Northern
 
 If you are a total newcomer to the Optotrak system, you can start by reading [what it is and how it works](About-the-optotrak-system), and then perhaps you could continue with the official documentation. Afterwards, you can read the API documentation, to see how different functions are implemented. Then, [setting up the toolbox](Step-by-step-set-up-guide) will be much easier.
 Of course, if you are not the RTFM type, you can head [straight to the examples](Examples-and-recommended-practice) which will give a fair idea on how the toolbox works.
-You probably also want to [calibrate](Calibration) your system, if for any reason the factory calibration is not good enough, or you use many position sensors in your set-up.
+You probably also want to [calibrate](Calibration) your system so you can work in your own coordinate system and/or you use many position sensors in your set-up.
 
 
 
