@@ -12,7 +12,7 @@ In the toolbox, this happens by calling `optotrak_align_coordinate_system()`, wh
 
 If you use many cameras, you will have additional steps to do.
 1. Initialise the system with the standard camera parameter file
-2. Load the rigid body, and record raw data while you are moving the rigid body. Be sure that it stays visible to all cameras all the time
+2. Record raw data while you are moving the rigid body. Be sure that it stays visible to all cameras all the time
 3. Generate the registered camera file with `optotrak_register_system_dynamic()`, which is a [wrapper function](Convenience-scripts-and-wrapper-functions) of `nOptotrakRegisterSystem()`.
 4. Re-initialise the system, but this time, load the newly generated registered camera file, instead of the standard one.
 5. Position your rigid body very carefully, where you want your coordinate system to align to
