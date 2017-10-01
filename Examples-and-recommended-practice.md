@@ -9,3 +9,6 @@ If you want to immediately visualise the position data, you should include `Data
 # Examples
 ### `example_simple_experiment/example_simple_experiment.m`
 This script configures the Optotrak system to stream data, and the trials are recorded in a 3D array, and stored in the memory. Probably this is the simplest way to use the system, and can be viable for small experiments. However, note that every trial is stored in the memory, and you will lose this information when the system crashes.
+
+### `example_fileio_experiment/example_fileio_experiment.m`
+This script uses data buffering. Every trial gets recorded using the data buffer functions, and every trial is saved as a separate raw data file in the `data` directory. Then, after re-initialising the system, the raw data files are loaded back, to calculate the 3D positions recorded in each trial.
