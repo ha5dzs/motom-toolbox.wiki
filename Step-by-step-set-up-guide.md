@@ -35,4 +35,4 @@ This script detects your environment, checks for compilers, generates all the re
 You only need to use this script once.
 
 # 6. Look at the examples and make your own code
-I added four [examples](Examples-and-recommended-practice), with accessing real-time and buffered data, with and without a rigid body.
+Look at some [examples](Examples-and-recommended-practice). I have included examples that use real-time data, buffered data, the handling of rigid bodies, and virtual markers.
