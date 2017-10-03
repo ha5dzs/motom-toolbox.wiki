@@ -1,5 +1,17 @@
 
 # There are two different naming conventions for calling functions in the toolbox. Why?
+I decided to keep the API functions in their original names and naming style, so you can look up the corresponding function in the manual. All other scripts I wrote use a different naming format. This way, just by looking at the name of the function in question, you know whether to check details it in this documentation or the API reference manual. Optionally, you can check the code itself where I wrote plenty of comments. So, to illustrate:  
+`OptotrakFancyFunction()` is lifted directly from the API supplied by NDI, whereas  
+`optotrak_fancy_function()` is something I wrote.  
+Sometimes, I had to add a little bit to an existing function so Matlab would be able to work with it, these functions are annotated like so:  
+`OptotrakFancyFunction_with_a_twist()` . 
+## Function name examples
+`OptotrakActivateMarkers()` and `DataBufferStart()` are [functions included in the API](API-functions-in-Matlab).  
+`optotrak_plot_marker_status()` or `optotrak_tell_me_what_went_wrong()` are [convenience scripts and wrapper functions](Convenience-scripts-and-wrapper-functions) I had to write.  
+Sometimes, I had to use a mixed approach:  
+`DataGetLatest3D()` is an API function, which returns the coordinates as a structure array, but since [Matlab's shared library support doesn't handle structure arrays very well](Theory-of-operation), I had to write `DataGetLatest3D_as_array()`, which does the structure array - 2D array conversion before returning the data to Matlab.
+
+
 
 
 # A note on the data formats used in the toolbox
