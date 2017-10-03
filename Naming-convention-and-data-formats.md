@@ -1,3 +1,8 @@
+
+# There are two different naming conventions for calling functions in the toolbox. Why?
+
+
+# A note on the data formats used in the toolbox
 The toolbox saves data in a format that is more convenient for Matlab users.  
 Generally 2D arrays are used, where each row is a frame of captured data, and three columns are used for each entry. All data arrays must have a multiple of 3 columns. The data is in double-precision floating-point.
 # Marker position array
