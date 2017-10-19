@@ -62,7 +62,7 @@ When set to `TRUE`, this flag tells the system to store 3D marker position data 
 `BufferFullRawFlag = FALSE`  
 When set to `TRUE`, this flag tells the system to store full raw (as in, the extracted sensor data with their statuses) in the buffer.  
 
-`GetNextFrameFlag = FALSE`
+`GetNextFrameFlag = FALSE`  
 When set to `TRUE`, it supposed to prevent sending duplicate frames when quickly requesting `DataGetLatest3D()_as_array`. However, it doesn't seem to work, duplicates are being sent at low frame rates. A remedy to this can be to use `DataGetNext3D_as_array()`, when streaming data.  
 
 `ExternalSyncFlag = FALSE`  
