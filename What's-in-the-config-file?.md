@@ -42,4 +42,18 @@ If `StaticThresholdFlag` is `FALSE`, the noise threshold will be set to the perc
 This is the gain value on the sensors. When too low, the markers will not be detected. When too high, the sensors can be overdriven.  
 
 `CollectionTime = 30`  
-When using data buffering, this tells the system how much data should the buffer hold.
+When using data buffering, this tells the system how much data should the buffer hold.  
+
+`PreTriggerTime = 0`  
+This is not currently implemented, and should be 0.  
+
+`StreamData = 0`  
+This controls whether the data buffer should be initialised. If it's `0`, then the buffer is in use, if it's `1`, then system expects only real-time data to be used.  
+
+`DynamicDutyFlag = FALSE`  
+Undocumented. Presumably it is meant for the automated adjustment of the marker duty cycle. Untested.  
+
+`BufferWaveformsFlag = FALSE`  
+Undocumented. Presumably it is meant to tell the Optotrak system to expect ODAU waveform data. Untested.  
+
+``  
