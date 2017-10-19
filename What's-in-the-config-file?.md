@@ -18,7 +18,7 @@ This is the frequency by the Optotrak system is sampling data with. In this case
 Within one sampled frame, all the markers are sequentially flashed. The flashing frequency can't be more than 4600Hz. The minimum flashing frequency depends on the frame frequency and the number of markers used. If this frequency is set lower than what is required by the formula, the system initialisation will fail.  
 
 `DutyCycle = 0.5`  
-`StroberVoltage = 7`
+`StroberVoltage = 7`  
 These two parameters walk hand in hand. While the markers are being flashed sequentially, it is possible to control their brightness here. The duty cycle tells how long the marker should be proportionally on within its own time slot, and the voltage tells how bright should be marker be while it's on. **Keep these two settings on 0.5 and 7 when you start testing.**  
 If the duty cycle is too low, the markers will be too dim to be seen. Conversely when duty cycle is too high, there is a probability of marker crosstalk, especially when long wires are used for the markers.  
 If the strober voltage is too low, the markers will be too dim to be seen. **If the marker voltage is too high, you can damage the markers!**  
