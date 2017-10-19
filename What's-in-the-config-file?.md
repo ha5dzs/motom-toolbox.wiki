@@ -56,4 +56,23 @@ Undocumented. Presumably it is meant for the automated adjustment of the marker 
 `BufferWaveformsFlag = FALSE`  
 Undocumented. Presumably it is meant to tell the Optotrak system to expect ODAU waveform data. Untested.  
 
-``  
+`Buffer3dFlag = FALSE`  
+When set to `TRUE`, this flag tells the system to store 3D marker position data in the buffer.  
+
+`BufferFullRawFlag = FALSE`  
+When set to `TRUE`, this flag tells the system to store full raw (as in, the extracted sensor data with their statuses) in the buffer.  
+
+`GetNextFrameFlag = FALSE`
+When set to `TRUE`, it supposed to prevent sending duplicate frames when quickly requesting `DataGetLatest3D()_as_array`. However, it doesn't seem to work, duplicates are being sent at low frame rates. A remedy to this can be to use `DataGetNext3D_as_array()`, when streaming data.  
+
+`ExternalSyncFlag = FALSE`  
+This flag, when set to `TRUE`, the sampling can be manually controlled via a TTL signal on the DB9 connector of the Optotrak SCU.  
+
+`ExternalTriggerFlag = FALSE`  
+The start of data collection can be controlled via a TTL signal on the DB9 connector of the Optotrak SCU. If this flag is `TRUE`, the system will wait with the data collection until the external signal is present.  
+
+`PollRealDataFlag = FALSE`  
+If this flag is set to `TRUE`, the system will allow the user software to be querying the system for newly acquired data.  
+
+`bConvertOnHost = TRUE`  
+If this is set to `TRUE`, the raw 3D data is converted using the processing power of the host computer. If set to `FALSE`
