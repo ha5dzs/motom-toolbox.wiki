@@ -3,7 +3,7 @@ In this toolbox, the preferred way of configuring data acquisition is via the us
 **While most settings can be same, a few parameters are to be changed frequently by the experimenter**. These are:  
 `NumberOfMarkers`, `FrameFrequency`, `MarkerFrequency`, `CollectionTime`, `StreamData`.
 
-A few versions of these config files are provided in the [examples](Examples-and-recommended-practice). While they are written in the windows standard `.ini` style, there are no comments included. These files were created with C-programs, which are [included, but not currently used](../tree/master/source/unused_c_files) in the toolbox.  
+A few versions of these config files are provided in the [examples](Examples-and-recommended-practice). While they are written in the windows standard `.ini` style, there are no comments included. These files were created with C-programs after initialising the system as documented, and writing out the config file using `OptotrakSaveCollectionToFile()`. These C are [included, but not currently used](../tree/master/source/unused_c_files) in the toolbox.  
 ### Parameter defitions, line-by-line.
 `[OPTOTRAK System]`  
 Header.  
@@ -87,5 +87,25 @@ The Certus User Guide suggests that the camera parameter files are optimised for
 The Optotrak system can be used with two different 'colour' infrared LEDs: `0` is for 950 nm, and `1` is 880 nm.  
 
 `ModelType = 1`  
-Apparently, '0' is for Optotrak Certus, and '1' is for Optotrak Certus HD. Changing this value doesn't seem to make any difference.
+Apparently, '0' is for Optotrak Certus, and '1' is for Optotrak Certus HD. Changing this value doesn't seem to make any difference.  
 
+`TimeOut = 5`  
+This doesn't appear to be documented, but it seems that it either 'ResetTimeout' or 'DataTimeout' in the manual. Either it should be 1, or 3000. Changing this doesn't seem to make a difference.  
+
+`bIgnoreVersionCheck = FALSE`  
+Undocumented. Doesn't seem to do anything.  
+
+`bPerformExpectedSystemCheck = FALSE`  
+Undocumented. Doesn't seem to do anything.  
+
+`bmode = 0`  
+Undocumented. Doesn't seem to do anything.  
+
+`RCParam1 = 0`  
+Undocumented. Doesn't seem to do anything.  
+
+`RCParam2 = 0`  
+Undocumented. Doesn't seem to do anything.  
+
+`3dErrorMode = 1`  
+Undocumented. Doesn't seem to do anything.  
