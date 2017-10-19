@@ -75,4 +75,10 @@ The start of data collection can be controlled via a TTL signal on the DB9 conne
 If this flag is set to `TRUE`, the system will allow the user software to be querying the system for newly acquired data.  
 
 `bConvertOnHost = TRUE`  
-If this is set to `TRUE`, the raw 3D data is converted using the processing power of the host computer. If set to `FALSE`
+If this is set to `TRUE`, the raw 3D data is converted using the processing power of the host computer. If set to `FALSE`, the conversion will take place within the Optotrak system. For us,   
+
+`bRigidOnHost = TRUE`  
+If set to `TRUE`, the rigid body conversion will take place on the host computer. Otherwise, it will be done within the Optotrak system.  
+
+`MarkerType = 3`  
+The Certus User Guide suggests that the camera parameter files are optimised for a marker type. It doesn't go into particulars about this, apart from the Certus HD system should use 3, and the Certus should use 1, if used with metal base markers.
