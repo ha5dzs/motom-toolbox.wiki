@@ -38,7 +38,7 @@ If `StaticThresholdFlag` is `TRUE`, a static threshold value can be given here. 
 `DynamicThresholdPercent = 30`  
 If `StaticThresholdFlag` is `FALSE`, the noise threshold will be set to the percentage of the peak of the measured signal. In this case, it's set to 30.  
 
-`MinimumGain = 160`
+`MinimumGain = 160`  
 This is the gain value on the sensors. When too low, the markers will not be detected. When too high, the sensors can be overdriven.  
 
 `CollectionTime = 30`  
