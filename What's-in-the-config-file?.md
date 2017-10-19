@@ -27,7 +27,7 @@ If the strober voltage is too low, the markers will be too dim to be seen. **If 
 This controls the interpolation of raw sensor data within a frame.  
 
 `NoFireMarkers = FALSE`  
-If this is true, it is possible to do a 'dry run' of the experiment, where the markers are not actually turned on. This can be useful while developing code that uses the system. However, you use `OptotrakActivateMarkers()`, the markers will come on regardless. 
+If this is true, it is possible to do a 'dry run' of the experiment, where the markers are not actually turned on. This can be useful while developing code that uses the system. However, if you use `OptotrakActivateMarkers()`, the markers will come on regardless. 
 
 `StaticThresholdFlag = FALSE`  
 For the sensor data, a noise threshold can be specified here. Normally, this is dynamically adjusted within the Optotrak system, and no manual interaction is necessary.  
