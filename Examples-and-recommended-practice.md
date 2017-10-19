@@ -1,5 +1,8 @@
 # Recommended practice
-The way you will use the Optotrak system is going to be different from how I use it in the lab. However, during the initialisation and data management, there are a few things that are perhaps less error-prone than others.
+For simple set-ups, where you only want to get 3D coordinated for markers and the frame rate is low, you can get away with streaming data and repeatedly calling `DataGetNext3D_as_array()` in a loop. However, as the frame rate increases typically over 100 Hz, it will be apparent that this function above can not be called often enough. The frame counter variable will show that some frames were skipped, and if one increases the frame rate again, more data loss will occur.  
+
+It is a much better, albeit slightly more complicated approach to use the buffer and then download the data recorder over the trial, using `DataBufferInitializeFile()` and `optotrak_stop_buffering_and_write_out()`, especially for advanced users who want to push their system to the limit. While you are recording data during a trial, you can peek at the real-time data as well, you can call `DataGetLatest3D_as_array()` without disturbing the buffering process.
+
 ## When configuring data acquisition use the config files
 The config files are written in the standard .ini syntax, and allows to manually adjust practically every key aspect on how the Optotrak system gathers data. If you make a mistake, the `OptotrakSetupCollectionFromFile()` function will fail, and if you use the `optotrak_tell_me_what_went_wrong()` function, you most probably won't have to check `opto,err` at all.
 Of course, you can initialise with `OptotrakSetProcessingFlags()` and `OptotrakSetupCollection()`, but it's your choice. I have included a few config files in the `example_config_files` directory.
