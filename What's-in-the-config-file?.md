@@ -8,7 +8,7 @@ A few versions of these config files are provided in the [examples](Examples-and
 `[OPTOTRAK System]`  
 Header.  
 
-`NumberOfMarkers = 16` 
+`NumberOfMarkers = 16`  
 This where it's set how many markers are in the system. The Optotrak Certus system supports up to 512 markers, the 3020 system only supports 256 markers.  
 
 `FrameFrequency = 50`  
