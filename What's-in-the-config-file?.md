@@ -90,7 +90,7 @@ The Optotrak system can be used with two different 'colour' infrared LEDs: `0` i
 Apparently, '0' is for Optotrak Certus, and '1' is for Optotrak Certus HD. Changing this value doesn't seem to make any difference.  
 
 `TimeOut = 5`  
-This doesn't appear to be documented, but it seems that it either 'ResetTimeout' or 'DataTimeout' in the manual. Either it should be 1, or 3000. Changing this doesn't seem to make a difference.  
+This doesn't appear to be documented, but it seems that it either refers to 'ResetTimeout' or 'DataTimeout' in the manual. Either it should be 1, or 3000. Changing this doesn't seem to make a difference.  
 
 `bIgnoreVersionCheck = FALSE`  
 Undocumented. Doesn't seem to do anything.  
