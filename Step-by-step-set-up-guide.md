@@ -27,6 +27,7 @@ Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
 ```
 #include "ndtypes.h"
 #include "ndpack.h"
+#include "ndhost.h"
 ```
 This way, you made sure that all four header files are properly used, and now you prepared your environment for using the toolbox!
 
