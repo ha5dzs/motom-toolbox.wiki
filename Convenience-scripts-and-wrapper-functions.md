@@ -50,7 +50,7 @@ Use this script to get rid of any running Optotrak software, and to unload the l
 After all these are completed, it unloads the Optotrak library.
 Note: If you type `clear all` in Matlab after calling this script, you might need to power-cycle the Optotrak system to regain control over it.
 
-## `optotrak_get_setup_info`
+## `optotrak_get_setup_info.m`
 ```
 % This function determines how the Optotrak system is configured. Essentially, it calls OptotrakGetStatus(), but it does all the variable declarations for you. You can get all the information with just a single line, which is extremely convenient. It also decodes the flags for you.
 %   -> There are no input arguments.
