@@ -39,7 +39,7 @@ This function loads the specified camera calibration file, loads the camera para
 %   -> data_acquisition_config_file is the ini file you edited/generated.
 % fail is 0 upon success, and the function terminates with an error message if something went wrong.
 ```
-This function calls `OptotrakLoadCameraParameters()` and `OptotrakSetupCollectionFromFile()`.
+This function calls `OptotrakLoadCameraParameters()` and `OptotrakSetupCollectionFromFile()`, and it also turns on the markers, by calling `OptotrakActivateMarkers()`.
 
 ## `optotrak_kill.m`
 Use this script to get rid of any running Optotrak software, and to unload the libraries from the memory. These are the steps it does:
