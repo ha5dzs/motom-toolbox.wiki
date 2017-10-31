@@ -1,5 +1,5 @@
 # Recommended practice
-For simple set-ups, where you only want to get 3D coordinated for markers and the frame rate is low, you can get away with streaming data and repeatedly calling `DataGetNext3D_as_array()` in a loop. However, as the frame rate increases typically over 100 Hz, it will be apparent that this function above can not be called often enough. The frame counter variable will show that some frames were skipped, and if one increases the frame rate again, more data loss will occur.  
+For simple set-ups, where you only want to get 3D coordinated for markers and the frame rate is low, you can get away with streaming data and repeatedly calling `DataGetNext3D_as_array()` in a loop. However, as the frame rate increases approximately over 100 Hz, it will be apparent that this function above can not be called often enough. The frame counter variable will show that some frames were skipped, and if the frame rate increases again, more data loss will occur.  
 
 It is a much better, albeit slightly more complicated approach to use the buffer and then download the data recorder over the trial, using `DataBufferInitializeFile()` and `optotrak_stop_buffering_and_write_out()`, especially for advanced users who want to push their system to the limit. While you are recording data during a trial, you can peek at the real-time data as well, you can call `DataGetLatest3D_as_array()` without disturbing the buffering process.
 
@@ -7,7 +7,7 @@ It is a much better, albeit slightly more complicated approach to use the buffer
 The config files are written in the standard .ini syntax, and allows to manually adjust practically every key aspect on how the Optotrak system gathers data. If you make a mistake, the `OptotrakSetupCollectionFromFile()` function will fail, and if you use the `optotrak_tell_me_what_went_wrong()` function, you most probably won't have to check `opto,err` at all.
 Of course, you can initialise with `OptotrakSetProcessingFlags()` and `OptotrakSetupCollection()`, but it's your choice. I have included a few config files in the `example_config_files` directory.
 ## Taking a peek at the data while you are recording it
-If you want to immediately visualise the position data, you should include `DataGetLatest3D_as_array()` or `DataGetNext3D_as_array()` in your render loop. I have included [some functions](Data-visualisation) to plot data, but don't use them for real-time visualisation, as they are slow by nature. The Optotrak system usually can work faster than the video rendering anyway, so you can just fetch coordinates with `DataGetLatest3D_as_array()` every now and then.
+If you want to immediately visualise the position data, you should include `DataGetLatest3D_as_array()` or `DataGetNext3D_as_array()` in your render loop. I have included [some functions](Data-visualisation) to plot data, but they don't execute very fast. The Optotrak system usually can work faster than the video rendering anyway, so you can just fetch coordinates with `DataGetLatest3D_as_array()` every now and then.
 
 # Examples
 All examples use their own .ini config files, which is found in each directory. There is also a collection of config files in the `example_config_files` directory.
@@ -16,3 +16,16 @@ This script configures the Optotrak system to stream data, and the trials are re
 
 ### `example_fileio_experiment/example_fileio_experiment.m`
 This script uses data buffering. Every trial gets recorded using the data buffer functions, and every trial is saved as a separate raw data file in the `data` directory. Then, after re-initialising the system, the raw data files are loaded back, to calculate the 3D positions recorded in each trial.
+
+***
+
+### `example_advanced_experiment.m`
+The experiment collects a couple of trials using the buffer. Instead of saving every raw data file, a single temporary data file is being periodically overwritten. After the end of each trial, `optotrak_convert_raw_file_to_position3d_array()` will get called to get the buffered that. Note that there are two nested loops included:  
+* The experimental loop,  
+...which gets executed for every trial, and handles the data buffer and the raw-to-position data conversion.
+* The real-time loop,  
+...which handles real-time data. Note that the execution of the real-time loop is not tied to the frame rate or the experimental loop. It will keep running until the `framecounter` variable indicates that the appropriate number of frames have been collected to the data buffer within the trial.
+
+# *A note on performance*
+On our computer it takes about 10 milliseconds to execute `DataGetLatest3D_as_array()` and `DataGetNext3D_as_array()`. Consequently, if the frame rate is over about 100 Hz, not every frame that is being saved in the buffer will be accessible as real-time data. This means that the real-time data will be *subsampled* when compared to the buffered data.  
+**It is the responsibility of the experimenter to determine whether if this subsampling effect is harmful. **
