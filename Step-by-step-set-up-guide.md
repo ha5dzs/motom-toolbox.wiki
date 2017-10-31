@@ -3,7 +3,7 @@ Matlab needs a [supported C++ compiler](https://www.mathworks.com/support/compil
 ```
 >> mex -setup C++
 ```
-in Matlab. you should see your installed compiler there. If you have more than one, select Microsoft's Visual C++.
+in Matlab. you should see your installed compiler there. If you have more than one, select Microsoft's Visual C++. Linux users should use gcc.
 # 2. Install NDI's Optotrak system as you would normally, and obtain the Optotrak API from Northern Digital
 You'll need to purchase the API separately. This includes a manual, and about 40 example source code files, and their compiled binaries.
 # 3. Copy the library files to their respective locations
