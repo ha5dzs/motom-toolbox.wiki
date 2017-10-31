@@ -8,7 +8,7 @@ and then, the functions are made to be available in a wrapper function as:
 ```
 [output] = calllib('libname', 'function_name', <input arguments>)
 ```
-I had to separate the 32 and 64-bit function calls as the functions are located in different libraries. I did this by looking for a file I generated, in new_or_old.m.
+I had to separate the 32 and 64-bit function calls as the functions are located in different librariy files. I did this by looking for a file I generated, in new_or_old.m.
 Generally, in Matlab, overwriting a function's input argument during function call by the function itself is bad practice. And doing this via an external library leads to access violations, which causes it to crash ever so often. I generated the pointers myself including typecasting NDI's own structures and variable types so NDI's software can work within the space of the function, and Matlab will take care of the memory management.
 So, all the input variables are return variables too, so Matlab will return them as if they were 'normal' functions. Also, this way you can see if there have been variable corruption due to type conversion.
 I also added a fail variable to be the very first return value, which helps debugging. If you don't want to handle all return parameters, ignore it with a tilde:
