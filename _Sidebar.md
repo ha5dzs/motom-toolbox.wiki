@@ -7,7 +7,7 @@
 ## [Home](Home)
 ## [What is Optotrak?](About-the-Optotrak-system)
 ## [How does the toolbox work?](Theory-of-operation)
-## [Config file](What's-in-the-config-file%3F)
+## [The config file](What's-in-the-config-file%3F)
 
 # The Toolbox
 ## [Naming and formats](Naming-convention-and-data-formats)
