@@ -28,4 +28,4 @@ The experiment collects a couple of trials using the buffer. Instead of saving e
 
 # *A note on performance*
 On our computer it takes about 10 milliseconds to execute `DataGetLatest3D_as_array()` and `DataGetNext3D_as_array()`. Consequently, if the frame rate is over about 100 Hz, not every frame that is being saved in the buffer will be accessible as real-time data. This means that the real-time data will be *subsampled* when compared to the buffered data.  
-**It is the responsibility of the experimenter to determine whether if this subsampling effect is harmful. **
+**It is the responsibility of the experimenter to determine whether if this subsampling effect is harmful.**
