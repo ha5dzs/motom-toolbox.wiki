@@ -9,7 +9,7 @@ Of course, you can initialise with `OptotrakSetProcessingFlags()` and `OptotrakS
 ## Taking a peek at the data while you are recording it
 If you want to immediately visualise the position data, you should include `DataGetLatest3D_as_array()` or `DataGetNext3D_as_array()` in your render loop. I have included [some functions](Data-visualisation) to plot data, but they don't execute very fast. The Optotrak system usually can work faster than the video rendering anyway, so you can just fetch coordinates with `DataGetLatest3D_as_array()` every now and then.
 
-# [Examples](../examples)
+# [Examples](../tree/master/examples)
 All examples use their own .ini config files, which is found in each directory. There is also a collection of config files in the `example_config_files` directory.
 ### `example_simple_experiment/example_simple_experiment.m`
 This script configures the Optotrak system to stream data, and the trials are recorded in a 3D array, and stored in the memory. Probably this is the simplest way to use the system, and can be viable for small experiments. However, note that every trial is stored in the memory, and you will lose this information when the system crashes.
