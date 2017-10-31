@@ -5,14 +5,8 @@ Here are some things that don't work properly with this toolbox:
 # Non-blocking mode doesn't work
 Non-blocking mode is when you use (`Request<datatype>() -> DataIsReady() -> Receive<data_type>`) to get your data.
 For some reason, on 64-bit Windows, repeatedly calling `DataIsReady()` corrupts communication between the host computer and the SCU. Not sure why this happens, but I managed to replicate it in both C and Matlab, so I suspect it might be a bug in the API.
-For accessing real-time data, this is not really an issue, just read data out repeatedly in your main experimental loop, and you have data without problems.
-For spooling buffered data, this means that the function will be busy for the entire data collection time. There are two solutions to this:
-* Call `DataBufferSpoolData()` as a separate thread, for example as a [batch job](http://www.mathworks.com/help/distcomp/batch.html) if you have the parallel toolbox:
-```
-parpool local;
-batch_job_object = batch('optotrak_collector_script');
-```
-* Use `DataBufferStart()` and `optotrak_stop_buffering_and_write_out()`. These two functions lets you collect real time data in the background, while you are free to do anything else in your main thread. As a bonus, you still have access to the real-time data.
+For accessing real-time data, this is not really an issue, just read data out repeatedly in your main experimental loop, and you have data without problems.  
+For buffered data in your experiment, I would recommend using `DataBufferInitializeFile()`, `DataBufferStart()` and `optotrak_stop_buffering_and_write_out()` in each trial. These functions let you collect real time data while buffering, or you could do something else in your experimental loop while recording. 
 
 
 ***
