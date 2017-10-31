@@ -19,7 +19,7 @@ If you have the required information, you can go and create a rigid body with `o
 However, before diving into the subject, here are a few things to consider first:
 * Do you want to use your rigid body for calibration and tracking?
 
-If you want to calibrate your System you can define a rigid body, and you can set the rigid body's coordinate system as the global coordinate system. This can be useful for example when the experimental table has some pre-installed markers. You can manually enter the coordinates of these markers, **however, make 100% sure you are using the metric system, in millimetres to specify marker positions**. Creating the normal vector array is are easy, because the markers usually are perpendicular to a plane.
+If you want to calibrate your system you can define a rigid body, and you can set the rigid body's coordinate system as the global coordinate system. This can be useful for example when the experimental table has some pre-installed markers. You can manually enter the coordinates of these markers, **however, make 100% sure you are using the metric system, in millimetres to specify marker positions**. Creating the normal vector array is are easy, because the markers usually are perpendicular to a plane.
 
 * Do you just want to define a rigid body only for tracking?
 
