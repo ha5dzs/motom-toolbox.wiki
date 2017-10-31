@@ -1,4 +1,4 @@
-# TL;DR
+# TL;DR:
 ## [Installation](Step-by-step-set-up-guide)
 ## [Calibration](Calibration)
 ## [Examples](Examples-and-recommended-practice)
