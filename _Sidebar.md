@@ -1,4 +1,17 @@
+# TL;DR
+## [Installation](Step-by-step-set-up-guide)
+## [Calibration](Calibration)
+## [Examples](Examples-and-recommended-practice)
+
 # Introduction  
 ## [Home](Home)
 ## [What is Optotrak?](About-the-Optotrak-system)
 ## [How does the toolbox work?](Theory-of-operation)
+## [Config file](What's-in-the-config-file%3F)
+
+# The Toolbox
+## [Optotrak API](API-functions-in-Matlab)
+## [Naming and formats](Naming-convention-and-data-formats)
+## [Convenience scripts](Convenience-scripts-and-wrapper-functions)
+## [Rigid bodies](Rigid-bodies)
+## [Limitations](Limitations)
