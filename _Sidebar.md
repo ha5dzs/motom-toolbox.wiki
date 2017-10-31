@@ -15,3 +15,4 @@
 ## [Convenience scripts](Convenience-scripts-and-wrapper-functions)
 ## [Rigid bodies](Rigid-bodies)
 ## [Limitations](Limitations)
+## [Data plotting](https://github.com/ha5dzs/zoltans-optotrak-toolbox/wiki/Data-visualisation)
