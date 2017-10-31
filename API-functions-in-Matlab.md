@@ -1,5 +1,5 @@
 If you type `help <function_name>`, you'll get these helper hints in Matlab. While this is no substitute to the API manual, I found these useful as quick reminders on what these functions do. I also added everything here as a single page, so you can search on it easier. If you can't find a function, it's worth checking the [convenience scripts and wrapper functions](Convenience-scripts-and-wrapper-functions) page too.
-A bit of help with the terminology: 'Centroid' is raw data, which includes the centroids only. Conversely 'raw' data is 'full raw' data, which includes the centroids and their statuses in a single structure. The ODAU raw data means sample values.
+A bit of help with the terminology: 'Centroid' is raw data, which includes the centroids only. Conversely 'raw' data is 'full raw' data, which includes the centroids and their statuses in a single structure. The ODAU raw data means sample values. For more information on data types, pleasre read [this](Naming-convention-and-data-formats) page.
 
 # CombineXfrms
 ```
