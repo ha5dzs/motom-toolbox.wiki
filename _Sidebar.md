@@ -10,8 +10,8 @@
 ## [Config file](What's-in-the-config-file%3F)
 
 # The Toolbox
-## [Optotrak API](API-functions-in-Matlab)
 ## [Naming and formats](Naming-convention-and-data-formats)
+## [Optotrak API](API-functions-in-Matlab)
 ## [Convenience scripts](Convenience-scripts-and-wrapper-functions)
 ## [Rigid bodies](Rigid-bodies)
 ## [Limitations](Limitations)
