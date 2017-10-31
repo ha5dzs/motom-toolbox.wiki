@@ -236,7 +236,7 @@ This is a wrapper for `OptotrakGetErrorString()`, and it prints the output to Ma
  * This is a wrapper for DataGetNext3D(), but it returns the Position3D data as an array, as opposed to structure array.
 ```
 This function returns real-time data as a 1-by-N array, where the position coordinates are stored in X-Y-Z triplets. Also, invisible markers are returned as NaNs. Otherwise, the function is identical to DataGetNext3D().
-## `DataGetLatest3d_as_array`
+## `DataGetLatest3d_as_array()`
 ```
  * [fail, frame_counter, position3d_array, flags] = DataGetLatest3D_as_array();
  *
