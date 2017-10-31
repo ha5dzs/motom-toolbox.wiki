@@ -21,8 +21,8 @@ If you use many cameras, you will have additional steps to do.
 8. Save the newly generated camera file, which now holds the perfect registration and alignment to your desire.
 
 # Implementation
-The stand-alone scripts that are not included in the path by default are located in the `Alignment` directory.
-From the toolbox, an implementation that detects your environment is available by calling `optotrak_align_my_system(config_file, rigid_body_file)`
+The stand-alone scripts that are not included in the path by default are located in the `Alignment` directory.  
+**From the toolbox, an implementation that detects your environment is available by calling `optotrak_align_my_system(config_file, rigid_body_file)`.**  
 Please follow the instructions as they appear in the command window. If you have to perform the registration process, which requires you stepping away from the monitor, the system will interact with you via a visible dialogue box and will tell you exactly what to do when, like so:
 ```
 As you have more than one camera, you will need to register them together. This requires the rigid body to be moved about in a volume.
