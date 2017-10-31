@@ -17,22 +17,22 @@ If you don't want to or can't use NDI's software, you can define a rigid body pr
 If you have the required information, you can go and create a rigid body with `optotrak_generate_rigid_body_file()`
 
 However, before diving into the subject, here are a few things to consider first:
-* Do you want to use your rigid body for calibration and tracking?
+* Do you want to use your rigid body for registration and coordinate system alignment?
 
 If you want to calibrate your system you can define a rigid body, and you can set the rigid body's coordinate system as the global coordinate system. This can be useful for example when the experimental table has some pre-installed markers. You can manually enter the coordinates of these markers, **however, make 100% sure you are using the metric system, in millimetres to specify marker positions**. Creating the normal vector array is are easy, because the markers usually are perpendicular to a plane.
 
 * Do you just want to define a rigid body only for tracking?
 
-You can keep the coordinates as they are but you still have to calculate the normal vectors. Also, ideally you should keep that the length of the normal vectors are 1. This might not be a trivial task, depending on your design.
+Perhaps the simplest way is to specify the marker coordinates from an existing recording of a stationary rigid body. This might not be a trivial task, depending on your design.
 
-As a rule of thumb, stay with NDI's software for the vast majority of cases. Use `optotrak_generate_rigid_body_file()` to create simple things.
+**Stay with NDI's 6D architect software for the vast majority of cases.** Use `optotrak_generate_rigid_body_file()` to create simple things.
 
 # How to create a rigid body: example
 Let's assume you are working in a lab and you want to calibrate your system. You have a set of markers on the experimental rig, and you know their locations: For example, it's a square table with 4 markers on it: 3 markers are on the table's plane, and the fourth marker is in the very centre of the table, but elevated. Let's say that the markers are 1 m apart in the corners, and the fourth marker is 50 cm above in the middle.
 
 Ideally, the coordinates of the marker will be, in X-Y-Z triplets:
 `Marker 1: [0, 0, 0]`, `Marker 2: [1000, 0, 0]`, `Marker 3: [0, 1000, 0]`, and finally, `Marker 4: [500, 500, 500]`
-Realistically, these numbers will never be as round as described here.
+Realistically, these numbers will never be as round as described here, and you should use your own recording to determine this. You will also need to translate and rotate these coordinates so they would match your set-up.
 
 
 Now, you need to define which direction the markers point to. The three markers on the table are pointing upwards (Z-axis, positive), and the fourth marker above the table point towards the camera (Y axis, negative).
@@ -58,6 +58,6 @@ And now, you are ready to call the function:
 ```
 fail = optotrak_generate_rigid_body_file(marker_coordinates, origin_marker, 'my_first_rigid_body.rig', conversion_tolerance, normal_vectors, minimum_markers_visible);
 ```
-Assuming nothing went wrong and you didn't see any error messages, fail should be 0, and you now have `my_first_rigid_body.rig` created. Once you copied this file to the rigid body directory (Windows: C:\ndigital\rigid\), you can call it via: `RigidBodyAddFromFile()` in a properly initialised system.
+Assuming nothing went wrong and you didn't see any error messages, fail should be 0, and you now have `my_first_rigid_body.rig` created. You can use it with `RigidBodyAddFromFile()` in a properly initialised system.
 
-Then, you can execute the [calibration script](Calibration), which aligns the position sensor's global coordinate system with the local coordinate system of the rigid body you just created. It's also worthwhile keeping the rigid body definition loaded during an experiment, so you can restore the alignment in the data, should the table have been accidentally moved. For instance, you can check if the table have been moved outside tolerance with `optotrak_are_two_points_close()`.
+Then, you can execute the [registration and alignment script](Calibration), which aligns the position sensor's global coordinate system with the local coordinate system of the rigid body you just created. It's also worthwhile keeping the rigid body definition loaded during an experiment, so you can restore the alignment in the data, should the table have been accidentally moved. For instance, you can check if the table have been moved outside tolerance with `optotrak_are_two_points_close()`.
