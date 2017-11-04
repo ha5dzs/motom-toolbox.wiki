@@ -8,5 +8,17 @@ Let's assume that the Optotrak system is properly initialised, a ridid body is l
 * `rotation` is also a 1-by-3 array, which has the Roll-Pitch-Yaw angles (IN RADIANS) of the rigid body
 ...are loaded and readily available.
 ## 1. Assign a virtual marker
+To create a virtual marker declaration, it is necessary to move the virtual marker to be tracked to a position that is know. Ideally, a visible marker should be used for this purpose, which has the position recorded previously over time. To fetch the position of a single marker, it is possible to select the appropriate coordinate triplet from the return value of `DataGetNext3D_as_array`. However, for this purpose, the toolbox has  
+`optotrak_get_marker_coords()`, which only returns the coordinates of a selected marker. To declare a virtual markers, we need to have three variables. For example, 
+```
+translation = [100, 100, 100]; % The rigid body just happens to be here,
+rotation = [0, 0, 0]; % And is so conveniently placed, it's unreal.
+known_marker_coordinates = [100, 100, 0]; % X-Y-Z, just like the translation
+```
+Now it is possible to assign the virtual marker, the following way:
+```
+virtual_marker_declaration = optotrak_assign_virtual_marker(known_marker_coordinates, translation, rotation);
+```
 
+ 
 
