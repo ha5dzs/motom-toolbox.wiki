@@ -36,5 +36,10 @@ recorded_translations = [
     110, 100, 100;
     115, 101, 100;
     100, 100, 100;
-];
+]; %this contains three frames of data.
 
+recorded_rotations = [
+    0, 0, 0;
+    0, 0.2, 0;
+    3.14, 0.75, 0;
+]; %Note that these are in radians.
