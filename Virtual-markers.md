@@ -48,7 +48,7 @@ We also still have `virtual_marker_definition` loaded in the memory too, so we c
 ```
 virtual_marker_coords = optotrak_get_virtual_marker_coords(virtual_marker_definition, recorded_translations, recorded_rotations); %This will calculate the new coordinates
 ```
-** Note that while `optotrak_get_virtual_marker_coords()` can handle multiple frames of data, it can process only one virtual marker definition at a time. **
+**Note that while `optotrak_get_virtual_marker_coords()` can handle multiple frames of data, it can process only one virtual marker definition at a time.**
 The virtual marker coordinates should be then:
 ```
 virtual_marker_coords =
