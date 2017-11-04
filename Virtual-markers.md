@@ -1,1 +1,2 @@
-Sometimes, it is impossible to attach a marker to a surface, or 
+Sometimes, it is impossible or impractical to attach a marker to a surface. For these occasions, it is a more sensible approach to use virtual markers.  
+Virtual markers are coordinates that are calculated with respect to a measurable set of markers. The Optotrak system's [rigid body management](Rigid-bodies)
