@@ -61,6 +61,7 @@ This example requires 3D printing, the .stl file and a picture of the set-up is 
 * A simple marker pad
 The example uses real-time data to get the rigid body transform. It is required to keep the marker pad steady, as its coordinate will be used to create the virtual marker. Then, by using the definition created, the virtual marker positions are plotted, provided that the rigid body transform was successful.
 
+***
 
 # *A note on performance*
 `DataGetLatest3D_as_array()` and `DataGetLatestTransforms2_as_array()` takes about 10 milliseconds to return data on our computer.  
