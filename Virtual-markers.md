@@ -66,11 +66,12 @@ Tracking virtual markers can only be as accurate as the tracking of the rigid bo
 * Some markers can be lost without affecting centroid calculation
 * If the distance between the rigid body's markers change for any reason, the Optotrak system will fail transforming the coordinates and will return NaNs
 * Getting the rigid body transforms from the system takes no more time than getting the marker coordinates
-2. As well as NDI's 6D Architect, the toolbox has its own rigid body file generation function
+2. In addition to NDI's 6D Architect, the toolbox has its own rigid body file generation function
 * Very simple rigid bodies are adequate for virtual markers
 * The marker coordinates of the rigid body do not need to be transformed
 * Normal vectors are not necessary for simple rigid bodies
 
+### Warning
 If you choose to handle the markers to which you assign the virtual marker yourself, it is your responsibility to:
 * Make sure the markers don't change location with respect to each other
 * The marker to which you calculate the orientation is always visible
