@@ -8,8 +8,8 @@ Let's assume that the Optotrak system is properly initialised, a ridid body is l
 * `rotation` is also a 1-by-3 array, which has the Roll-Pitch-Yaw angles (IN RADIANS) of the rigid body
 ...are loaded and readily available.
 ## 1. Assign a virtual marker
-To create a virtual marker declaration, it is necessary to move the virtual marker to be tracked to a position that is know. Ideally, a visible marker should be used for this purpose, which has the position recorded previously over time. To fetch the position of a single marker, it is possible to select the appropriate coordinate triplet from the return value of `DataGetNext3D_as_array`. However, for this purpose, the toolbox has  
-`optotrak_get_marker_coords()`, which only returns the coordinates of a selected marker. To declare a virtual markers, we need to have three variables. For example, 
+To create a virtual marker definition, it is necessary to move the virtual marker to be tracked to a position that is know. Ideally, a visible marker should be used for this purpose, which has the position recorded previously over time. To fetch the position of a single marker, it is possible to select the appropriate coordinate triplet from the return value of `DataGetNext3D_as_array`. However, for this purpose, the toolbox has  
+`optotrak_get_marker_coords()`, which only returns the coordinates of a selected marker. To define a virtual markers, we need to have three variables. For example, 
 ```
 translation = [100, 100, 100]; % The rigid body just happens to be here,
 rotation = [0, 0, 0]; % And is so conveniently placed, it's unreal.
@@ -17,18 +17,18 @@ known_marker_coordinates = [100, 100, 0]; % X-Y-Z, just like the translation
 ```
 Now it is possible to assign the virtual marker, the following way:
 ```
-virtual_marker_declaration = optotrak_assign_virtual_marker(known_marker_coordinates, translation, rotation);
+virtual_marker_finition = optotrak_assign_virtual_marker(known_marker_coordinates, translation, rotation);
 ```
-The variable `virtual_marker declaration` will contain the relative location and angles from the rigid body's centroid to the virtual marker. In this example, it should contain:
+The variable `virtual_marker definition` will contain the relative location and angles from the rigid body's centroid to the virtual marker. In this example, it should contain:
 ```
-virtual_marker_declaration =
+virtual_marker_definition =
 
      0     0  -100     0     0     0
 ```
 The operation of this function is described in detail in [here](Convenience-scripts-and-wrapper-functions), or by typing `help optotrak_assign_virtual_marker` in a properly installed toolbox.
   
 **Note that `optotrak_assign_virtual_marker()` only accepts single frames of data. Should averaging of coordinates be required, it must be done prior to calling this function.**  
-It is also possible for this declaration to be saved and used elsewhere, so in application where the relative distance of the marker doesn't change (such as robotic arms, probes, etc.) this declaration can be done only once. Virtual marker declarations with humans should be done regularly.
+It is also possible for this definition to be saved and used elsewhere, so in application where the relative distance of the marker doesn't change (such as robotic arms, probes, etc.) this definition can be done only once. Virtual marker definitions with humans should be done regularly.
 ## 2. Restore virtual marker coordinates
 Let's assume that the rigid body to which the virtual marker is assigned to have moved, and we have it saved in Matlab as:
 ```
@@ -36,10 +36,26 @@ recorded_translations = [
     110, 100, 100;
     115, 101, 100;
     100, 100, 100;
-]; %this contains three frames of data.
+]; %this contains three frames of X-Y-Z triplets.
 
 recorded_rotations = [
     0, 0, 0;
     0, 0.2, 0;
     3.14, 0.75, 0;
-]; %Note that these are in radians.
+]; %Note that these are roll-pitch-yaw, in radians.
+```
+We also still have `virtual_marker_definition` loaded in the memory too, so we can execute:
+```
+virtual_marker_coords = optotrak_get_virtual_marker_coords(virtual_marker_definition, recorded_translations, recorded_rotations); %This will calculate the new coordinates
+```
+** Note that while `optotrak_get_virtual_marker_coords()` can handle multiple frames of data, it can process only one virtual marker definition at a time.**
+The virtual marker coordinates should be then:
+```
+virtual_marker_coords =
+
+   110.00000   100.00000     0.00000
+    95.13307   101.00000     1.99334
+    31.83612   100.11653   173.16879
+
+
+```
