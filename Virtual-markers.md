@@ -70,3 +70,5 @@ Tracking virtual markers can only be as accurate as the tracking of the rigid bo
 * Very simple rigid bodies are adequate for virtual markers
 * The marker coordinates of the rigid body do not need to be transformed
 * Normal vectors are not necessary for simple rigid bodies
+
+If you choose 
