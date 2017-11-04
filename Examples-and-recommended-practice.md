@@ -56,6 +56,10 @@ There are two nester loops here:
 
 ### `example_virtual_marker_handling.m`
 
+This example requires 3D printing, the .stl file and a picture of the set-up is given in the example directory.
+* The Volciclab Universal Rigid Body with 6 markers
+* A simple marker pad
+The example uses real-time data to get the rigid body transform. It is required to keep the marker pad steady, as its coordinate will be used to create the virtual marker. Then, by using the definition created, the virtual marker positions are plotted, provided that the rigid body transform was successful.
 
 
 # *A note on performance*
