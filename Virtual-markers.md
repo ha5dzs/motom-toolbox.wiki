@@ -49,7 +49,7 @@ We also still have `virtual_marker_definition` loaded in the memory too, so we c
 virtual_marker_coords = optotrak_get_virtual_marker_coords(virtual_marker_definition, recorded_translations, recorded_rotations); %This will calculate the new coordinates
 ```
 **Note that while `optotrak_get_virtual_marker_coords()` can handle multiple frames of data, it can process only one virtual marker definition at a time.**
-The virtual marker coordinates should be then:
+The virtual marker coordinates, which are in X-Y-Z triplets should be then:
 ```
 virtual_marker_coords =
 
@@ -59,3 +59,14 @@ virtual_marker_coords =
 
 
 ```
+
+# Virtual markers without rigid bodies
+Tracking virtual markers can only be as accurate as the tracking of the rigid body it is tied with. However, in certain cases, it might be difficult or unnecessary to create a working rigid body file just for this purpose. For these cases, the toolbox has `optotrak_calculate_centroid_and_orientation()`, which will calculate the centroid coordinates of a given set of markers, and the user can specify which marker should be used to calculate the orientation with. However, please consider the following:
+1. The rigid body tracking includes some safeguards, such as:
+* Some markers can be lost without affecting centroid calculation
+* If the distance between the rigid body's markers change for any reason, the Optotrak system will fail transforming the coordinates and will return NaNs
+* Getting the rigid body transforms from the system takes no more time than getting the marker coordinates
+2. As well as NDI's 6D Architect, the toolbox has its own rigid body file generation function
+* Very simple rigid bodies are adequate for virtual markers
+* The marker coordinates of the rigid body do not need to be transformed
+* Normal vectors are not necessary for simple rigid bodies
