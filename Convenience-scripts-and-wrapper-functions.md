@@ -160,7 +160,9 @@ This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if
 ## `optotrak_generate_rigid_body_file()`
 This function generates a rigid body file with the specified marker positions. You can use this script to make the rigid body file to calibrate your system, or to create a rigid body programmatically. The topic of rigid bodies is huge, so I made a separate page: [read more about rigid bodies here](Rigid-bodies).
 ```
-%OPTOTRAK_GENERATE_RIGID_BODY_FILE This function creates a rigid body file, so you can use it with RigidBodyAddFromFile().
+%OPTOTRAK_GENERATE_RIGID_BODY_FILE
+% [fail] = optotrak_generate_rigid_body_file(coordinates, origin_marker, filename, coordinate_tolerance, normal_vector_coordinates, varargin)
+% This function creates a rigid body file, so you can use it with RigidBodyAddFromFile().
 % NOTE: IF you use this for calibration, please Please PLEASE make sure you use millimetres! The toolbox relies on the metric system.
 % The function has two uses:
 %   -For calibrating a system, you can specify a marker which will be the origin.
@@ -178,7 +180,7 @@ This function generates a rigid body file with the specified marker positions. Y
 %       It specifies how much the rigid body conversion error can be before the system decides that it wouldn't return a transformation.
 %       Valid range is 0.05...10mm
 %   -> normal_vector_coordinates is a 1-by-N array. The normal vectors are perpendicular to the marker's plane.
-%       Note that you have to specify a normal vector for EVERY rigid body marker you use.
+%       If unsure, just give it a bunch of zeros.
 %       For simple rigid bodies, all normal vectors can point to the same direction
 % Optional input argument is:
 %   -> minimum_visible_markers is a number that tells the Optotrak system to give up transforming rigid bodies 
