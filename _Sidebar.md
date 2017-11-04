@@ -14,5 +14,6 @@
 ## [Optotrak API](API-functions-in-Matlab)
 ## [Convenience scripts](Convenience-scripts-and-wrapper-functions)
 ## [Rigid bodies](Rigid-bodies)
+## [Virtual markers](Virtual-markers)
 ## [Limitations](Limitations)
 ## [Data plotting](https://github.com/ha5dzs/zoltans-optotrak-toolbox/wiki/Data-visualisation)
