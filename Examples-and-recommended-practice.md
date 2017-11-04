@@ -34,6 +34,28 @@ The experiment collects a couple of trials using the buffer. Instead of saving e
 
 ***
 
+### `example_rigid_body_handling.m`
+This example uses real-time data, and it loads a cube that NDI has supplied, as can be seen at `RigidBodyAddFromFile_eruler()` Then it executes `DataGetNextTransforms2_as_array()`, which will enable to get access to the:
+* Frame counter
+* Translation coordinates
+* Rotation angles (IN RADIANS!)
+* ...and if the number of markers are given, the marker positions themselves
+The translation of the rigid body is visualised as Marker 1.
+
+***
+
+### `example_rigid_body_handling_with_buffer.m`
+This example is for heavy users. It's similar to `example_advanced_experiment.m` in the sense that a raw data file is being recorded during the trial. However, the rigid body transforms are fetched using `optotrak_convert_raw_file_to_rigid_euler_array()`, which returns the marker coordinates as well.  
+There are two nester loops here:
+* The experimental loop, which handles the raw data recording:
+ The data is recorded via `DataBufferInitializeFile()` -> `DataBufferStart()` —> `optotrak_stop_buffering_and_write_out()`.
+* The real-time loop, which allows monitoring of the rigid body and the marker coordinates:
+ Since in this application the frame rate is faster than the real-time data access time, `DataGetLatestTransforms2_as_array()` is used. To check how the frames are not accessible as real-time data, check the `framecounter` variable.
+
+***
+
+### `example_virtual_marker_handling.m`
+
 
 
 # *A note on performance*
