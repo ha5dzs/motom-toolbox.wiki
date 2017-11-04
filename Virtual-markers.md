@@ -71,4 +71,8 @@ Tracking virtual markers can only be as accurate as the tracking of the rigid bo
 * The marker coordinates of the rigid body do not need to be transformed
 * Normal vectors are not necessary for simple rigid bodies
 
-If you choose 
+If you choose to handle the markers to which you assign the virtual marker yourself, it is your responsibility to:
+* Make sure the markers don't change location with respect to each other
+* The marker to which you calculate the orientation is always visible
+* You employ sensible error management when restoring marker coordinates (for example by using `optotrak_get_distance()`)
+* Keep the tracking tolerance to an acceptable level
