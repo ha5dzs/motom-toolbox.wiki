@@ -19,6 +19,9 @@ Now it is possible to assign the virtual marker, the following way:
 ```
 virtual_marker_declaration = optotrak_assign_virtual_marker(known_marker_coordinates, translation, rotation);
 ```
-
+The variable `virtual_marker declaration` will contain the relative location and angles from the rigid body's centroid to the virtual marker. **Note that `optotrak_assign_virtual_marker()` only accepts single frames of data. Should averaging of coordinates be required, it must be done prior to calling this function**  
+It is also possible for this declaration to be saved and used elsewhere, so in application where the relative distance of the marker doesn't change (such as robotic arms, probes, etc.) this declaration can be done only once. Virtual marker declarations with humans should be done regularly.
+## 2. Restore virtual marker coordinates
+ 
  
 
