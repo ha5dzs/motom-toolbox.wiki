@@ -30,6 +30,11 @@ The operation of this function is described in detail in [here](Convenience-scri
 **Note that `optotrak_assign_virtual_marker()` only accepts single frames of data. Should averaging of coordinates be required, it must be done prior to calling this function.**  
 It is also possible for this declaration to be saved and used elsewhere, so in application where the relative distance of the marker doesn't change (such as robotic arms, probes, etc.) this declaration can be done only once. Virtual marker declarations with humans should be done regularly.
 ## 2. Restore virtual marker coordinates
- 
- 
+Let's assume that the rigid body to which the virtual marker is assigned to have moved, and we have it saved in Matlab as:
+```
+recorded_translations = [
+    110, 100, 100;
+    115, 101, 100;
+    100, 100, 100;
+];
 
