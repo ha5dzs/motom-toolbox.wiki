@@ -8,5 +8,5 @@ Data handling functions that require pre-allocated memory pointers will not work
 |---|---|---|
 |`CombineXfrms()`| ? | Untested.|
 |`CvtQuatToRotationMatrix()`| No | Only Euler angles are implemented for rigid body tracking. |
-
+|`CvtRotationMatrixToQuat()`| No | Only Euler angles are implemented for rigid body tracking. |
 
