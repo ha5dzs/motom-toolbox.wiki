@@ -17,4 +17,4 @@
 ## [Virtual markers](Virtual-markers)
 ## [Limitations](Limitations)
 ## [What works](Optotrak-API:-What-does-and-doesn't-work-in-MATLAB)
-## [Data plotting](https://github.com/ha5dzs/zoltans-optotrak-toolbox/wiki/Data-visualisation)
+## [Data plotting](Data-visualisation)
