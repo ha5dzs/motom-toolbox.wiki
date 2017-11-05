@@ -6,7 +6,7 @@ Data handling functions that require pre-allocated memory pointers will not work
 # API functions
 | API function name | Works? | Why? |
 |---|---|---|
-|`CombineXfrms()`| ? | Untested.|
+|`CombineXfrms()`| ? | Untested, but it should work.|
 |`CvtQuatToRotationMatrix()`| No | Only Euler angles are implemented for rigid body tracking. |
 |`CvtRotationMatrixToQuat()`| No | Only Euler angles are implemented for rigid body tracking. |
 
