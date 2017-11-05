@@ -16,5 +16,5 @@
 ## [Rigid bodies](Rigid-bodies)
 ## [Virtual markers](Virtual-markers)
 ## [Limitations](Limitations)
-## [What works](Optotrak-API:-What-does-and-doesn't-work-in-MATLAB)
+## [What works](Optotrak-API---What-does-and-doesn't-work-in-MATLAB)
 ## [Data plotting](Data-visualisation)
