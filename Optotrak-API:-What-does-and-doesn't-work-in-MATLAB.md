@@ -1,0 +1,4 @@
+This page is a compilation of what works properly with this toolbox, and which functions are either not implemented, or completely dysfunctional.
+# Genreally
+Out of the API, anything should work that doesn't require the use of unions, structure arrays, or nested structures. Simple variable types, such as floats, strings and others should work without issues.  
+Data handling functions that require pre-allocated memory pointers will not work directly. 
