@@ -1,4 +1,5 @@
-> Disclaimer: This page is by far no substitute for any of the documentation released by Northern Digital. It touches the internal workings of the system superficially at best, and therefore the information presented here is not guaranteed to be accurate. **Do not _exclusively_ rely on this documentation, and proceed at your own risk.** 
+> Disclaimer: This page is by far no substitute for any of the documentation released by Northern Digital. It touches the internal workings of the system superficially at best, and therefore the information presented here is not guaranteed to be accurate.  
+**Do not _exclusively_ rely on this documentation, and proceed at your own risk.** 
 
 # This is the online documentation for Zoltan's Optotrak toolbox
 
