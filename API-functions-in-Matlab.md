@@ -606,7 +606,7 @@ function [ fail, uFileId, lnStartFrame, uNumberofFrames, pDataDest ] = FileRead(
 %   fail is the return value of the function. The API docs don't go into details on what this does.
 %   So, 0 for all good, and pretty much anything else for fail.
 ```
-# 
+# FileReadAll
 ```
 function [ fail, uFileId, lnStartFrame, uNumberofFrames, pDataDestFloat, pDataDestChar, pDataDestInt, pDataDestDouble ] = FileReadAll( uFileId, lnStartFrame, uNumberofFrames, pDataDestFloat, pDataDestChar, pDataDestInt, pDataDestDouble )
 %FILEREADALL This function reads every type of data from the specified file
