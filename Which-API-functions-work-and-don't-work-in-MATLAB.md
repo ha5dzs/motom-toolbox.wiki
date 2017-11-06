@@ -28,39 +28,39 @@ Data handling functions that require pre-allocated memory pointers will not work
 |`DataGetNextOdauRaw()`| ? | Untested. |
 |`DataGetNextRaw()`| No | Raw data is not is not accessible directly from the toolbox. |
 |`DataGetNextTransforms2()`| No | Returns data in structure arrays. Use `DataGetNextTransforms2_as_array()` instead. |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
+|`DataIsReady()`| Yes | Works, but repeatedly calling it can cause communication errors (with API v3.14). |
+|`DataReceiveLatest3D()`| No | Returns structure arrays. |
+|`DataReceiveLatestCentroid()`| No | Raw data is not is not accessible directly from the toolbox. |
+|`DataReceiveLatestOdauRaw()`| ? | Untested. |
+|`DataReceiveLatestRaw()`| No | Raw data is not is not accessible directly from the toolbox. |
+|`DataReceiveLatestTransforms()`| No | Returns nested structures. |
+|`DataReceiveLatestTransforms2()`| No | Returns structure arrays. |
+|`DetermineEuler()`| ? | Untested, but should work. |
+|`DetermineR()`| ? | Untested, but should work. |
+|`FileClose()`| Yes | Works. |
+|`FileCloseAll()`| Yes | Works. |
+|`FileConvert()`| Yes | Works, but only on a properly initialised system. |
+|`FileOpen()`| ? | Untested, but should work. |
+|`FileOpenAll()`| ? | Untested, but should work. |
+|`FileRead()`| ? | Untested. Most probably won't work. |
+|`FileReadAll()`| ? | Untested. Won't work. |
+|`FileWrite()`| ? | Untested. |
+|`FileWriteAll()`| ? | Untested. |
+|`InverseXfrm()`| ? | Untested, but it should work. |
+|`nOptotrakAlignSystem()`| Yes | While this works, using `optotrak_align_my_system()` is recommended. |
+|`nOptotrakCalibRigSystem()`| No | Use `optotrak_align_my_system()` instead. |
+|`nOptotrakRegisterSystem()`| Yes | Use `optotrak_align_my_system()` instead. |
+|`OdauGetStatus()`| ? | Untested. |
+|`OdauSaveCollectionToFile()`| ? | Untested. |
+|`OdauSetAnalogOutputs()`| ? | Untested. |
+|`OdauSetDigitalOutputs()`| ? | Untested. |
+|`OdauSetTimer()`| ? | Untested. |
+|`OdauSetupCollection()`| ? | Untested. |
+|`OdauSetupCollectionFromFile()`| ? | Untested, but it should work. |
+|`OptotrakLoadAutoScale()`| ? | Untested, but should work. |
+|`OptotrakActivateMarkers()`| Yes | Works. |
+|`OptotrakChangeCameraFOR()`| ? | Untested, but it should work. |
+|`OptotrakConvertCentroidAndStatusTo3D()`| No | Uses structure arrays. |
 |``|  |  |
 |``|  |  |
 |``|  |  |
