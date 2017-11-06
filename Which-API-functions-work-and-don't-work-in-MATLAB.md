@@ -11,9 +11,9 @@ Data handling functions that require pre-allocated memory pointers will not work
 |`CvtRotationMatrixToQuat()`| No | Only Euler angles are implemented for rigid body tracking. |
 |`DataBufferAbortSpooling()`| Yes | Works. |
 |`DataBufferInitializeFile()`| Yes | Works. |
-|``|  |  |
-|``|  |  |
-|``|  |  |
+|`DataBufferInitializeMem()`| No | While technically this works, the pointer will not be accessible and will crash Matlab. |
+|`DataBufferSpoolData()`| Yes | Works. |
+|`DataBufferStart()`| Yes | Works. |
 |``|  |  |
 |``|  |  |
 |``|  |  |
