@@ -22,12 +22,12 @@ Data handling functions that require pre-allocated memory pointers will not work
 |`DataGetLatestOdauRaw()`| ? | Untested. Most probably won't work. |
 |`DataGetLatestRaw()`| No | Raw data is not is not accessible directly from the toolbox. |
 |`DataGetLatestTransforms()`| No | This uses a nested structure. Use `DataGetLatestTransforms2_as_array` instead. |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
+|`DataGetLatestTransforms2()`| No | Returns data in a structure array. Use `DataGetLatestTransforms2_as_array` instead. |
+|`DataGetNext3D()`| No | Returns data in a structure array. Use `DataGetNext3D_as_array()` instead. |
+|`DataGetNextCentroid()`| No | Raw data is not is not accessible directly from the toolbox. |
+|`DataGetNextOdauRaw()`| ? | Untested. |
+|`DataGetNextRaw()`| No | Raw data is not is not accessible directly from the toolbox. |
+|`DataGetNextTransforms2()`| No | Returns data in structure arrays. Use `DataGetNextTransforms2_as_array()` instead. |
 |``|  |  |
 |``|  |  |
 |``|  |  |
