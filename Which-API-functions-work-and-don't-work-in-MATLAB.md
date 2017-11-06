@@ -60,172 +60,59 @@ Data handling functions that require pre-allocated memory pointers will not work
 |`OptotrakLoadAutoScale()`| ? | Untested, but should work. |
 |`OptotrakActivateMarkers()`| Yes | Works. |
 |`OptotrakChangeCameraFOR()`| ? | Untested, but it should work. |
-|`OptotrakConvertCentroidAndStatusTo3D()`| No | Uses structure arrays. |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
-|``|  |  |
+|`OptotrakConvertCentroidAndStatusTo3D()`| No | Uses structure arrays. Also, raw data is not available in the toolbox. |
+|`OptotrakConvertCentroidAndStatusTo6D()`| No | Uses structure arrays. Also, raw data is not available in the toolbox. |
+|`OptotrakConvertFullRawTo3D()`| No | Uses structure arrays. Also, raw data is not available in the toolbox. |
+|`OptotrakConvertFullRawTo6D()`| No | Uses structure arrays. Also, raw data is not available in the toolbox. |
+|`OptotrakConvertRawTo3D()`| No | Uses structure arrays. Also, raw data is not available in the toolbox. |
+|`OptotrakConvertTransforms()`| No | Uses structure arrays. |
+|`OptotrakDeActivateMarkers()`| Yes | Works. |
+|`OptotrakDeviceHandleEnable()`| ? | Untested, but it should work. |
+|`OptotrakDeviceHandleFree()`| ? | Untested, but it should work. |
+|`OptotrakDeviceHandleGetNumberProperties()`| ? | Untested, but it should work. |
+|`OptotrakDeviceHandleGetProperties()`| ? | Untested, most probably won't work. |
+|`OptotrakDeviceHandleGetProperty()`| ? | Untested, but it should work. |
+|`OptotrakDeviceHandleSetBeeper()`| ? | Untested but it should work. |
+|`OptotrakDeviceHandleSetProperties()`| ? | Untested, most probably won't work |
+|`OptotrakDeviceHandleSetVisibleLED()`| ? | Untested, but it should work. |
+|`OptotrakEnableWireless()`| ? | Untested, but it should work. |
+|`OptotrakGetCameraParameterStatus()`| ? | Untested, but it should work. |
+|`OptotrakGetDeviceHandles()`| ? | Untested, and most probably won't work. |
+|`OptotrakGetErrorString()`| No | Use `optotrak_tell_me_what_went_wrong()` instead. |
+|`OptotrakGetNodeInfo()`| ? | Untested, and most probably won't work. |
+|`OptotrakGetNumberDeviceHandles()`| ? | Untested, and it should work. |
+|`OptotrakGetProcessingFlags()`| ? | Untested, but it should work. |
+|`OptotrakGetStatus()`| Yes | Works. Use `optotrak_get_setup_info()` instead. |
+|`OptotrakGetSubNodeInfo()`| ? | Untested. Should work. |
+|`OptotrakLoadCameraParameters()`| Yes | Use `optotrak_set_up_system()` instead. |
+|`OptotrakSaveAutoScale()`| ? | Untested. |
+|`OptotrakSaveCollectionToFile()`| Yes | Works. |
+|`OptotrakSetCameraParameters()`| ? | Untested. Use `optotrak_set_up_system()` instead. |
+|`OptotrakSetProcessingFlags()`| ? | Untested, but should work. |
+|`OptotrakSetStroberPortTable()`| Yes | Works. |
+|`OptotrakSetupCollection()`| Yes | Use `optotrak_set_up_system()` instead. |
+|`OptotrakSetupCollectionFromFile()`| Yes | Use `optotrak_set_up_system()` instead. |
+|`OptotrakSplitFullRaw()`| No | Raw data is not available directly in the toolbox. |
+|`OptotrakStopCollection()`| Yes | Works. |
+|`RequestLatest3D()`| Yes | Works. |
+|`RequestLatestCentroid()`| No | Raw data is not available directly in the toolbox. |
+|`RequestLatestOdauRaw()`| ? | Untested. Most probably won't work. |
+|`RequestLatestRaw()`| No | Raw data is not available directly in the toolbox. |
+|`RequestLatestTransforms()`| Yes | Works. |
+|`RequestNext3D()`| Yes | Works. |
+|`RequestNextCentroid()`| No | Raw data is not available directly in the toolbox. |
+|`RequestNextOdauRaw()`| ? | Untested. Most probably won't work. |
+|`RequestNextRaw()`| No | Raw data is not available directly in the toolbox. |
+|`RequestNextTransforms()`| Yes | Works. |
+|`RetrieveSwitchData()`| ? | Untested, but it should work. |
+|`RigidBodyAdd()`| ? | Untested. |
+|`RigidBodyAddFromDeviceHandle()`| ? | Untested. |
+|`RigidBodyAddFromFile()`| Yes | Works. |
+|`RigidBodyChangeFOR()`| ? | Untested. Might work. |
+|`RigidBodyChangeSettings()`| ? | Untested. Most probably will work. |
+|`RigidBodyDelete()`| Yes | Works. |
+|`TransformPoint()`| ? | Untested, but it should work. |
+|`TransputerDetermineSystemCfg()`| Yes | Works. Use `optotrak_startup` instead. |
+|`TransputerInitializeSystem()`| Yes | Works, but use `optotrak_startup` instead. |
+|`TransputerLoadSystem()`| Yes | Works, but use `optotrak_startup` instead. |
+|`TransputerShutdownSystem()`| Yes | Works, but use `optotrak_kill` instead. |
