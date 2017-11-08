@@ -115,6 +115,29 @@ Note: If you type `clear all` in Matlab after calling this script, you might nee
 % translation_array is an X-Y-Z array of the centroid location. Every row is a different frame.
 % rotation_array is the roll-pitch-yaw rotation angle triplet IN RADIANS for each frame.
 ```
+## `optotrak_calculate_centroid_marker_distance.m`
+```
+% [centroid_marker_differences] = optotrak_calculate_centroid_marker_distance(position3d_array)
+% This function calculated the centroid of a bunch of markers, and returns the distances between the centroid and each marker.
+% You can give this function multiple frames of data.
+%Input arguments are:
+%   -> position3d_array, which is a f-by-(N*3) array, for f frames and N markers.
+%Returns:
+% centroid_marker_differences, which is an f-by-N array, for f frames and N markers.
+```
+## `optotrak_calculate_body_warp.m`
+```
+% [mean_distance_difference] = optotrak_calculate_body_warp( body_position3d_array1, body_position3d_array2 )
+% This function useful when you use rigid bodies with markers attached to them, but you don't want to use the rigid body functionality of the Optotrak system.
+% When the rigid body 'warps', its makers change position with respect to each other. The Optotrak system's rigid body facility takes care of detecting this and fails the rigid body transform, but if you are 'blindly' tracking the centroids, you will have issues with tracking without knowing it.
+% This function compares the distances betwenn the markers and the centroid of a body, and will output the maximum difference between the mean value distances for each marker. You can use this function to ckeck whether your tracking is working.
+% Input arguments are:
+%   -body_position3d_array1, is an f-by(N*3) array, with f frames and N markers
+%   -body_position3d_array2, is an f-by(N*3) array, with f frames and N markers
+% Returns:
+% mean_distance_difference, between the two centroids and markers, in millimetres.
+```
+
 ## `optotrak_get_distance.m`
 ```
 %This function calculates the distance between two x-y-z
