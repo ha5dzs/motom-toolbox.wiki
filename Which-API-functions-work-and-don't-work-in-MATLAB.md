@@ -29,12 +29,12 @@ Data handling functions that require pre-allocated memory pointers will not work
 |`DataGetNextRaw()`| No | Raw data is not is not accessible directly from the toolbox. |
 |`DataGetNextTransforms2()`| No | Returns data in structure arrays. Use `DataGetNextTransforms2_as_array()` instead. |
 |`DataIsReady()`| Yes | Works, but repeatedly calling it can cause communication errors (with API v3.14). |
-|`DataReceiveLatest3D()`| No | Returns structure arrays. |
+|`DataReceiveLatest3D()`| No | Returns structure arrays. Use `DataReceiveLatest3D_as_array()` instead. |
 |`DataReceiveLatestCentroid()`| No | Raw data is not is not accessible directly from the toolbox. |
 |`DataReceiveLatestOdauRaw()`| ? | Untested. |
 |`DataReceiveLatestRaw()`| No | Raw data is not is not accessible directly from the toolbox. |
 |`DataReceiveLatestTransforms()`| No | Returns nested structures. |
-|`DataReceiveLatestTransforms2()`| No | Returns structure arrays. |
+|`DataReceiveLatestTransforms2()`| No | Returns structure arrays. Use `DataReceiveLatestTransforms2_as_array()` instead. |
 |`DetermineEuler()`| ? | Untested, but should work. |
 |`DetermineR()`| ? | Untested, but should work. |
 |`FileClose()`| Yes | Works. |
