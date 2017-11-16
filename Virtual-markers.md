@@ -78,4 +78,4 @@ If you choose to handle the markers to which you assign the virtual marker yours
 * You employ sensible error management when restoring marker coordinates (for example by using `optotrak_get_distance()`)
 * Keep the tracking tolerance to an acceptable level
 
-The accuracy of virtual marker tracking is more error-prone when used together without a loaded rigid body. Use it only as a last resort, and make sure that numerous error and sanity checks are in place!
+Virtual marker tracking is more error-prone when used together without a loaded rigid body. Use it only as a last resort, and make sure that numerous error and sanity checks are in place!
