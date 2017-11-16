@@ -44,7 +44,7 @@ frame2_rigidBody1_X, frame2_rigidBody1_Y, frame2_rigidBody1_Z, frame2_rigidBody2
 .
 frameM_rigidBody1_X, frameM_rigidBody1_Y, frameM_rigidBody1_Z, frameM_rigidBody2_X, frameM_rigidBody2_Y, frameM_rigidBody2_Z,..., frameM_rigidBodyN_X, frameM_rigidBodyN_Y, frameM_rigidBodyN_Z;
 ```
-## Rotation
+## Rotation (a.k.a. 'Orientation')
 The orientation is stored in **RADIANS**, in roll-pitch-yaw triplets. For N rigid bodies and M frames:
 ```matlab
 rotation_array = [
