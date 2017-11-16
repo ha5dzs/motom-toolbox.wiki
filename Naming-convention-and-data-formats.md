@@ -58,5 +58,5 @@ frameM_rigidBody1_roll, frameM_rigidBody1_pitch, frameM_rigidBody1_yaw, frameM_r
 
 ### Rotation definititions:
 '**ROLL**' is when I spin the X axis, so the angle is calculated from the Z and Y coordinates.  
-'**PITCH**' is when I spin the Y axis, so the angle is calculated from the X and Z coordinates.  
+'**PITCH**' is when I spin the Y axis, so the angle is calculated from the X and Z coordinates, but the angle has to be reversed when calculating this using coordinate data.  
 '**YAW**' is when I spin the Z axis, so the angle is calculated from the X and Y coordinates.  
