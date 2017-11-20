@@ -4,7 +4,7 @@ Here are some things that don't work properly with this toolbox:
 
 # Non-blocking mode doesn't work
 Non-blocking mode is when you use (`Request<datatype>() -> DataIsReady() -> Receive<data_type>`) to get your data.
-For some reason, on 64-bit Windows, repeatedly calling `DataIsReady()` corrupts communication between the host computer and the SCU. Not sure why this happens, but I managed to replicate it in both C and Matlab, so I suspect it might be a bug in the API.
+For some reason, on 64-bit Windows with API 3.14, repeatedly calling `DataIsReady()` corrupts communication between the host computer and the SCU. Not sure why this happens, but I managed to replicate it in both C and Matlab, so I suspect it might be a bug in the API.
 For accessing real-time data, this is not really an issue, just read data out repeatedly in your main experimental loop, and you have data without problems.  
 For buffered data in your experiment, I would recommend using `DataBufferInitializeFile()`, `DataBufferStart()` and `optotrak_stop_buffering_and_write_out()` in each trial. These functions let you collect real time data while buffering, or you could do something else in your experimental loop while recording. 
 
