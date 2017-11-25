@@ -6,15 +6,16 @@ gcc 4.9 is available directly [from the repositories of](https://packages.debian
 ### Windows is **strongly** recommended to run the MOTOM toolbox. If Linux is required, install Debian Jessie.
 
 ## Steps to set up for a Debian-based system
--1. **Install the software, and make sure you can communicate with the system.**  
+### -1. Install the software, and make sure you can communicate with the system. 
 Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`  
 If the USB interface is used, the kernel will most probably not load the `ftdi` module. It is required to have a specific `udev` rule to make sure the correct driver loads when the USB device is plugged in:
 - Copy the included `ndi-udev.rules` to `/etc/udev/rules.d`
 - Reload rules as root by: `# udevadm control --reload-rules`
 - Edit `/usr/NDIoapi/ndigital/settings/optotrak.ini`, and change `etherlink.so` to `usblink.so` or `usblink.i386.so`, depending on your architecture. All the `.so` files have to be in `/usr/NDIopapi/ndigital`
-- Check if the connection works by executing `$ ./usr/NDIoapi/ndigital/programs/optstetup`
+- Check if the connection works by executing `$ ./usr/NDIoapi/ndigital/programs/optstetup`  
 
-0. **Make sure Matlab detects the C compiler**
+
+### 0. Make sure Matlab detects the C compiler
 If you haven't already done so, install `gcc` by typing as root:
 ```
 # apt-get install gcc-4.9
@@ -22,7 +23,7 @@ If you haven't already done so, install `gcc` by typing as root:
 In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without any warnings.
 
 
-1. **Copy `liboapi.so` to `/bin` in the toolbox**  
+### 1. Copy `liboapi.so` to `/bin` in the toolbox
 Also, similarly to how it's done in Windows, copy all the other files to the relevant directories, i.e.:
 ```
 .../oapi/dll/x86/oapi.dll   -> <toolboxpath>/bin/oapi.dll
@@ -37,7 +38,7 @@ Also, similarly to how it's done in Windows, copy all the other files to the rel
 ```
 ...while the `.dll` files are not needed in Linux, the script checks if they are in the correct place.
 
-2. **Edit the header files**
+### 2. Edit the header files
 Changing `#include <ndopto.h>` to `#incliue "ndopto.h"` will tell the compiler to use the local version here in the toolbox. Please don't do this with standard C header files, such as `<stdio.h>`, `<limits.h>`, or `<borfix.h>`. Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
 ```
 #include "ndtypes.h"
@@ -49,6 +50,6 @@ Furthermore, add the lines to the beginning of `ndhost.h`
 /* Added define for Linux. */
 #define PLATFORM_LINUX
 ```
-3. **Run `RUNME.m`**
+### 3. Run `RUNME.m`
 
 The shared library files will be built. As described above, I do not have a supported C compiler on Linux, so I am getting link errors when it compiles the C files. 
