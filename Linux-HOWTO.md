@@ -52,4 +52,5 @@ Furthermore, add the lines to the beginning of `ndhost.h`
 ```
 ### 3. Run `RUNME.m`
 
-The shared library files will be built. As described above, I do not have a supported C compiler on Linux, so I am getting link errors when it compiles the C files. 
+The shared library files will be built. As described above, I do not have a supported C compiler on Linux, so I am getting link errors when it compiles the C files.  
+Assuming everything went well and everything was compiled, using the toolbox should now be platform-independent. The code that was written in the Windows version of Matlab should now work perfectly on Linux, and vice versa.
