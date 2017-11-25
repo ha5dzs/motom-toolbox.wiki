@@ -18,3 +18,4 @@
 ## [Limitations](Limitations)
 ## [API: What works](Which-API-functions-work-and-don't-work-in-MATLAB)
 ## [Data plotting](Data-visualisation)
+## [Linux HOWTO](Linux-HOWTO)
