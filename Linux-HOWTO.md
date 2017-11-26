@@ -11,7 +11,7 @@ Ethernet should be straightforward, only the IP address of the SCU needs to be a
 If the USB interface is used, the kernel will most probably not load the `ftdi` module. It is required to have a specific `udev` rule to make sure the correct driver loads when the USB device is plugged in:
 - Copy the included `ndi-udev.rules` to `/etc/udev/rules.d`
 - Reload rules as root by: `# udevadm control --reload-rules`
-- Edit `/usr/NDIoapi/ndigital/settings/optotrak.ini`, and change `etherlink.so` to `usblink.so` or `usblink.i386.so`, depending on your architecture. All the `.so` files have to be in `/usr/NDIopapi/ndigital`
+- Edit `/usr/NDIoapi/ndigital/settings/optotrak.ini`, and change `etherlink.so` to `usblink.so` or `usblink.i386.so`, depending on your architecture. All the `.so` files have to be in `/usr/NDIoapi/ndigital`
 - Check if the connection works by executing
 ```
 $ ./usr/NDIoapi/ndigital/programs/optstetup
