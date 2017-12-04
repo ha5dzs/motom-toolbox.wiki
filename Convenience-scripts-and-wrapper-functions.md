@@ -178,7 +178,8 @@ Note: If you type `clear all` in Matlab after calling this script, you might nee
 % virtual_marker_coords contains the calculated virtual marker coordinates, as an X-Y-Z triplet. Each row is a separate frame.
 ```
 ## `optotrak_stop_buffering_and_write_out.m`
-This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if you initialised the buffer `DataBufferInitializeFile()`, then the raw data file you generated still stays open, even after you finished data collection. This can potentially corrupt your data, and this function calls `FileClose(0)` to prevent it from happening.
+This script executes `DataBufferStop()` and `DataBufferWriteData()`. However, if you initialised the buffer with `DataBufferInitializeFile()`, then the raw data file you generated still stays open, even after you finished data collection. This can potentially corrupt your data, and this function calls `FileClose(0)` to prevent it from happening.
+Ideally this script hangs until the buffer has fully been written out to disk. Use additional checks and safeguards. Ideally, this should only be called once the data collection time specified in the config file has elapsed since `DataBufferStart()` was called.
 
 ## `optotrak_generate_rigid_body_file()`
 This function generates a rigid body file with the specified marker positions. You can use this script to make the rigid body file to calibrate your system, or to create a rigid body programmatically. The topic of rigid bodies is huge, so I made a separate page: [read more about rigid bodies here](Rigid-bodies).
