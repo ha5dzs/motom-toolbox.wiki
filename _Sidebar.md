@@ -6,6 +6,7 @@
 # Introduction  
 ## [Home](Home)
 ## [What is Optotrak?](About-the-Optotrak-system)
+## [Terminology](Terminology)
 ## [How does the toolbox work?](Theory-of-operation)
 ## [The config file](What's-in-the-config-file%3F)
 
