@@ -12,4 +12,6 @@ NDI uses some expressions are used interchangeably. Here is a small list of expr
 | SCU | System Control Unit. This is the 'heart' of the Optotrak system. |
 | Strober | The markers are connected to this, and it makes sure they are being flashed accordingly. There are two types: **Marker strober**s have the RJ-10 4-pin connectors for the markers. **Tool strober**s can have other devices connected to, such as pre-made rigid bodies, and digitizing probes. For the DIY types, NDI sells tool strober development boards. |
 | Marker | NDI's custom-fabricated infrared LED. The Optotrak Certus system uses 950 nm wavelength, and the GaAsAl chips are mounted on a round-shape copper/gold plated substrate to help with heat dissipation. The tops of the LEDs are covered in transparent resin. There are two sizes, 7 mm and 4 mm in diameter. |
-| 'config file' | In this documentation, ~ is the data acquisition setting file. [Read about them here]().
+| 'config file' | In this documentation, ~ is the data acquisition setting file. [Read about them here](What's-in-the-config-file%3F).|
+| 'rigid body file' | This stores the the marker positions for a rigid body definition. [Read more about rigid bodies here](Rigid-bodies).|
+| 'camera file' | These files store information about how the global coordinate system is aligned. The file size depends on how many cameras you are using in your set-up. The factory-set alignment is always 'standard.cam', which is being generated every time the system is initialized. |
