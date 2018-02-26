@@ -15,5 +15,5 @@ NDI uses some expressions are used interchangeably. Here is a small list of expr
 | 'config file' | In this documentation, ~ is the data acquisition setting file. [Read about them here](What's-in-the-config-file%3F).|
 | 'rigid body file' | This stores the the marker positions for a rigid body definition. [Read more about rigid bodies here](Rigid-bodies).|
 | 'camera file' | These files store information about how the global coordinate system is aligned. The file size depends on how many cameras you are using in your set-up. The factory-set alignment is always 'standard.cam', which is being generated every time the system is initialized. |
-| 'flags' | ~ are status information bits. They are used in many applications, and the toolbox has [some scripts](Convenience-scripts-and-wrapper-functions) to decode them in human-readable form. |
+| 'flags' | ~ are status information bits. They are used in many applications, and the toolbox has [some scripts](Convenience-scripts-and-wrapper-functions) to decode them to human-readable form. |
 | rigid body transform | ~ is the process of calculating a [rigid body's](Rigid-bodies) centroid coordinates and orientation angles from its marker position data.|
