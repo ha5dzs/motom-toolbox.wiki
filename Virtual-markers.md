@@ -17,9 +17,9 @@ known_marker_coordinates = [100, 100, 0]; % X-Y-Z, just like the translation
 ```
 Now it is possible to assign the virtual marker, the following way:
 ```
-virtual_marker_finition = optotrak_assign_virtual_marker(known_marker_coordinates, translation, rotation);
+virtual_marker_definition = optotrak_assign_virtual_marker(known_marker_coordinates, translation, rotation);
 ```
-The variable `virtual_marker definition` will contain the relative location and angles from the rigid body's centroid to the virtual marker. In this example, it should contain:
+The variable `virtual_marker_definition` will contain the relative location and angles from the rigid body's centroid to the virtual marker. In this example, it should contain:
 ```
 virtual_marker_definition =
 
