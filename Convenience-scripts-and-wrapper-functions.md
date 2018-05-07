@@ -376,7 +376,7 @@ This is a C wrapper function for nOptotrakRegistergSystem(). It alllows the regi
 This function was written to extract a triplet (of marker coordinates, rigid body rotations and centroids) from a set of collected data. This can be a single frame (row), or in a matrix. You can specify a single entry as a number, or a bunch of entries in an array. The return values containing the selected coordinates are always concatenated together.
 
 ```
-[ selected_triplet ] = optotrak_get_selected_triplet( triplet_number )
+[ selected_triplet ] = optotrak_get_selected_triplet( triplet_number, data_array )
 This is ideal for selecting the appropriate data for a single marker, or rigid body transforms
 Input arguments are:
   -> triplet_number is the appropriate triplet in the marker array.
