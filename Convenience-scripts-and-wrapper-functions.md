@@ -372,3 +372,6 @@ This is a C wrapper function for nOptotrakRegistergSystem(). It alllows the regi
 % fail is a failure indicator. A nnonzero value of fail tells you something went wrong.
 % tolerance is the introduced error is millimetres. Re-aligning the coordinate system usually results in some interpolation errors. Typically it's a fraction of a millimetre.
 ```
+## `optotrak_get_selected_triplet()`
+```
+This function was written to extract a triplet (of marker coordinates, rigid body rotations and centroids) from a set of collected data. This can be a single frame (row), or in a matrix. You can specify a single entry, or a bunch of entries in an array
