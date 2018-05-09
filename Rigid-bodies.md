@@ -9,8 +9,14 @@ However, the problem gets more and more complicated with adding more markers, as
 The system can be set to convert a specified set of markers to a single rigid body, so it can track the position and orientation of the rigid body itself, which can be used for further processing. This can make processing data easier, as you won't have to do this manually. Of course, the position data is always available, so you can do the conversion yourself using `optotrak_calculate_centroid_and_orientation()`, if you want to.
 
 ## How to use rigid bodies?
-Once you have a rigid body bought form NDI or [assembled one yourself from the provided examples](../tree/master/examples/rigid_body_catalogue), connect all the markers to the strober. You can load the rigid body to the system by calling `RigidBodyAddFromFile_euler()`. Start the rigid body indexing from 0, and make sure that the first marker of it is properly set. Once this is done, you should be able to get the centroid coordinates and the orientation angles when calling `DataGetLatestTransforms2_as_array()`.  
+Once you have a rigid body bought form NDI or [assembled one yourself from the provided examples](../tree/master/examples/rigid_body_catalogue), connect all the markers to the strober. You can load the rigid body to the system by calling `RigidBodyAddFromFile_euler()`. Start the rigid body indexing from 0, and make sure that the first marker of it is properly set. Once this is done, you should be able to get the location coordinates and the orientation angles when calling `DataGetLatestTransforms2_as_array()`.  
 You can use this function to get the marker coordinate data as well.
+
+***
+
+**NOTE: When you fetch the rigid body's coordinates, the 'translation' is the location of the origin of the rigid body's own local coordinate system. It may or may not be the actual centroid, depending on the rigid body definition!**
+
+***
 
 # What do I need to create rigid bodies?
 If you don't want to or can't use NDI's software, you can define a rigid body programmatically with the toolbox. A rigid body will need:
