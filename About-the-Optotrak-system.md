@@ -12,7 +12,7 @@ Sometimes a marker is not visible to the camera. It may well be that the marker 
 
 # Scalability and flexibility
 
-One of the key features of the Optotrak system that it allows you to tailor it to your needs. You can connect up to eight cameras and use them simultaneously. There are pre-defined tools and [rigid bodies](Rigid-bodies) available, which you can use for tracking. ** Note that even though you can connect 8 cameras (24 sensors), the API seems to have a limit of using up to 10 sensors at the same time. **
+One of the key features of the Optotrak system that it allows you to tailor it to your needs. You can connect up to eight cameras and use them simultaneously. There are pre-defined tools and [rigid bodies](Rigid-bodies) available, which you can use for tracking. **Note that even though you can connect 8 cameras (24 sensors), the API seems to have a limit of using up to 10 sensors at the same time.**
 
 In addition to the position sensors and the markers, it is also possible to connect an Optotrak Data Acquisition Unit (ODAU) to the system, which allows you to record analogue and digital signals along with the position data. If you have an ODAU connected, you can only connect up to six cameras at the same time.
 
