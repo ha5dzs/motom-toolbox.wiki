@@ -17,7 +17,7 @@ I also added a fail variable to be the very first return value, which helps debu
 
 if(fail)
     fprintf('the cleverly written function above that should never fail has failed.\n')
-    optotrak_tell_me_what_went_wrong
+    optotrak_tell_me_what_went_wrong;
 end
 ```
 
