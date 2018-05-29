@@ -237,6 +237,37 @@ Sometimes you need to check if a properly initialised and visible Optotrak marke
 %   -> threshold is the distance in millimetres. If not specified, it
 %      defaults to 5 mm.
 ```
+## `optotrak_get_selected_triplet()`
+This function was written to extract a triplet (of marker coordinates, rigid body rotations and centroids) from a set of collected data. This can be a single frame (row), or in a matrix. You can specify a single entry as a number, or a bunch of entries in an array. The return values containing the selected coordinates are always concatenated together.
+
+```
+[ selected_triplet ] = optotrak_get_selected_triplet( triplet_number, data_array )
+This is ideal for selecting the appropriate data for a single marker, or rigid body transforms
+Input arguments are:
+  -> triplet_number is the appropriate triplet in the marker array.
+      for example:
+          3 returns entries 7, 8, and 9
+          [1, 3] returns the concatenation of 1, 2, 3 and 7, 8, 9
+  -> data_array is the array the appropriate triplets are selected from.
+Returns:
+The selected triplet. If multiple tripets are selected, the triplets are concatenated.
+
+NOTE: this function works on matrices too.
+
+```
+
+This is useful when you just want to extract a single or a handful of markers to work with, or you just want to quickly extract some marker data for some other function without having to worry about calculating the proper array index.
+For example:
+```
+my_favourite_centroid = optotrak_get_selected_triplet(7, rigid_body_translations);
+```
+This extracts the translation coordinates (as a single X-Y-Z triplet) from `rigid_body_translations`, which corresponds to entries 19, 20 and 21. If `rigid_body_centroids` contains say 500 frames, `my_favourite_centroid` will be a 500-by-1x3 matrix. If `rigid_body_centroids` is a vector indicating that only a single frame of coordinates are to be worked with, `my_favourite_centroid` will be a 1-by-1x3 vector as well. 
+
+```
+teddy_markers = optotrak_get_selected_triplet([1, 8:10, 32], marker_data);
+```
+this selects 5 markers (1, 8, 9, 10, 32), and returns their X-Y-Z triplets. If `marker_data` contains a single frame (row), `teddy_markers` will be a 1-by-5x3 vector. If `marker_data` is a matrix of 1000 frames, `teddy_markers` will be a 1000-by-5x3 matrix. Note that the order of markers in the output will be exactly the same as you specify: Marker 8's X-Y-Z triplet will correspond to indices 4, 5 and 6 in `teddy_markers`.
+
 
 ***
 
@@ -372,33 +403,3 @@ This is a C wrapper function for nOptotrakRegistergSystem(). It alllows the regi
 % fail is a failure indicator. A nnonzero value of fail tells you something went wrong.
 % tolerance is the introduced error is millimetres. Re-aligning the coordinate system usually results in some interpolation errors. Typically it's a fraction of a millimetre.
 ```
-## `optotrak_get_selected_triplet()`
-This function was written to extract a triplet (of marker coordinates, rigid body rotations and centroids) from a set of collected data. This can be a single frame (row), or in a matrix. You can specify a single entry as a number, or a bunch of entries in an array. The return values containing the selected coordinates are always concatenated together.
-
-```
-[ selected_triplet ] = optotrak_get_selected_triplet( triplet_number, data_array )
-This is ideal for selecting the appropriate data for a single marker, or rigid body transforms
-Input arguments are:
-  -> triplet_number is the appropriate triplet in the marker array.
-      for example:
-          3 returns entries 7, 8, and 9
-          [1, 3] returns the concatenation of 1, 2, 3 and 7, 8, 9
-  -> data_array is the array the appropriate triplets are selected from.
-Returns:
-The selected triplet. If multiple tripets are selected, the triplets are concatenated.
-
-NOTE: this function works on matrices too.
-
-```
-
-This is useful when you just want to extract a single or a handful of markers to work with, or you just want to quickly extract some marker data for some other function without having to worry about calculating the proper array index.
-For example:
-```
-my_favourite_centroid = optotrak_get_selected_triplet(7, rigid_body_translations);
-```
-This extracts the translation coordinates (as a single X-Y-Z triplet) from `rigid_body_translations`, which corresponds to entries 19, 20 and 21. If `rigid_body_centroids` contains say 500 frames, `my_favourite_centroid` will be a 500-by-1x3 matrix. If `rigid_body_centroids` is a vector indicating that only a single frame of coordinates are to be worked with, `my_favourite_centroid` will be a 1-by-1x3 vector as well. 
-
-```
-teddy_markers = optotrak_get_selected_triplet([1, 8:10, 32], marker_data);
-```
-this selects 5 markers (1, 8, 9, 10, 32), and returns their X-Y-Z triplets. If `marker_data` contains a single frame (row), `teddy_markers` will be a 1-by-5x3 vector. If `marker_data` is a matrix of 1000 frames, `teddy_markers` will be a 1000-by-5x3 matrix. Note that the order of markers in the output will be exactly the same as you specify: Marker 8's X-Y-Z triplet will correspond to indices 4, 5 and 6 in `teddy_markers`.
