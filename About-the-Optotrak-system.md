@@ -29,7 +29,7 @@ You can use the Ethernet port on the SCU to get up to 100 Mbit/s bandwidth, but 
 You can get an adaptor that connects to the link port. It uses an FTDI chip, but the drivers are modified by NDI. Do not use the FTDI driver. While the USB 2.0 standard provides 480 Mbit/s bandwidth, the FTDI chip can only handle a fraction of it.
 
 ### A note on required bandwidth
-I noticed that the [FTDI's chip used in the USB adapter](http://www.ftdichip.com/Products/ICs/FT230X.html), has a  maximum effective bandwidth of about 2.4Mbit/s. The actual bandwidth required is depending on the number of markers, the sampling rate and the data type being transferred. It's in the range of a couple hundred kilobits per second. For exact figures, please read the manual.
+I noticed that the [FTDI's chip used in the USB adapter](http://www.ftdichip.com/Products/ICs/FT230X.html) has a  maximum effective bandwidth of about 2.4Mbit/s. The actual bandwidth required is depending on the number of markers, the sampling rate and the data type being transferred. It's in the range of a couple hundred kilobits per second. For exact figures, please read the manual.
 
 
 
