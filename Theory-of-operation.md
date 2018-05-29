@@ -1,4 +1,4 @@
-The toolbox uses a hybrid approach: Most functions are available through [Matlab's shared library](https://www.mathworks.com/help/matlab/using-c-shared-library-functions-in-matlab-.html) support, which allows the direct use of the functions described in the API. However, there are functions that don't work properly with this approach, and I wrote handler functions in C, and compile it during toolbox set-up.
+The toolbox uses a hybrid approach: Most functions are available through [Matlab's shared library](https://www.mathworks.com/help/matlab/using-c-shared-library-functions-in-matlab-.html) support, which allows the direct use of the functions described in the API. However, there are functions that don't work properly with this approach, so I wrote handler functions in C, and everything gets compiled during toolbox set-up.
 
 During the execution of the RUNME.m script, Matlab searches for the available functions in the library and the header file, and pastes these functions together in its own binary file. Then, all needs to be done is to make sure that the library is loaded:
 ```
