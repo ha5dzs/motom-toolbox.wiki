@@ -1,6 +1,6 @@
 
 # There are two different naming conventions for calling functions in the toolbox. Why?
-I decided to keep the API functions in their original names and naming style, so you can look up the corresponding function in the manual. All other scripts I wrote use a different naming format. This way, just by looking at the name of the function in question, you know whether to check details it in this documentation or the API reference manual. Optionally, you can check the code itself where I wrote plenty of comments. So, to illustrate:  
+I decided to keep the API functions in their original names and naming style, so you can look up the corresponding function in the manual. All other scripts I wrote use a different naming format. This way, just by looking at the name of the function in question, you know whether to check details of it in this documentation or the API reference manual. Optionally, you can check the code itself where I wrote plenty of comments. So, to illustrate:  
 `OptotrakFancyFunction()` is lifted directly from the API supplied by NDI, whereas  
 `optotrak_fancy_function()` is something I wrote.  
 Sometimes, I had to add a little bit to an existing function so Matlab would be able to work with it, these functions are annotated like so:  
