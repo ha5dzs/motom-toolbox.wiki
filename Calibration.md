@@ -9,7 +9,7 @@ Registration and alignment, irrespective of how many cameras you use, will need 
 You can manipulate the coordinate system using `OptotrakChangeCameraFOR()` at will, but please do so at your own risk.
 
 ## How does it work? 
-You need to initialise your system with the standard camera parameters, and be able to record a couple of hundred frames of raw data to your disk. You will also need to load a rigid body to the system as well, as **the alignment is the process of assigning the rigid body's local coordinate system to the camera's global coordinate system**.
+You need to initialise your system with the standard camera parameters, and be able to record a couple of hundred frames of raw data to your disk. You will also need to load a rigid body to the system as well, **the alignment is the process of assigning the rigid body's local coordinate system to the camera's global coordinate system**.
 In the toolbox, this happens by calling `optotrak_align_coordinate_system()`, which is a [wrapper function](Convenience-scripts-and-wrapper-functions) of `nOptotrakAlignSystem()`. The freshly generated camera file contains the new camera parameters, and you will need to load it in your own experiment.  
 
 If you use many cameras, you will have additional steps to do.
@@ -37,11 +37,11 @@ It is also worth noting that the execution of this function will create the foll
 If you are lucky enough to have many cameras, the script will record you moving the rigid body with the unregistered and unaligned camera parameters to this file.
 * `Registered_yyyy-mm-dd_HH-MM.cam`
 This is the output camera file after the execution of `optotrak_register_system_dynamic()`.
-* `Registered_yyyy-mm-dd_HH-MM.log`
+* `Registration_yyyy-mm-dd_HH-MM.log`
 The registration process also generates a logfile. This is useful to check for errors when the registration error is larger than what you would expect.
 * `recording_used_for_alignment_yyyy-mm-dd_HH-MM.dat`
 This file contains the raw data recording of the stationary rigid body, for the purpose of aligning the global coordinate system to the rigid body's local coordinate system. This is the recording that is used in `optotrak_align_coordinate_system()`
 * **`Aligned_yyyy-mm-dd_HH-MM.cam`**
 This is the output camera file after the execution of `optotrak_align_coordinate_system()`. **Save this file, and use it in your application or experiment**.
-* `Aligned_yyyy-mm-dd_HH-MM.log`
+* `Alignment_yyyy-mm-dd_HH-MM.log`
 Just like the registration, the alignment algorithm generates a logfile too. Again, this is useful to check for errors when the registration error is larger than what you would expect.
