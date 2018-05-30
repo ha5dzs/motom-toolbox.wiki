@@ -16,7 +16,7 @@ NDI uses some expressions are used interchangeably. Here is a small list of expr
 | 'rigid body file' | This stores the the marker positions for a rigid body definition. [Read more about rigid bodies here](Rigid-bodies).|
 | 'camera file' | These files store information about how the global coordinate system is aligned. The file size depends on how many cameras you are using in your set-up. The factory-set alignment is always 'standard.cam', which is being generated every time the system is initialized. |
 | 'flags' | ~ are status information bits. They are used in many applications, and the toolbox has [some scripts](Convenience-scripts-and-wrapper-functions) to decode them to human-readable form. |
-| rigid body transform | ~ is the process of calculating a [rigid body's](Rigid-bodies) centroid coordinates and orientation angles from its marker position data.|
+| rigid body transform | ~ is the process of calculating a [rigid body's](Rigid-bodies) location coordinates and orientation angles from its marker position data.|
 | Position sensor | This term is used in the Optotrak Certus user guide to describe the camera.|
 | Camera | The camera is the big aluminium assembly with the three black windows on it|
 | Sensor | One of the three imaging devices within a camera.|
