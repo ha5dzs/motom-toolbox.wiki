@@ -1,5 +1,6 @@
 # TL;DR:
 ## [Installation](Step-by-step-set-up-guide)
+## [Read this if something fails](Damage-Control-FAQ)
 ## [Calibration](Calibration)
 ## [Examples](Examples-and-recommended-practice)
 
