@@ -1,7 +1,8 @@
 Getting the MOTOM toolbox to work on Linux requires additional steps and is considerably more difficult than on Windows. At the time of writing, Matlab R2017b requires gcc 4.9 to bild `.mex` files. Downgrading the compiler to an earlier version on a recent Linux system can be problematic, as it also required downgrading all the dependent libraries, which will most certainly produce more dependency problems further down the line. The only Linux computer I had access to runs a recent version of Ubuntu. Since I am using the computer for compiling a number of other projects, I decided not to install this compiler, and that gives me linking errors when I am compiling `.mex` files.
 **This means that I could not test the C wrapper functions on Linux at all, and that nothing is guaranteed to work!**  
 
-gcc 4.9 is available directly [from the repositories of](https://packages.debian.org/jessie/gcc-4.9) [Debian Jessie](https://www.debian.org/releases/jessie/).
+gcc 4.9 is available directly [from the repositories of](https://packages.debian.org/jessie/gcc-4.9) [Debian Jessie](https://www.debian.org/releases/jessie/).  
+As of Matlab R2018a, gcc 6.3 is supported.
 
 ### Windows is **strongly** recommended to run the MOTOM toolbox. If Linux is required, install Debian Jessie.
 
@@ -22,6 +23,10 @@ $ ./usr/NDIoapi/ndigital/programs/optstetup
 If you haven't already done so, install `gcc` by typing as root:
 ```
 # apt-get install gcc-4.9
+```
+...or, if you are using Ubuntu, and Matlab R2018a or later:
+```
+# apt instal gcc-6
 ```
 In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without any warnings.
 
