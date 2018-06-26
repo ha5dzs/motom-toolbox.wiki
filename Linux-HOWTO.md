@@ -26,7 +26,7 @@ If you haven't already done so, install `gcc` by typing as root:
 ```
 ...or, if you are using Ubuntu, and Matlab R2018a or later:
 ```
-# apt instal gcc-6
+# apt install gcc-6
 ```
 In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without any warnings.
 
