@@ -2,6 +2,9 @@
 
 If you are reading this, you probably got an error message and you are seconds away from giving up. This is OK, I have given up on projects too. But before you decide to close this page and go about your business, perhaps you could give it an other chance. I wrote this page based on feedback I got, and it may well help you too!
 
+## I HATE compiling. Why don't you just give away the compiled binaries and let me go about my business?
+While this would be the ideal solution, unfortunately there is a legal barrier that prevents me from doing it. The compiled binary files contain some of the Optotrak API code, which the intellectual property of Northern Digital. Until I receive explicit permission to distribute it, I can't just give them away. This is why you have to **buy** the API, and compile C-code on your computer. I know it's a hassle, but it's the best I can do. This is what you get when you use proprietary software. 
+
 ## `RUNME.m` fails when trying to compile. What can I do?
 You should have some error message during the compilation process. If you got something like:
 ```
