@@ -34,4 +34,4 @@ As far as I can tell, `FileConvert()` only works when the camera file is loaded 
 
 ***
 # Registration only works with a moving rigid body
-That function that is responsible to handle the camera registration using raw data recording of a static rigid body, `nOptotrakCalibrigSystem()` always fails. I don't know why.
+The function that is responsible to handle the camera registration using raw data recording of a static rigid body, `nOptotrakCalibrigSystem()` always fails. I don't know why.
