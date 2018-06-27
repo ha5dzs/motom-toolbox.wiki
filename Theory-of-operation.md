@@ -8,7 +8,13 @@ and then, the functions are made to be available in a wrapper function as:
 ```
 [output] = calllib('libname', 'function_name', <input arguments>)
 ```
-I had to separate the 32 and 64-bit function calls as the functions are located in different library files. I did this by looking for a file I generated during the set-up process. `new_or_old.m` then can be used to call the appropriate function.
+I had to separate the 32 and 64-bit function calls as the functions are located in different library files. I did this by looking for a file I generated during the set-up process. `new_or_old.m` then can be used to call the appropriate function. Additionally, the Linux library is separated too, because the same Optotrak API library has three different names:
+```
+libname is:
+    -'oapi' for 32-bit Windows
+    -'oapi64' for 64-bit Windows
+    -'liboapi' for Linux, both 32- and 64-bits
+``` 
 Generally, in Matlab, overwriting a function's input argument during function call by the function itself is bad practice. And doing this via an external library leads to access violations, which causes it to crash ever so often. I generated the pointers myself including typecasting NDI's own structures and variable types so NDI's software can work within the space of the function, and Matlab will take care of the memory management.
 So, all the input variables are return variables too, so Matlab will return them as if they were 'normal' functions. Also, this way you can see if there have been variable corruption due to type conversion.
 I also added a fail variable to be the very first return value, which helps debugging. If you don't want to handle all return parameters, ignore it with a tilde:
@@ -26,6 +32,5 @@ This approach works for hardware management function (for example `OptotrakGetSt
 When looking at the NDI Optotrak API manual, you will find that nearly all functions that access data are written with pointer arguments. Sometimes, especially with the data buffer handling functions, the data is not even organised into structures, the manual just tells you to allocate a piece of memory to a `void *`, and hope for the best.
 
 This lead me to write data management functions as `.mex*` files, which call an API function, and then re-organises the data in a way that is easier to handle with Matlab: these functions are now returning the data in a 2D array, and I also replaced BAD_FLOAT with a NaN for markers that are not visible in each frame.
-
 
 
