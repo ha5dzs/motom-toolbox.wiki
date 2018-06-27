@@ -16,7 +16,7 @@ During development, six different compilers were used, five of which proved usab
 * Microsoft Visual C++ 2017
 * g++
 
-You could try installing one of the Microsoft ones, or you may have something else installed.
+You could try installing one of the Microsoft ones, or you may have something else installed. If you have a really old set-up, you could try Borland's Turbo C++, and Matlab R2008a.
 
 First of all, type in this command, and see if your Matlab can see a compiler:
 ```
@@ -33,4 +33,7 @@ Warning: The MATLAB C and Fortran API has changed to support MATLAB
 	 http://www.mathworks.com/help/matlab/matlab_external/upgrading-mex-files-to-use-64-bit-api.html.
 >> 
 ```
-The supported com
+The supported compilers in the MOTOM toolbox are listed in `compilers.m`. If the C-compiler you have does not appear in `compilers.m`, please add it yourself, and submit a bug report.
+
+### How to add your own C-compiler?
+
