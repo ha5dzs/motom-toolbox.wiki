@@ -88,5 +88,23 @@ end
 ```
 If you know you need special compiler flags, add them to `compiler_flags`. In the vast majority of cases, it is pretty safe to leave it how it is, blank.
 
-now if you run `RUNME.m`, it should compile the code, assuming the Optotrak API is happy with the compiler you use.
+Now if you run `RUNME.m`, it should compile the code, assuming the Optotrak API is happy with the compiler you use.
 
+## Matlab crashes when calling a function in the toolbox! I am not getting any error messages, Matlab simply vanishes and an 'app crashed' dialogue box shows up!
+
+These are difficult to trace. The prime suspect is some sort of an access violation in the C-code. This can happen when the software wants to write outside of the memory space allocated for it. A lot of safeguards and sanity checks are in place to prevent this, but users are usually very talented in crashing software in ways that were not thought about developers. In this case, the safest way is to submit a bug report here on GitHub.
+
+## I am getting a system initialisation error. What does it mean?
+If you are getting the following error message:
+```
+System initialisation error: Buffered data will be overwritten before the end of collection time!
+```
+This means that you are trying to save more data in the buffer than what the buffer can accommodate. Unfortunately there is no easy way around it. You may try to:
+* Reduce the number of cameras in your system, if possible.
+* Use a shorter collection time.
+* Use a lower frame rate.
+* Reduce the number of markers.
+
+If you find this error message in the code and bypass it, everything will work, but you will lose data.
+
+## 
