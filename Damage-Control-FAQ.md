@@ -37,7 +37,7 @@ If nothing like this gets returned, you should install a [supported C compiler](
 The supported compilers in the MOTOM toolbox are listed in `compilers.m`. If the C-compiler you have does not 
 appear in `compilers.m`, please add it yourself, and submit a bug report.
 
-## I am using something exotic/old. How to add your own C-compiler?
+## I am using something exotic/old. How to add my own C-compiler?
 If Matlab sees your C-compiler, you can add it to `compilers.m`. Here is how.
 1., Fetch your compiler information:
 ```
