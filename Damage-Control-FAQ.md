@@ -7,6 +7,8 @@ If you are reading this, you probably got an error message and you are seconds a
 ## I HATE compiling. Why don't you just give away the compiled binaries and let me go about my business?
 While this would be the ideal solution, unfortunately there is a legal barrier that prevents me from doing it. The compiled binary files contain some of the Optotrak API code, which is the intellectual property of Northern Digital. Until I receive explicit permission to share the binary files, I can't just give them away as part of the toolbox. This is why you have to **buy** the API, and compile C-code on your computer. I know it's a hassle, but it's the best I can do. This is what you get when you use proprietary software. 
 
+***
+
 ## `RUNME.m` fails when trying to compile. What can I do?
 You should have some error message during the compilation process. If you got something like:
 ```
@@ -41,6 +43,8 @@ Warning: The MATLAB C and Fortran API has changed to support MATLAB
 If nothing like this gets returned, you should install a [supported C compiler](https://www.mathworks.com/support/compilers.html). **The Optotrak API prefers a Microsoft Visual C++ compiler. The 'stock' minGW compiler does not seem to work!**
 The supported compilers in the MOTOM toolbox are listed in `compilers.m`. If the C-compiler you have does not 
 appear in `compilers.m`, please add it yourself, and submit a bug report.
+
+***
 
 ## I am using something exotic/old. How to add my own C-compiler?
 If Matlab sees your C-compiler, you can add it to `compilers.m`. Here is how.
@@ -95,9 +99,13 @@ If you know you need special compiler flags, add them to `compiler_flags`. In th
 
 Now if you run `RUNME.m`, it should compile the code, assuming the Optotrak API is happy with the compiler you use.
 
+***
+
 ## Matlab crashes when calling a function in the toolbox! I am not getting any error messages, Matlab simply vanishes and an 'app crashed' dialogue box shows up!
 
 These are difficult to trace. The prime suspect is some sort of an access violation in the C-code. This can happen when the software wants to write outside of the memory space allocated for it. A lot of safeguards and sanity checks are in place to prevent this, but users are usually very talented in crashing software in ways that were not thought about developers. In this case, the safest way is to submit a bug report here on GitHub.
+
+***
 
 ## I am getting a system initialisation error. What does it mean?
 If you are getting the following error message:
@@ -112,6 +120,10 @@ This means that you are trying to save more data in the buffer than what the buf
 
 If you find this error message in the code and bypass it, everything will work, but you will lose data.
 
+***
+
 ## I am connecting to the Optotrak system. via Ethernet. Sometimes `optotrak_startup` fails. What can I do?
 Usually this happens because the timeout settings in `c:\ndigital\settings\optotrak.ini` are incorrect. The timeout values are in milliseconds. Usually, the value of 10000 seems to work.
 Also, check your `opto.err` file for error messages, see if something else is going on.
+
+***
