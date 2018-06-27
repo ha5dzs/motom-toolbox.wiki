@@ -1,19 +1,18 @@
-Getting the MOTOM toolbox to work on Linux requires additional steps and is considerably more difficult than on Windows. At the time of writing, Matlab R2017b requires gcc 4.9 to bild `.mex` files. Downgrading the compiler to an earlier version on a recent Linux system can be problematic, as it also required downgrading all the dependent libraries, which will most certainly produce more dependency problems further down the line. The only Linux computer I had access to runs a recent version of Ubuntu. Since I am using the computer for compiling a number of other projects, I decided not to install this compiler, and that gives me linking errors when I am compiling `.mex` files.
-**This means that I could not test the C wrapper functions on Linux at all, and that nothing is guaranteed to work!**  
+Getting the MOTOM toolbox to work on Linux requires additional steps and is considerably more difficult than on Windows. Usually, Matlab's supported gcc version is considerably older than what is bundled with current Linux distribution.
 
-gcc 4.9 is available directly [from the repositories of](https://packages.debian.org/jessie/gcc-4.9) [Debian Jessie](https://www.debian.org/releases/jessie/).  
+For instance, Matlab R2017a supports gcc 4.9, which is available directly [from the repositories of](https://packages.debian.org/jessie/gcc-4.9) [Debian Jessie](https://www.debian.org/releases/jessie/).  
 As of Matlab R2018a, gcc 6.3 is supported.
 
-### Windows is **strongly** recommended to run the MOTOM toolbox. If Linux is required, install Debian Jessie.
+### Windows is **strongly** recommended to run the MOTOM toolbox. If Linux is required, install Debian Jessie, or Ubuntu 18.04 or later.
 
 ## Steps to set up for a Debian-based system
 ### -1. Install the software, and make sure you can communicate with the system. 
-Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`  
+Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable.  
 If the USB interface is used, the kernel will most probably not load the `ftdi` module. It is required to have a specific `udev` rule to make sure the correct driver loads when the USB device is plugged in:
 - Copy the included `ndi-udev.rules` to `/etc/udev/rules.d`
 - Reload rules as root by: `# udevadm control --reload-rules`
 - Edit `/usr/NDIoapi/ndigital/settings/optotrak.ini`, and change `etherlink.so` to `usblink.so` or `usblink.i386.so`, depending on your architecture. All the `.so` files have to be in `/usr/NDIoapi/ndigital`
-- Check if the connection works by executing
+- Check if the connection and the shared library access works by executing
 ```
 $ ./usr/NDIoapi/ndigital/programs/optstetup
 ```
@@ -60,5 +59,10 @@ Furthermore, add the lines to the beginning of `ndhost.h`
 ```
 ### 3. Run `RUNME.m`
 
-The shared library files will be built. As described above, I do not have a supported C compiler on Linux, so I am getting link errors when it compiles the C files.  
+The shared library files should build without problems. I tested this on Ubuntu MATE 18.04 LTS, with everything pretty much stock settings. However, different Linux environments might have slightly different settings, so be ready for all sorts of surprises. From my experience, I would say this is considerably easier to get to work than a software distributed as a tarball and having to do the configure - make - make install steps.  
+  
 Assuming everything went well and everything was compiled, using the toolbox should now be platform-independent. The code that was written in the Windows version of Matlab should now work perfectly on Linux, and vice versa.
+
+One thing to look out for is that sometimes the OAPI functions are creating files with a 600 attribute mask, and then they crash when trying to write into it. If such a thing happens, Matlab will crash too. Try running Matlab from a terminal, and you should see an error message about not being able to write or some file not being found.
+
+Good luck!
