@@ -7,7 +7,7 @@ You should have some error message during the compilation process. If you got so
 ```
 No supported C++ compiler found.
 ```
-it means that the software couldn't compile the C-code because it doesn't know how to handle your C-compiler.
+it means that the toolbox couldn't compile the C-code because it doesn't know how to handle your C-compiler.
 During development, six different compilers were used, five of which proved usable. These are:
 
 * Microsoft Visual C++ 2015 Professional
@@ -22,7 +22,7 @@ First of all, type in this command, and see if your Matlab can see a compiler:
 ```
 >> mex -setup C++
 ```
-On a Mac (where the MOTOM toolbox doesn't work!) I am getting something similar to this:
+On a Mac, for example (on which the MOTOM toolbox does NOT work!) I am getting something similar to this:
 ```
 >> mex -setup C++
 MEX configured to use 'Xcode Clang++' for C++ language compilation.
@@ -33,7 +33,60 @@ Warning: The MATLAB C and Fortran API has changed to support MATLAB
 	 http://www.mathworks.com/help/matlab/matlab_external/upgrading-mex-files-to-use-64-bit-api.html.
 >> 
 ```
-The supported compilers in the MOTOM toolbox are listed in `compilers.m`. If the C-compiler you have does not appear in `compilers.m`, please add it yourself, and submit a bug report.
+If nothing like this gets returned, you should install a [supported C compiler](https://www.mathworks.com/support/compilers.html). **The Optotrak API prefers a Microsoft Visual C++ compiler. The 'stock' minGW compiler does not seem to work!**
+The supported compilers in the MOTOM toolbox are listed in `compilers.m`. If the C-compiler you have does not 
+appear in `compilers.m`, please add it yourself, and submit a bug report.
 
-### How to add your own C-compiler?
+## I am using something exotic/old. How to add your own C-compiler?
+If Matlab sees your C-compiler, you can add it to `compilers.m`. Here is how.
+1., Fetch your compiler information:
+```
+compiler_info_structure = mex.getCompilerConfigurations('C++', 'selected');
+```
+This creates a structure, with a few fields in.
+`compiler_info_structure.Name` is the name of the compiler, and this is how the compiler gets identified.
+`compiler_info_structure.Version` is a string which contains the version number. It may not be present. This may be important, if you know that the code compiles with one version, but does not with the other one. 
+
+Just to show, on a Mac, the name is:
+```
+>> compiler_info_structure.Name
+
+ans =
+
+    'Xcode Clang++'
+```
+
+
+2., Edit `compilers.m` accordingly
+There is a section in this file that you can overwrite. It looks like this:
+```
+%% ADD YOUR COMPILER NAME HERE, CHANGE THIS LINE!
+% Change this comment too, so we will know how did you get it to work.
+if(strcmp(compiler_info.Name, 'ADD YOUR COMPILER NAME HERE') && ~compiler_found)
+    %Maybe only certain versions of your compiler is usable. Perhaps you will need to do a version check
+    %Note that the version number is also stored as a string.
+    if(strcmp(compiler_info.Version, 'ADD YOUR COMPILER VERSION HERE'))
+        %Note that we always APPEND to the compiler flags. The default flags are set in the $COMPFLAGS environment
+        %variable and is used by Matlab's mex command.
+        compiler_flags = ''; %You may not need to add any extra compiler flags, but if you do, add them here.
+        
+        compiler_found = 1;
+    end
+end
+```
+Now we know that our compiler is `Xcode Clang++`. For the sake of simplicity, we can ignore the version. The code becomes:
+```
+%% Xcode Clang++
+% Change this comment too, so we will know how did you get it to work.
+if(strcmp(compiler_info.Name, 'Xcode Clang++') && ~compiler_found)
+
+        compiler_flags = ''; %You may not need to add any extra compiler flags, but if you do, add them here.
+        
+        compiler_found = 1;
+    end
+end
+```
+If you know you need special compiler flags, add them to `compiler_flags`. In the vast majority of cases, it is pretty safe to leave it how it is, blank.
+
+now if you run `RUNME.m`, it should compile the code, assuming the Optotrak API is happy with the compiler you use.
 
