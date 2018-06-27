@@ -8,6 +8,16 @@ You should have some error message during the compilation process. If you got so
 No supported C++ compiler found.
 ```
 it means that the software couldn't compile the C-code because it doesn't know how to handle your C-compiler.
+During development, six different compilers were used, five of which proved usable. These are:
+
+* Microsoft Visual C++ 2015 Professional
+* Microsoft Visual C++ 2015
+* MinGW64 Compiler with Windows 10 SDK or later (C++)
+* Microsoft Visual C++ 2017
+* g++
+
+You could try installing one of the Microsoft ones, or you may have something else installed.
+
 First of all, type in this command, and see if your Matlab can see a compiler:
 ```
 >> mex -setup C++
@@ -23,4 +33,4 @@ Warning: The MATLAB C and Fortran API has changed to support MATLAB
 	 http://www.mathworks.com/help/matlab/matlab_external/upgrading-mex-files-to-use-64-bit-api.html.
 >> 
 ```
-
+The supported com
