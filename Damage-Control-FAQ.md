@@ -77,7 +77,7 @@ end
 Now we know that our compiler is `Xcode Clang++`. For the sake of simplicity, we can ignore the version. The code becomes:
 ```
 %% Xcode Clang++
-% Change this comment too, so we will know how did you get it to work.
+% This is a compiler for a Mac. It will never work with the Optotrak API, but it's just for demonstration only.
 if(strcmp(compiler_info.Name, 'Xcode Clang++') && ~compiler_found)
 
         compiler_flags = ''; %You may not need to add any extra compiler flags, but if you do, add them here.
