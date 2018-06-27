@@ -110,4 +110,6 @@ This means that you are trying to save more data in the buffer than what the buf
 
 If you find this error message in the code and bypass it, everything will work, but you will lose data.
 
-## 
+## I am connecting to the Optotrak system. via Ethernet. Sometimes `optotrak_startup` fails. What can I do?
+Usually this happens because the timeout settings in `c:\ndigital\settings\optotrak.ini` are incorrect. The timeout values are in milliseconds. Usually, the value of 10000 seems to work.
+Also, check your `opto.err` file for error messages, see if something else is going on.
