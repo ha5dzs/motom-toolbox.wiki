@@ -142,3 +142,6 @@ Usually this happens because the timeout settings in `c:\ndigital\settings\optot
 Also, check your `opto.err` file for error messages, see if something else is going on.
 
 ***
+
+## The toolbox code randomly crashes, and there is absolutely NOTHING in the onto.err file! What can I do?
+Make sure whoever is running Matlab, can write to the `ndigital` and `ndioapi` directories. The Optotrak API functions will fail if some files can't be written to.
