@@ -10,13 +10,14 @@ While this would be the ideal solution, unfortunately there is a legal barrier t
 ***
 ## `RUNME.m` fails because it says that a .h file is missing. Why?
 If you made sure you have copied the header files to the `source` directory, you could check whether they were correctly edited:
-* Add these lines as they appear here to the top of `ndopto.h`
+* Add these lines as they appear here to the top of `ndopto.h`:  
 ```
 #include "ndtypes.h"
 #include "ndpack.h"
 #include "ndhost.h"
 ```
 * Make sure that these files are references as:  
+
 `#include "xxx.h"`
 ...and NOT as:
 `#include <xxx.h>`
