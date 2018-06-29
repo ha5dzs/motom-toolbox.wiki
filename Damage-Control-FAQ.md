@@ -8,8 +8,22 @@ If you are reading this, you probably got an error message and you are seconds a
 While this would be the ideal solution, unfortunately there is a legal barrier that prevents me from doing it. The compiled binary files contain some of the Optotrak API code, which is the intellectual property of Northern Digital. Until I receive explicit permission to share the binary files, I can't just give them away as part of the toolbox. This is why you have to **buy** the API, and compile C-code on your computer. I know it's a hassle, but it's the best I can do. This is what you get when you use proprietary software. 
 
 ***
+## `RUNME.m` fails because it says that a .h file is missing. Why?
+If you made sure you have copied the header files to the `source` directory, you could check whether they were correctly edited:
+* Add these lines as they appear here to the top of `ndopto.h`
+```
+#include "ndtypes.h"
+#include "ndpack.h"
+#include "ndhost.h"
+```
+* Make sure that these files are references as:  
+`#include "xxx.h"`
+...and NOT as:
+`#include <xxx.h>`
+This way, the compiler will know to use the local files, and will not fail searching for them in a default search path where.
 
-## `RUNME.m` fails when trying to compile. What can I do?
+***
+## `RUNME.m` fails when trying to compile, because it says I don't have a compiler. What should I do?
 You should have some error message during the compilation process. If you got something like:
 ```
 No supported C++ compiler found.
