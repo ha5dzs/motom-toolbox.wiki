@@ -5,6 +5,8 @@ As of Matlab R2018a, gcc 6.3 is supported.
 
 ### Windows is **strongly** recommended to run the MOTOM toolbox. If Linux is required, install Debian Jessie, or Ubuntu 18.04 or later.
 
+## Be prepared for unforeseen difficulties when trying to get the code to work, because most likely your system-wide C-libraries are different to what Matlab uses!
+
 ## Steps to set up for a Debian-based system
 ### -1. Install the software, and make sure you can communicate with the system. 
 Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable.  
@@ -57,6 +59,7 @@ Furthermore, add the lines to the beginning of `ndhost.h`
 /* Added define for Linux. */
 #define PLATFORM_LINUX
 ```
+
 ### 3. Run `RUNME.m`
 
 The shared library files should build without problems. I tested this on Ubuntu MATE 18.04 LTS, with everything pretty much stock settings. However, different Linux environments might have slightly different settings, so be ready for all sorts of surprises. From my experience, I would say this is considerably easier to get to work than a software distributed as a tarball and having to do the configure - make - make install steps.  
