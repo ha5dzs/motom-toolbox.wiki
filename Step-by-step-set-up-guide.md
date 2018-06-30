@@ -24,9 +24,9 @@ Since the library is NDI's intellectual property, I can't add the modified files
 The Optorak API documentation specifically says do not do this, because they expect you to be able to set up your environment variables and compiler in such a way that these files will be in the include path. Since you are working with your own copies in the file that is native to the toolbox, you will not interfere with other software that uses the same API files, should you have any. In Matlab, by far is the easiest to edit the header files, and indicate that all the header files are in the same directory.
 
 The simplest way to do this is with Matlab's editor is with the 'Find and Replace' function, in all the header files:
-* Replace `#include <ndtypes.h>` with `#include "ndtypes.h"`
-* Replace `#include <ndpack.h>` with `#include "ndpack.h"`
-* Replace `#include <ndhost.h>` with `#include "ndhost.h"`
+* Replace all instances of `#include <ndtypes.h>` with `#include "ndtypes.h"`
+* Replace all instances of `#include <ndpack.h>` with `#include "ndpack.h"`
+* Replace all instances of `#include <ndhost.h>` with `#include "ndhost.h"`  
 This makes sure that the compiler uses the local copies.  
 
 Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
