@@ -36,7 +36,7 @@ In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without 
 
 Perhaps the easiest to create a symlink:
 ```
-sudo ln -s /usr/lib/liboapi.so /usr/NDIoapi/ndlib/lib/liboapi.so
+sudo ln -s /usr/NDIoapi/ndlib/lib/liboapi.so /usr/lib/liboapi.so
 ```
 Also, similarly to how it's done in Windows, copy all the other files to the relevant directories, i.e.:
 ```
@@ -67,7 +67,9 @@ Furthermore, add the lines to the beginning of `ndhost.h`
 
 ### 3. Run `RUNME.m`
 
-The shared library files should build without problems. I tested this on Ubuntu MATE 18.04 LTS, with everything pretty much stock settings. However, different Linux environments might have slightly different settings, so be ready for all sorts of surprises. From my experience, I would say this is considerably easier to get to work than a software distributed as a tarball and having to do the configure - make - make install steps.  
+The shared library files should build without problems. I tested this on Ubuntu MATE 18.04LTS, with everything pretty much stock settings. However, different Linux environments might have slightly different settings, so be ready for all sorts of surprises. From my experience, I would say this is considerably easier to get to work than a software distributed as a tarball and having to do the configure - make - make install steps.  
+
+Currently, the Linux compiler settings are stored in `compilers.m`, and the `compiler_flags` string prepared for `gcc-6`, with `liboapi` available as a shared library throughout the system. ** Please adapt this line to your system/taste! **
   
 Assuming everything went well and everything was compiled, using the toolbox should now be platform-independent. The code that was written in the Windows version of Matlab should now work perfectly on Linux, and vice versa.
 
