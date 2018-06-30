@@ -9,7 +9,12 @@ As of Matlab R2018a, gcc 6.3 is supported.
 
 ## Steps to set up for a Debian-based system
 ### -1. Install the software, and make sure you can communicate with the system. 
-Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable.  
+Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable, and declare the `ND_DIR environment variable too:
+```
+export ND_DIR=/usr/NDIoapi/ndigital
+export PATH=$ND_DIR/programs:$PATH
+```
+Add these lines to your `.bashrc` to make it permanent.  
 If the USB interface is used, the kernel will most probably not load the `ftdi` module. It is required to have a specific `udev` rule to make sure the correct driver loads when the USB device is plugged in:
 - Copy the included `ndi-udev.rules` to `/etc/udev/rules.d`
 - Reload rules as root by: `# udevadm control --reload-rules`
@@ -73,6 +78,6 @@ Currently, the Linux compiler settings are stored in `compilers.m`, and the `com
   
 Assuming everything went well and everything was compiled, using the toolbox should now be platform-independent. The code that was written in the Windows version of Matlab should now work perfectly on Linux, and vice versa.
 
-One thing to look out for is that sometimes the OAPI functions are creating files with a 600 attribute mask, and then they crash when trying to write into it. If such a thing happens, Matlab will crash too. Try running Matlab from a terminal, and you should see an error message about not being able to write or some file not being found.
+One thing to look out for is that sometimes the OAPI functions are creating files with a 600 attribute mask, and then they crash when trying to write into it. If such a thing happens, Matlab will crash too. Try running Matlab from a terminal, and you should see an error message about not being able to write or some file not being found, and use the `666` attribute mask on generated files such as `standard.cam` and `system.nif` is required.
 
 Good luck!
