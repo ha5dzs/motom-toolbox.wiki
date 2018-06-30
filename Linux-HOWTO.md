@@ -69,7 +69,7 @@ Furthermore, add the lines to the beginning of `ndhost.h`
 
 The shared library files should build without problems. I tested this on Ubuntu MATE 18.04LTS, with everything pretty much stock settings. However, different Linux environments might have slightly different settings, so be ready for all sorts of surprises. From my experience, I would say this is considerably easier to get to work than a software distributed as a tarball and having to do the configure - make - make install steps.  
 
-Currently, the Linux compiler settings are stored in `compilers.m`, and the `compiler_flags` string prepared for `gcc-6`, with `liboapi` available as a shared library throughout the system. ** Please adapt this line to your system/taste! **
+Currently, the Linux compiler settings are stored in `compilers.m`, and the `compiler_flags` string prepared for `gcc-6`, with `liboapi` available as a shared library throughout the system. **Please adapt `compiler_flags` to your system/taste!**
   
 Assuming everything went well and everything was compiled, using the toolbox should now be platform-independent. The code that was written in the Windows version of Matlab should now work perfectly on Linux, and vice versa.
 
