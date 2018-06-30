@@ -36,7 +36,7 @@ In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without 
 
 Perhaps the easiest to create a symlink:
 ```
-sudo ln -s /usr/lib/liboapi.so /usr/NDIoapi/ndlib//lib/liboapi.so
+sudo ln -s /usr/lib/liboapi.so /usr/NDIoapi/ndlib/lib/liboapi.so
 ```
 Also, similarly to how it's done in Windows, copy all the other files to the relevant directories, i.e.:
 ```
