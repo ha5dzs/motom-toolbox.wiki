@@ -32,7 +32,12 @@ If you haven't already done so, install `gcc` by typing as root:
 In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without any warnings.
 
 
-### 1. Copy `liboapi.so` to `/bin` in the toolbox
+### 1. Make sure `liboapi` is linkable to `gcc`
+
+Perhaps the easiest to create a symlink:
+```
+sudo ln -s /usr/lib/liboapi.so /usr/NDIoapi/ndlib//lib/liboapi.so
+```
 Also, similarly to how it's done in Windows, copy all the other files to the relevant directories, i.e.:
 ```
 .../oapi/dll/x86/oapi.dll   -> <toolboxpath>/bin/oapi.dll
