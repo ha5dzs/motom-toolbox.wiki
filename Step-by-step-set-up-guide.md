@@ -27,6 +27,8 @@ The simplest way to do this is with Matlab's editor is with the 'Find and Replac
 * Replace all instances of `#include <ndtypes.h>` with `#include "ndtypes.h"`
 * Replace all instances of `#include <ndpack.h>` with `#include "ndpack.h"`
 * Replace all instances of `#include <ndhost.h>` with `#include "ndhost.h"`  
+
+
 This makes sure that the compiler uses the local copies.  
 
 Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
