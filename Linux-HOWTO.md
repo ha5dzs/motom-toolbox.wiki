@@ -1,7 +1,7 @@
 Getting the MOTOM toolbox to work on Linux requires additional steps and is considerably more difficult than on Windows. Usually, Matlab's supported gcc version is considerably older than what is bundled with current Linux distribution.
 
 For instance, Matlab R2017a supports gcc 4.9, which is available directly [from the repositories of](https://packages.debian.org/jessie/gcc-4.9) [Debian Jessie](https://www.debian.org/releases/jessie/).  
-As of Matlab R2018a, gcc 6.3 is supported.
+As of Matlab R2018a, gcc 6.3 is supported. It is also possible to successfully compile with gcc 6.4 as well!
 
 ### Windows is **strongly** recommended to run the MOTOM toolbox. If Linux is required, install Debian Jessie, or Ubuntu 18.04 or later.
 
@@ -18,7 +18,12 @@ Add these lines to your `.bashrc` to make it permanent.
 If the USB interface is used, the kernel will most probably not load the `ftdi` module. It is required to have a specific `udev` rule to make sure the correct driver loads when the USB device is plugged in:
 - Copy the included `ndi-udev.rules` to `/etc/udev/rules.d`
 - Reload rules as root by: `# udevadm control --reload-rules`
-- Edit `/usr/NDIoapi/ndigital/settings/optotrak.ini`, and change `etherlink.so` to `usblink.so` or `usblink.i386.so`, depending on your architecture. All the `.so` files have to be in `/usr/NDIoapi/ndigital`
+- Edit `/usr/NDIoapi/ndigital/settings/optotrak.ini`, and change `etherlink.so` to `usblink.so` or `usblink.i386.so`, depending on your architecture. All the `.so` files have to be in `/usr/NDIoapi/ndigital`.  
+-Make sure `liboapi` is globally available in the system:
+Perhaps the easiest to create a symlink:
+```
+sudo ln -s /usr/NDIoapi/ndlib/lib/liboapi.so /usr/lib/liboapi.so
+```
 - Check if the connection and the shared library access works by executing
 ```
 $ ./usr/NDIoapi/ndigital/programs/optstetup
@@ -37,12 +42,8 @@ $ sudo apt-get install gcc-6
 In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without any warnings.
 
 
-### 1. Make sure `liboapi` is linkable to `gcc`
+### 1. Copy the API files in the 'bin' directory
 
-Perhaps the easiest to create a symlink:
-```
-sudo ln -s /usr/NDIoapi/ndlib/lib/liboapi.so /usr/lib/liboapi.so
-```
 Also, similarly to how it's done in Windows, copy all the other files to the relevant directories, i.e.:
 ```
 .../oapi/dll/x86/oapi.dll   -> <toolboxpath>/bin/oapi.dll
@@ -55,7 +56,7 @@ Also, similarly to how it's done in Windows, copy all the other files to the rel
 .../ndlib/include/ndhost.h  -> <toolboxpath>/source/ndhost.h
 .../ndlib/include/ndpack.h  -> <toolboxpath>/source/ndpack.h
 ```
-...while the `.dll` files are not needed in Linux, the script checks if they are in the correct place.
+...while these files are not needed in Linux, the script checks if they are in the correct place. Sorry :)
 
 ### 2. Edit the header files
 Changing `#include <ndopto.h>` to `#incliue "ndopto.h"` will tell the compiler to use the local version here in the toolbox. Please don't do this with standard C header files, such as `<stdio.h>`, `<limits.h>`, or `<borfix.h>`. Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
