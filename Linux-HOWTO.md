@@ -32,7 +32,7 @@ $ ./usr/NDIoapi/ndigital/programs/optstetup -v
 
 
 ### 0. Make sure Matlab detects the C compiler
-If you haven't already done so, install `gcc` by typing as root:
+If you haven't already done so and are using Debian Linux, install and old version of `gcc` by typing as root:
 ```
 # apt-get install gcc-4.9
 ```
@@ -40,6 +40,7 @@ If you haven't already done so, install `gcc` by typing as root:
 ```
 $ sudo apt-get install gcc-6
 ```
+You might need additional packages, such as `build-essential` too.
 In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without any warnings.
 
 
