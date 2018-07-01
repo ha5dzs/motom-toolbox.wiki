@@ -42,9 +42,9 @@ $ sudo apt-get install gcc-6
 In Matlab, type `>> mex -setup C++`. You should now see the C compiler, without any warnings.
 
 
-### 1. Copy the API files in the 'bin' directory
+### 1. Copy the API files to their respective locations
 
-Also, similarly to how it's done in Windows, copy all the other files to the relevant directories, i.e.:
+Just like how it's done as if you used Windows, copy all the other files to the relevant directories, i.e.:
 ```
 .../oapi/dll/x86/oapi.dll   -> <toolboxpath>/bin/oapi.dll
 .../oapi/dll/x86/oapi.lib   -> <toolboxpath>/bin/oapi.lib
