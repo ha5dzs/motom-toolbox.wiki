@@ -16,12 +16,12 @@ If you made sure you have copied the header files to the `source` directory, you
 #include "ndpack.h"
 #include "ndhost.h"
 ```
-* Make sure that these files are references as:  
+* Make sure that these files are referenced as:  
 
 `#include "xxx.h"`
 ...and NOT as:
 `#include <xxx.h>`
-This way, the compiler will know to use the local files, and will not fail searching for them in a default search path where.
+This way, the compiler will know to use the local header files in the `source` directory, and will not fail searching for them in a default search path where.
 
 ***
 ## `RUNME.m` fails when trying to compile, because it says I don't have a compiler. What should I do?
