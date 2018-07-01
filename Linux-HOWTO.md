@@ -9,12 +9,12 @@ As of Matlab R2018a, gcc 6.3 is supported. It is also possible to successfully c
 
 ## Steps to set up for a Debian-based system
 ### -1. Install the software, and make sure you can communicate with the system. 
-Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable, and declare the `ND_DIR environment variable too:
+Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable, and declare the `ND_DIR` environment variable too:
 ```
 export ND_DIR=/usr/NDIoapi/ndigital
 export PATH=$ND_DIR/programs:$PATH
 ```
-Add these lines to your `.bashrc` to make it permanent.  
+Add these lines to your `.bashrc` to make it permanent for the user using the toolbox.  
 If the USB interface is used, the kernel will most probably not load the `ftdi` module. It is required to have a specific `udev` rule to make sure the correct driver loads when the USB device is plugged in:
 - Copy the included `ndi-udev.rules` to `/etc/udev/rules.d`
 - Reload rules as root by: `# udevadm control --reload-rules`
