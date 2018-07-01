@@ -8,8 +8,8 @@ As of Matlab R2018a, gcc 6.3 is supported. It is also possible to successfully c
 ## Be prepared for unforeseen difficulties when trying to get the code to work, because most likely your system-wide C-libraries are different to what Matlab uses!
 
 ## Steps to set up for a Debian-based system
-### -1. Install the software, and make sure you can communicate with the system. 
-Ethernet should be straightforward, only the IP address of the SCU needs to be added. **The default path for the software is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable, and declare the `ND_DIR` environment variable too:
+### -1. Follow NDI's instructions on using the Optotrak API on Linux. 
+Ethernet should be the most straightforward, only the IP address of the SCU needs to be added. **The default path for the API is** `/usr/NDIoapi/ndigital/*`, and make sure that you add it along with the include directory to your `$PATH` environment variable, and declare the `ND_DIR` environment variable too:
 ```
 export ND_DIR=/usr/NDIoapi/ndigital
 export PATH=$ND_DIR/programs:$PATH
