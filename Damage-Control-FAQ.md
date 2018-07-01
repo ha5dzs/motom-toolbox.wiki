@@ -48,7 +48,7 @@ During development, six different compilers were used, five of which proved to b
 * Microsoft Visual C++ 2017
 * g++
 
-You could try installing one of the Microsoft ones, or you may have something else installed. If you have a really old set-up, you could try Borland's Turbo C++, and Matlab R2008a.
+You could try installing one of the Microsoft ones, or you may have something else installed. If you have a really old set-up, you could try Borland's Turbo C++, and Matlab release no more recent than R2008a.
 
 First of all, type in this command, and see if your Matlab can see a compiler:
 ```
