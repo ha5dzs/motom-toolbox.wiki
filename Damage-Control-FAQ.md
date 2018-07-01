@@ -23,8 +23,8 @@ If you made sure you have copied the header files to the `source` directory, you
 `#include <xxx.h>`
 This way, the compiler will know to use the local header files in the `source` directory, and will not fail searching for them in a default search path elsewhere.
 
-Also, make sure that you do the following changes:
-he simplest way to do this is to use 'Find and Replace' in a text editor, to change:  
+Also, make sure that you do the following changes:  
+The simplest way to do this is to use 'Find and Replace' in a text editor, to change:  
 
 Replace every `#include <ndtypes.h>` with -> `#include "ndtypes.h"`  
 
