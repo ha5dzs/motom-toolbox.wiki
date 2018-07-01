@@ -56,28 +56,31 @@ Also, similarly to how it's done in Windows, copy all the other files to the rel
 .../ndlib/include/ndhost.h  -> <toolboxpath>/source/ndhost.h
 .../ndlib/include/ndpack.h  -> <toolboxpath>/source/ndpack.h
 ```
-...while these files are not needed in Linux, the script checks if they are in the correct place. Sorry :)
+...while the `.dll` and `.lib` files are not needed in Linux, the script checks if they are in the correct place. Sorry! :)
 
 ### 2. Edit the header files
-Changing `#include <ndopto.h>` to `#incliue "ndopto.h"` will tell the compiler to use the local version here in the toolbox. Please don't do this with standard C header files, such as `<stdio.h>`, `<limits.h>`, or `<borfix.h>`. Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
+We need to tell the compiler to use the local files here in the toolbox. The simplest way to do this is with Matlab's editor is with the 'Find and Replace' function, in all the header files:
+* Replace all instances of `#include <ndtypes.h>` with `#include "ndtypes.h"`
+* Replace all instances of `#include <ndpack.h>` with `#include "ndpack.h"`
+* Replace all instances of `#include <ndhost.h>` with `#include "ndhost.h"`   
+Also, additionally, copy and paste the following lines to the top of `ndopto.h`:
 ```
 #include "ndtypes.h"
 #include "ndpack.h"
 #include "ndhost.h"
 ```
-Furthermore, add the lines to the beginning of `ndhost.h`
+Furthermore, add the lines to the beginning of `ndhost.h`, so that the compiler will not fail:
 ```
 /* Added define for Linux. */
 #define PLATFORM_LINUX
 ```
-
 ### 3. Run `RUNME.m`
 
-The shared library files should build without problems. I tested this on Ubuntu MATE 18.04LTS, with everything pretty much stock settings. However, different Linux environments might have slightly different settings, so be ready for all sorts of surprises. From my experience, I would say this is considerably easier to get to work than a software distributed as a tarball and having to do the configure - make - make install steps.  
+The shared library files should build without problems. I tested this on Ubuntu MATE 18.04 LTS, with everything pretty much stock settings. However, different Linux environments might have slightly different settings, so be ready for all sorts of surprises. From my experience, I would say this is considerably easier to get to work than a software distributed as a tarball and having to do the configure - make - make install steps.  
 
 Currently, the Linux compiler settings are stored in `compilers.m`, and the `compiler_flags` string prepared for `gcc-6`, with `liboapi` available as a shared library throughout the system. **Please adapt `compiler_flags` to your system/taste!**
   
-Assuming everything went well and everything was compiled, using the toolbox should now be platform-independent. The code that was written in the Windows version of Matlab should now work perfectly on Linux, and vice versa.
+Assuming everything went well and everything was compiled, using the toolbox should now be platform-independent. The Matlab code that was written in the Windows version of Matlab should now work perfectly on Linux, and vice versa.
 
 One thing to look out for is that sometimes the OAPI functions are creating files with a 600 attribute mask, and then they crash when trying to write into it. If such a thing happens, Matlab will crash too. Try running Matlab from a terminal, and you should see an error message about not being able to write or some file not being found, and use the `666` attribute mask on generated files such as `standard.cam` and `system.nif` is required.
 
