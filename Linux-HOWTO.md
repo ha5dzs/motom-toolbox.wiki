@@ -21,7 +21,7 @@ If the USB interface is used, the kernel will most probably not load the `ftdi` 
 - Edit `/usr/NDIoapi/ndigital/settings/optotrak.ini`, and change `etherlink.so` to `usblink.so` or `usblink.i386.so`, depending on your architecture. All the `.so` files have to be in `/usr/NDIoapi/ndigital`.  
 
 **Make sure `liboapi` is globally available in the system:**  
-Perhaps the easiest to create a symlink:
+Perhaps the easiest to create a symlink, assuming the files have been copied to the default path:
 ```
 sudo ln -s /usr/NDIoapi/ndlib/lib/liboapi.so /usr/lib/liboapi.so
 ```
