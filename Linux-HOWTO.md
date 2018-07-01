@@ -27,7 +27,7 @@ sudo ln -s /usr/NDIoapi/ndlib/lib/liboapi.so /usr/lib/liboapi.so
 ```
 - Check if the connection and the shared library access works by executing
 ```
-$ ./usr/NDIoapi/ndigital/programs/optstetup
+$ ./usr/NDIoapi/ndigital/programs/optstetup -v
 ```
 
 
