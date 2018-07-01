@@ -21,7 +21,7 @@ If you made sure you have copied the header files to the `source` directory, you
 `#include "xxx.h"`
 ...and NOT as:
 `#include <xxx.h>`
-This way, the compiler will know to use the local header files in the `source` directory, and will not fail searching for them in a default search path where.
+This way, the compiler will know to use the local header files in the `source` directory, and will not fail searching for them in a default search path elsewhere.
 
 ***
 ## `RUNME.m` fails when trying to compile, because it says I don't have a compiler. What should I do?
