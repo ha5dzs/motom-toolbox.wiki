@@ -5,7 +5,7 @@ As of Matlab R2018a, gcc 6.3 is supported. It is also possible to successfully c
 
 ### Windows is **strongly** recommended to run the MOTOM toolbox. If Linux is required, install Debian Jessie, or Ubuntu 18.04 or later.
 
-## Be prepared for unforeseen difficulties when trying to get the code to work, because most likely your system-wide C-libraries are different to what Matlab uses!
+## Be prepared for unforeseen difficulties when trying to get the code to work, because most likely your system-wide C-libraries are different from what Matlab uses!
 
 ## Steps to set up for a Debian-based system
 ### -1. Follow NDI's instructions on using the Optotrak API on Linux. 
