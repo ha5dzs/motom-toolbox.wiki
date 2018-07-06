@@ -9,7 +9,7 @@
 ## [What is Optotrak?](About-the-Optotrak-system)
 ## [Terminology](Terminology)
 ## [How does the toolbox work?](Theory-of-operation)
-## [The `.ini` config file](What's-in-the-config-file%3F)
+## [The config file (`.ini`)](What's-in-the-config-file%3F)
 
 # The Toolbox
 ## [Naming and formats](Naming-convention-and-data-formats)
