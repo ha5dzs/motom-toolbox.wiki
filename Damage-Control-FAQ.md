@@ -161,3 +161,12 @@ Check your `optotrak.ini` file to see if you have included the `Driver64 = usbli
 
 ## I am trying to use virtual markers with a rigid body. My centroid location is correct, but it seems that the roll rotation is inverted and pitch and yaw are swapped with each other. What's going on?
 This happens because the rigid body definition is incorrect. In NDI 6D architect, load the rigid body definition, and apply a 180° rotation along the Z axis (which inverts roll), and a 90° rotation along the X or Y axis (swaps pitch and yaw). Once this is done, save the rigid body definition, and test your virtual marker set-up!
+
+## How do I make sure that the rigid body transform's translation data returns the centroid coordinates of my rigid body?
+You can calculate the centroid coordinate from the rigid body's markers by taking the mean values of the corresponding axes:
+```
+centroid_X = mean(X1, X2, ..., Xn);
+centroid_Y = mean(Y1, Y2, ..., Yn);
+centroid_Z = mean(Z1, Z2, ..., Zn);
+```
+...and then translate the coordinate system's origin to this point.
