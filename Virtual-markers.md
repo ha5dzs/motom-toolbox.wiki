@@ -1,7 +1,8 @@
 # What are virtual markers?
 Sometimes, it is impossible or impractical to attach a marker to a surface. For these occasions, it is a more sensible approach to use virtual markers.  
 Virtual markers are coordinates that are calculated with respect to a measurable set of markers that are tracked together; their orientation and distance with respect to each other are constant. The Optotrak system's [rigid body management](Rigid-bodies) takes care of tracking these markers, the implemented rigid body transform functions (such as `DataGetNextTransforms2_as_array()`) conveniently return the centroid coordinate and the orientation of these group of markers.  
-**To track virtual markers, the best practice is to track rigid bodies using the Optotrak system, and the origin of the rigid body's local coordinate system should be the centroid.**
+**To track virtual markers, the best practice is to track rigid bodies using the Optotrak system, and the origin of the rigid body's local coordinate system should be the centroid. ALWAYS validate a virtual marker set-up before you use it in an experiment!**
+Unfortunately it is possible to assign any coordinate system to a rigid body, which will result in the reported rotations being swapped and/or reversed. The Optotrak system will not give you an error message when the rotations are completely off in a rigid body transform, and it's up to you to make sure that your own rigid body is behaving correctly in your system.
 # How to handle virtual markers
 Let's assume that the Optotrak system is properly initialised, a ridid body is loaded using `RigidBodyAddFromFile_euler()`, and a successful transform was performed by calling `DataGetNextTransforms2_as_array()`. In Matlab, the variables:
 * `translation` is a 1-by-3 array, storing the X-Y-Z coordinates of the correctly defined rigid body's centroid
