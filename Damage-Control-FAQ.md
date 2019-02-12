@@ -155,3 +155,9 @@ Also, check your `opto.err` file for error messages, see if something else is go
 
 ## The toolbox code randomly crashes, and there is absolutely NOTHING in the onto.err file! What can I do?
 Make sure whoever is running Matlab, can write to the `ndigital` and `ndioapi` directories. The Optotrak API functions will fail if some files can't be written to.
+
+## I am using USB on a 64-bit Windows. First Principles can communicate with the Optotrak system without problems, but the toolbox can't: `TransputerDetermineSystemCfg()` fails! How do I solve this?
+Check your `optotrak.ini` file to see if you have included the `Driver64 = usblink64.dll` line in `[OPTOTRAK System]`. Also, make sure that `usblink64.dll` is available in the directory `C:\ndigital\drivers` (or wherver you installed your Optotrak files to).
+
+## I am trying to use virtual markers with a rigid body. My centroid location is correct, but it seems that the roll rotation is inverted and pitch and yaw are swapped with each other. What's going on?
+This happens because the rigid body definition is incorrect. In NDI 6D architect, load the rigid body definition, and apply a 180° rotation along the Z axis (which inverts roll), and a 90° rotation along the X or Y axis (swaps pitch and yaw). Once this is done, save the rigid body definition, and test your virtual marker set-up!
