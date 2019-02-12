@@ -21,3 +21,4 @@
 ## [API: What works](Which-API-functions-work-and-don't-work-in-MATLAB)
 ## [Data plotting](Data-visualisation)
 ## [Linux HOWTO](Linux-HOWTO)
+## [Host computer set-up](Host-computer-set-up)
