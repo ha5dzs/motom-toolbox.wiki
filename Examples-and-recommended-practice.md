@@ -64,6 +64,13 @@ The example uses real-time data to get the rigid body transform. It is required 
 
 ***
 
+### `example_virtual_marker_test.m`
+This example shows what happens when an incorrectly made rigid body file returns false data. When the device is at right angles, everything is fine, but the directions of some axes are reversed, and some of the are swapped too. Please have a similar test method in place in your set-up, so you know that all your rigid bodies are behaving correctly.  
+
+You can manually change the virtual marker definition too, see what it does and how it works.
+
+***
+
 # *A note on performance*
 `DataGetLatest3D_as_array()` and `DataGetLatestTransforms2_as_array()` takes about 10 milliseconds to return data on our computer.  
 `DataGetNext3D_as_array()` and `DataGetNextTransforms2_as_array()` will take one frame time, or about 10 milliseconds, whichever is higher.  
