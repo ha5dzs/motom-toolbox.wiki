@@ -40,7 +40,7 @@ You should have some error message during the compilation process. If you got so
 No supported C++ compiler found.
 ```
 it means that the toolbox couldn't compile the C-code because it doesn't know how to handle your C-compiler.
-During development, six different compilers were used, five of which proved to be usable. These are:
+Many compilers were tried, but not all of them proved to be usable. Here is a list of compilers at least one person reported successful compilation with:
 
 * Microsoft Visual C++ 2013 Professional
 * Microsoft Visual C++ 2015 Professional
