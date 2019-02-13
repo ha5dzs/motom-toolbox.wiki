@@ -54,10 +54,9 @@ The virtual marker coordinates, which are in X-Y-Z triplets should be then:
 ```
 virtual_marker_coords =
 
-   110.00000   100.00000     0.00000
-    95.13307   101.00000     1.99334
-    31.83612   100.11653   173.16879
-
+  110.0000  100.0000         0
+  134.8669  101.0000    1.9933
+   31.8362   99.8914   26.8311
 
 ```
 
