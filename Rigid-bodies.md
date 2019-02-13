@@ -38,6 +38,8 @@ Perhaps the simplest way is to specify the marker coordinates from an existing r
 **Stay with NDI's 6D architect software for the vast majority of cases.** Use `optotrak_generate_rigid_body_file()` to create simple things.
 
 # How to create a rigid body: example
+**Please use NDI's 6D Architect to create your rigid body files for production-quality use. The function described here is to be used for specific applications, and most certainly not for virtual markers.**  
+
 Let's assume you are working in a lab and you want to calibrate your system. You have a set of markers on the experimental rig, and you know their locations: For example, it's a square table with 4 markers on it: 3 markers are on the table's plane, and the fourth marker is in the very centre of the table, but elevated. Let's say that the markers are 1 m apart in the corners, and the fourth marker is 50 cm above in the middle.
 
 Ideally, the coordinates of the marker will be, in X-Y-Z triplets:
@@ -71,3 +73,8 @@ fail = optotrak_generate_rigid_body_file(marker_coordinates, origin_marker, 'my_
 Assuming nothing went wrong and you didn't see any error messages, fail should be 0, and you now have `my_first_rigid_body.rig` created. You can use it with `RigidBodyAddFromFile()` in a properly initialised system.
 
 Then, you can execute the [registration and alignment script](Calibration), which aligns the position sensor's global coordinate system with the local coordinate system of the rigid body you just created. It's also worthwhile keeping the rigid body definition loaded during an experiment, so you can restore the alignment in the data, should the table have been accidentally moved. For instance, you can check if the table have been moved outside tolerance with `optotrak_are_two_points_close()`.
+
+# Do I need to test my rigid body configuration?
+
+Most certainly yes. The Optotrak system allows you to assign a cartesian coordinate system of any origin and any orientation. Nothing checks whether your axes are defined in the correct way or that your rotations even make sense.  
+**Always check your own work, especially when you want to get data that relies on rigid body transforms!**
