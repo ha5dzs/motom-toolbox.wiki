@@ -42,6 +42,7 @@ No supported C++ compiler found.
 it means that the toolbox couldn't compile the C-code because it doesn't know how to handle your C-compiler.
 During development, six different compilers were used, five of which proved to be usable. These are:
 
+* Microsoft Visual C++ 2013 Professional
 * Microsoft Visual C++ 2015 Professional
 * Microsoft Visual C++ 2015
 * MinGW64 Compiler with Windows 10 SDK or later (C++)
