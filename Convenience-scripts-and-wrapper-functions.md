@@ -141,7 +141,7 @@ Note: If you type `clear all` in Matlab after calling this script, you might nee
 ## `optotrak_get_distance.m`
 ```
 %This function calculates the distance between two x-y-z
-%coordinates.
+%coordinates. Dimension 1 is the number of frames, and dimension 2 is X-Y-Z.
 % Input arguments are:
 %   -> coord_triplet_1 is the X-Y-Z coordinate triplet of the first point
 %   -> coord_triplet_2 is the X-Y-Z coordinate triplet of the second
