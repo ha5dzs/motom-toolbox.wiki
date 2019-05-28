@@ -15,7 +15,8 @@ Then, later-on, all that needs to be done is to read the translation coordinates
 - Create the virtual marker definition
 - Use the created virtual marker definition to get the updated virtual marker coordinates
 ## How to handle virtual markers
-**To track multiple virtual markers, the best practice is to track rigid bodies using the Optotrak system, and the origin of the rigid body's local coordinate system should be the centroid. ALWAYS validate a virtual marker set-up before you use it in an experiment!**
+**To track multiple virtual markers, the best practice is to track rigid bodies using the Optotrak system, and the origin of the rigid body's local coordinate system should be the centroid. ALWAYS validate a virtual marker set-up before you use it in an experiment!**  
+
 Let's assume that the Optotrak system is properly initialised, a ridid body is loaded using `RigidBodyAddFromFile_euler()`, and a successful transform was performed by calling `DataGetNextTransforms2_as_array()`. In Matlab, the variables:
 * `translation` is a 1-by-3 array, storing the X-Y-Z coordinates of the correctly defined rigid body's centroid
 * `rotation` is also a 1-by-3 array, which has the Roll-Pitch-Yaw angles (IN RADIANS) of the rigid body
