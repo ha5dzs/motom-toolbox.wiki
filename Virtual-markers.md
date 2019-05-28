@@ -3,6 +3,8 @@ Sometimes, it is impossible or impractical to attach a marker to a surface. For 
 Virtual markers are coordinates that are calculated with respect to a measurable set of markers that are tracked together; their orientation and distance with respect to each other are constant. The Optotrak system's [rigid body management](Rigid-bodies) takes care of tracking these markers, the implemented rigid body transform functions (such as `DataGetNextTransforms2_as_array()`) conveniently return the centroid coordinate and the orientation of these group of markers.  
 Unfortunately it is possible to assign any coordinate system to a rigid body, which will result in the reported rotations being swapped and/or reversed. The Optotrak system will not give you an error message when the rotations are completely off in a rigid body transform, and it's up to you to make sure that your own rigid body is behaving correctly in your system.
 # The two types of virtual markers
+It is possible to exploit the Optotrak's rigid body feature directly. The first method is faster but it only supports one virtual marker per rigid body. The second method is slower, but there is no limit on the maximum number of virtual markers.  
+
 1., **Create a custom rigid body on the fly**
 **If only a single virtual marker is needed**, it is possible to exploit the Optotrak's rigid body tracking directly. All that needs to be done is to programmatically create a rigid body using `optotrak_generate_rigid_body_file()`, where the origin of the local coordinate system is the desired coordinate of the virtual marker.  
 Then, later-on, all that needs to be done is to read the translation coordinates from the system. **The returned translation coordinates will be the virtual marker coordinates.**  
