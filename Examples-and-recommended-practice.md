@@ -12,6 +12,9 @@ If you want to immediately visualise the position data, you should include `Data
 ***
 # [Examples](../tree/master/examples)
 All examples use their own .ini config files, which is found in each directory. There is also a collection of config files in the `example_config_files` directory.
+***
+### `example_marker_visibility_test.m`
+This one can be used to check for marker visibility. It can be particularly useful when creating a new set-up, and one needs to determine the minimum marker power.
 
 ***
 
